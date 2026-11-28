@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Above Average Club — Refuse to Live an Average Life</title>
-<meta name="description" content="Above Average Club is coming soon. A movement for people who refuse to drift. Take the 20-question assessment and see where you actually stand — across the five dimensions of a whole life.">
+<meta name="description" content="Take the Above Average Assessment. 20 honest questions across the five dimensions of a whole life. See where you actually stand — and get one small above average action you can take today.">
 <meta property="og:title" content="Above Average Club">
-<meta property="og:description" content="Average Is the New Mediocre. Take the 20-question assessment and see where you stand.">
+<meta property="og:description" content="Average Is the New Mediocre. Take the 20-question assessment and see where you actually stand.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aboveaverageclub.com">
 <!-- TODO Larry: generate an OG image with the quote generator (1200x630) and add: <meta property="og:image" content="..."> -->
@@ -17,7 +17,7 @@
 
 <!--
 ============================================================
-LARRY — HOW TO SHIP THIS (20 MINUTES, START TO FINISH)
+LARRY — HOW THE FORM IS WIRED
 ============================================================
 
 The plan: Vercel hosts your site and a Vercel Function handles
@@ -249,6 +249,36 @@ future problem for future-Larry.
       border-right: none;
     }
   }
+
+  /* Full form with First Name + Last Name + Email (assessment report) */
+  .email-form-full {
+    max-width: 480px;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .email-form-full .name-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  @media (min-width: 480px) {
+    .email-form-full .name-row {
+      flex-direction: row;
+    }
+    .email-form-full .name-row .email-input {
+      flex: 1;
+      width: 0;
+    }
+  }
+  .email-form-full .email-input {
+    width: 100%;
+  }
+  .email-form-full .btn-submit {
+    width: 100%;
+    margin-top: 4px;
+  }
   .btn-submit {
     background: var(--gold);
     color: var(--black);
@@ -471,6 +501,115 @@ future problem for future-Larry.
     opacity: 0.75;
     margin-bottom: 32px;
     line-height: 1.6;
+  }
+
+  /* 21-day launch countdown */
+  .countdown-section {
+    text-align: center;
+    padding: 90px 32px 70px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-top: 1px solid var(--line-soft);
+    position: relative;
+  }
+  .countdown-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(212, 90, 30, 0.08), transparent 65%);
+    pointer-events: none;
+  }
+  .countdown-section > * { position: relative; }
+  .countdown-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    opacity: 0.75;
+    margin-bottom: 34px;
+  }
+  .countdown-display {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 42px;
+    flex-wrap: nowrap;
+  }
+  .cd-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+  }
+  .cd-num {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(48px, 8vw, 92px);
+    line-height: 1;
+    color: var(--gold);
+    text-shadow: 0 0 40px rgba(212, 169, 62, 0.3);
+    letter-spacing: 0.02em;
+    min-width: 1.5em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .cd-label {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    color: var(--gold);
+    opacity: 0.65;
+    margin-top: 16px;
+  }
+  .cd-sep {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(40px, 6.5vw, 72px);
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.35;
+    padding-top: 0.15em;
+  }
+  .countdown-tagline {
+    font-family: 'Cinzel', serif;
+    font-style: italic;
+    font-size: clamp(15px, 1.6vw, 20px);
+    color: var(--gold);
+    opacity: 0.9;
+    line-height: 1.55;
+    max-width: 620px;
+    margin: 0 auto;
+    letter-spacing: 0.02em;
+  }
+  .countdown-tagline em {
+    font-style: italic;
+    font-weight: 700;
+    color: var(--gold-bright);
+    opacity: 1;
+  }
+  .here-we-are {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(48px, 10vw, 108px);
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-shadow: 0 0 50px rgba(212, 169, 62, 0.4);
+    line-height: 1;
+    margin: 24px 0;
+  }
+  @media (max-width: 640px) {
+    .countdown-section { padding: 60px 18px 50px; }
+    .countdown-display { gap: 6px; margin-bottom: 32px; }
+    .cd-unit { min-width: 56px; }
+    .cd-num { font-size: clamp(34px, 13vw, 60px); min-width: 1.6em; }
+    .cd-sep { font-size: clamp(26px, 9vw, 48px); }
+    .cd-label { font-size: 9px; letter-spacing: 0.22em; margin-top: 10px; }
   }
 
   footer {
@@ -999,7 +1138,7 @@ future problem for future-Larry.
     </svg>
     <span class="logo-text">Above Average Club</span>
   </div>
-  <button class="header-cta" id="header-cta">Join Waitlist</button>
+  <button class="header-cta" id="header-cta">Take Assessment</button>
 </header>
 
 <div class="progress-wrap" id="progress-wrap" style="display:none;">
@@ -1016,16 +1155,10 @@ future problem for future-Larry.
       <div class="eyebrow">Coming Soon</div>
       <h1>Above Average Club</h1>
       <p class="hero-sub">Average Is the New Mediocre</p>
-      <p class="hero-body">Above Average Club is a growing community built on one simple standard — every day, do one thing above average. Across five dimensions of a whole life. Get on the list. Or take the 20-question assessment and see where you actually stand.</p>
+      <p class="hero-body">Above Average Club is a growing community built on one simple standard — every day, do one thing above average. Across five dimensions of a whole life. Start with the 20-question assessment and see where you actually stand.</p>
 
-      <form class="email-form horizontal" id="email-form-hero">
-        <input class="email-input" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-        <button class="btn-submit" type="submit">Reserve My Spot</button>
-      </form>
-      <div class="form-note">No spam. No sales pitch. Just the invitation when the doors open.</div>
-
-      <button class="btn-secondary-link" id="take-assessment-btn">
-        Take the 20-Question Assessment <span class="arrow">→</span>
+      <button class="btn-primary" id="take-assessment-btn">
+        Take the Assessment <span class="arrow">→</span>
       </button>
     </div>
 
@@ -1073,17 +1206,44 @@ future problem for future-Larry.
     </div>
 
     <div class="second-email">
-      <h3>Get on the list.</h3>
-      <p>The doors haven't opened yet. When they do, waitlist members go in first — with a founding-member offer that will never come around again.</p>
-      <form class="email-form horizontal" id="email-form-bottom">
-        <input class="email-input" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-        <button class="btn-submit" type="submit">Join the Waitlist</button>
-      </form>
-      <div class="form-note">One email when we open. That's it.</div>
+      <h3>One assessment. One honest number.</h3>
+      <p>You have not seen your line yet. Twenty questions from now, you will. That is the beginning of everything.</p>
+      <button class="btn-primary" id="take-assessment-btn-3">
+        Take the Assessment <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <!-- 21-DAY LAUNCH COUNTDOWN -->
+    <div class="countdown-section" id="countdown-section">
+      <div class="countdown-eyebrow">The Doors Open In</div>
+      <div class="countdown-display" id="countdown-display">
+        <div class="cd-unit">
+          <div class="cd-num" id="cd-days">28</div>
+          <div class="cd-label">Days</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit">
+          <div class="cd-num" id="cd-hours">00</div>
+          <div class="cd-label">Hours</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit">
+          <div class="cd-num" id="cd-mins">00</div>
+          <div class="cd-label">Minutes</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit">
+          <div class="cd-num" id="cd-secs">00</div>
+          <div class="cd-label">Seconds</div>
+        </div>
+      </div>
+      <div class="countdown-tagline">
+        Until <em>Coming Soon</em> becomes <em>Here We Are.</em>
+      </div>
     </div>
 
     <footer>
-      <div class="footer-mark"><span>AA</span></div>
+      <div class="footer-mark"><span>AAC</span></div>
       <div class="footer-motto">— Average Is the New Mediocre —</div>
       <div class="footer-links">
         <a href="mailto:hello@aboveaverageclub.com">Contact</a>
@@ -1142,7 +1302,11 @@ future problem for future-Larry.
       <div class="results-waitlist">
         <h3>Email me my results<br>and join the list.</h3>
         <p>Enter your email and we will send your assessment results to you, while keeping your spot on the Above Average Club waitlist.</p>
-        <form class="email-form horizontal" id="email-form-result">
+        <form class="email-form-full" id="email-form-result">
+          <div class="name-row">
+            <input class="email-input" type="text" name="first_name" placeholder="First name" required autocomplete="given-name">
+            <input class="email-input" type="text" name="last_name" placeholder="Last name" required autocomplete="family-name">
+          </div>
           <input class="email-input" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
           <button class="btn-submit" type="submit">Email My Results</button>
         </form>
@@ -1165,9 +1329,9 @@ future problem for future-Larry.
   <section class="screen" id="screen-thanks">
     <div class="thanks-screen">
       <div class="thanks-mark"><span>✓</span></div>
-      <h2>You're In.</h2>
-      <p class="thanks-blurb">You just did something most people never do — you crossed the line from watching to belonging.</p>
-      <p class="thanks-body">You'll hear from us when the doors open, and not one email before. In the meantime — go do one above average thing today. That's the whole assignment.</p>
+      <h2>Report Sent.</h2>
+      <p class="thanks-blurb">Your full assessment report is on its way. Check your inbox — and your spam folder, just in case.</p>
+      <p class="thanks-body">Now — go do one above average thing today. The one you already know needs doing. That is the whole assignment. That is Above Average Club.</p>
       <div class="thanks-actions">
         <button class="btn-primary" id="thanks-share">Share This <span class="arrow">→</span></button>
         <button class="btn-secondary-link" id="thanks-home">Back to home <span class="arrow">→</span></button>
@@ -1603,13 +1767,15 @@ function firstArrayValueOrFallback(value, fallback) {
   return Array.isArray(value) && value[0] ? value[0] : fallback;
 }
 
-function buildAssessmentPayload(email, source) {
-  const { firstName, lastName } = deriveNameFromEmail(email);
+function buildAssessmentPayload(email, source, firstName, lastName) {
+  const derivedName = deriveNameFromEmail(email);
+  firstName = firstName || derivedName.firstName;
+  lastName = lastName || derivedName.lastName;
   const hasResults = Boolean(lastResults);
   const fullName = [firstName, lastName].filter(Boolean).join(' ') || 'Unknown';
   const score = hasResults ? formatScore(lastResults.overall) : 'N/A';
   const rank = hasResults ? lastResults.rank : 'N/A';
-  const normalizedSource = hasResults && source === 'result' ? 'assessment_result' : 'waitlist_' + source;
+  const normalizedSource = hasResults && source === 'assessment_result' ? 'assessment_result' : 'waitlist_' + source;
   const subject = hasResults
     ? `AAC Assessment: ${fullName} — ${score}/${MAX_ASSESSMENT_SCORE} ${rank}`
     : `AAC Waitlist Signup: ${fullName}`;
@@ -1723,6 +1889,10 @@ async function handleEmailSubmit(e, source) {
   e.preventDefault();
   const form = e.target;
   const email = form.querySelector('input[name="email"]').value.trim();
+  const firstNameInput = form.querySelector('input[name="first_name"]');
+  const lastNameInput = form.querySelector('input[name="last_name"]');
+  const firstName = firstNameInput ? firstNameInput.value.trim() : '';
+  const lastName = lastNameInput ? lastNameInput.value.trim() : '';
   const submitBtn = form.querySelector('.btn-submit');
 
   if (!email || !email.includes('@')) {
@@ -1734,7 +1904,7 @@ async function handleEmailSubmit(e, source) {
   const originalText = submitBtn.textContent;
   submitBtn.textContent = 'Sending...';
 
-  const assessmentPayload = buildAssessmentPayload(email, source);
+  const assessmentPayload = buildAssessmentPayload(email, source, firstName, lastName);
   validateAssessmentPayload(assessmentPayload);
 
   try {
@@ -1755,7 +1925,7 @@ async function handleEmailSubmit(e, source) {
       showProgress(false);
       show('screen-thanks');
     } else {
-      throw new Error(result.message || 'Submission failed');
+      throw new Error((result.errors && result.errors[0] && result.errors[0].message) || result.error || 'Submission failed');
     }
   } catch (err) {
     console.error('Signup failed:', err);
@@ -1798,16 +1968,11 @@ async function shareResults() {
   }
 }
 
-$('header-cta').addEventListener('click', () => {
-  show('screen-landing');
-  setTimeout(() => {
-    const heroForm = document.querySelector('#email-form-hero input');
-    if (heroForm) heroForm.focus();
-  }, 500);
-});
+$('header-cta').addEventListener('click', startAssessment);
 
 $('take-assessment-btn').addEventListener('click', startAssessment);
 $('take-assessment-btn-2').addEventListener('click', startAssessment);
+$('take-assessment-btn-3').addEventListener('click', startAssessment);
 $('footer-assess').addEventListener('click', (e) => {
   e.preventDefault();
   startAssessment();
@@ -1822,17 +1987,64 @@ $('share-btn').addEventListener('click', shareResults);
 $('thanks-share').addEventListener('click', shareResults);
 $('thanks-home').addEventListener('click', restart);
 
-document.querySelectorAll('.email-form').forEach(form => {
+document.querySelectorAll('.email-form, .email-form-full').forEach(form => {
   const source =
-    form.id === 'email-form-hero' ? 'hero' :
-    form.id === 'email-form-bottom' ? 'bottom' :
-    form.id === 'email-form-result' ? 'result' : 'unknown';
+    form.id === 'email-form-result' ? 'assessment_result' : 'unknown';
   form.addEventListener('submit', (e) => handleEmailSubmit(e, source));
 });
 
 console.log('%c⬧ Above Average Club', 'color: #D4A93E; font-family: serif; font-size: 20px; font-weight: bold;');
 console.log('%cAverage is the new mediocre.', 'color: #D4A93E; font-style: italic;');
 console.log('%cForm submissions route through /api/assessment-submit.', 'color: #D4A93E; opacity: 0.7;');
+
+// ============================================================
+// 28-DAY LAUNCH COUNTDOWN
+// ============================================================
+// LARRY — To change the launch date, edit the line below.
+// Use ISO format: 'YYYY-MM-DDTHH:MM:SS'
+// Time is interpreted in the visitor's LOCAL timezone.
+// Currently set to: August 22, 2026 at 12:00 PM
+// (28 days from July 25, 2026)
+// ============================================================
+const LAUNCH_DATE = new Date('2026-08-22T12:00:00');
+
+function updateCountdown() {
+  const cdSection = document.getElementById('countdown-section');
+  if (!cdSection) return;
+  const now = new Date();
+  const diff = LAUNCH_DATE - now;
+
+  if (diff <= 0) {
+    // Launch reached — swap to "HERE WE ARE."
+    cdSection.innerHTML =
+      '<div class="countdown-eyebrow">The Doors Are Open</div>' +
+      '<div class="here-we-are">Here We Are.</div>' +
+      '<div class="countdown-tagline">The wait is over. The work begins.</div>';
+    if (window.__aacCountdownInterval) {
+      clearInterval(window.__aacCountdownInterval);
+    }
+    return;
+  }
+
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff / 3600000) % 24);
+  const mins  = Math.floor((diff / 60000) % 60);
+  const secs  = Math.floor((diff / 1000) % 60);
+
+  const pad = (n) => String(n).padStart(2, '0');
+
+  const dEl = document.getElementById('cd-days');
+  const hEl = document.getElementById('cd-hours');
+  const mEl = document.getElementById('cd-mins');
+  const sEl = document.getElementById('cd-secs');
+  if (dEl) dEl.textContent = pad(days);
+  if (hEl) hEl.textContent = pad(hours);
+  if (mEl) mEl.textContent = pad(mins);
+  if (sEl) sEl.textContent = pad(secs);
+}
+
+updateCountdown();
+window.__aacCountdownInterval = setInterval(updateCountdown, 1000);
 </script>
 
 </body>
