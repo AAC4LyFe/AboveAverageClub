@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Partnerships — Above Average Club</title>
+<meta name="description" content="Above Average Club is an instrument built for longitudinal study of human flourishing across five coequal dimensions. We welcome research collaboration with university faculty investigating formation, wellbeing, and spiritual engagement.">
+<meta property="og:title" content="Research Partnerships — Above Average Club">
+<meta property="og:description" content="AAC is an instrument. Instruments deserve to be studied.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aboveaverageclub.com/research">
+<meta property="og:image" content="https://aboveaverageclub.com/AAC-ComingSoon.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aboveaverageclub.com/research">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="aac-style.css">
+<style>
+  /* Research-page additions: scholarly foundation cards + references */
+  .foundation-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 32px 0 20px 0;
+  }
+  @media (min-width: 740px) { .foundation-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .foundation-card {
+    padding: 26px 24px;
+    border: 1px solid var(--line);
+    background: var(--card-bg);
+    position: relative;
+  }
+  .foundation-card .f-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    opacity: 0.75;
+    margin-bottom: 10px;
+  }
+  .foundation-card h4 {
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+    line-height: 1.25;
+  }
+  .foundation-card .f-body {
+    font-size: 14px;
+    color: var(--bone);
+    opacity: 0.85;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .foundation-card .f-scholars {
+    font-family: 'Cinzel', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--gold);
+    opacity: 0.8;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .citation {
+    color: var(--gold);
+    font-size: 0.9em;
+    font-style: italic;
+    opacity: 0.85;
+  }
+
+  .references {
+    margin-top: 28px;
+    padding: 28px 24px;
+    border: 1px solid var(--line);
+    background: rgba(0, 0, 0, 0.3);
+  }
+  .references h3 {
+    margin-top: 0;
+    margin-bottom: 18px;
+  }
+  .references .ref-group {
+    margin-bottom: 20px;
+  }
+  .references .ref-group-label {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 10px;
+  }
+  .references ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: ref;
+  }
+  .references ol li {
+    counter-increment: ref;
+    padding-left: 32px;
+    position: relative;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--bone);
+    opacity: 0.85;
+    margin-bottom: 12px;
+  }
+  .references ol li::before {
+    content: counter(ref, upper-roman) ".";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: var(--gold);
+    opacity: 0.7;
+    width: 28px;
+    font-size: 11px;
+  }
+  .references ol li .ref-authors {
+    font-weight: 600;
+    color: var(--bone);
+  }
+  .references ol li .ref-title {
+    font-style: italic;
+    color: var(--gold);
+    opacity: 0.9;
+  }
+  .references ol li .ref-source {
+    opacity: 0.65;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="/">
+      <div class="logo-mark"><span>AAC</span></div>
+      <span class="logo-text">Above Average Club</span>
+    </a>
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">Menu</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/framework">Framework</a>
+      <a href="/research" class="current">Research</a>
+      <a href="/pricing">Pricing</a>
+      <a class="nav-cta" href="/#take-assessment">Take the Assessment</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-hero">
+    <div class="page-eyebrow">Research</div>
+    <h1 class="page-title">An Invitation to<br>Research Partnership</h1>
+    <p class="page-subtitle">AAC is an instrument. Instruments deserve to be studied.</p>
+  </div>
+
+  <div class="page-body">
+
+    <div class="section">
+      <div class="section-eyebrow">Why AAC Is Open to Research</div>
+      <h2>An Instrument Built to Be Studied</h2>
+      <p class="lead">Above Average Club was built with longitudinal measurement at its core.</p>
+      <p>The structure of the assessment — 20 items across five coequal dimensions, administered at Day 1, Day 30, Day 60, and Day 90 — produces exactly the kind of data that permits rigorous research into human formation over time.</p>
+      <p>AAC welcomes collaboration with academic researchers whose interests align with the instrument's framework. We are not an engagement-metrics product performing wellness theater for marketing purposes. We are a measurement instrument built to be studied — and we would rather be studied than celebrated.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-eyebrow">The Scholarly Foundation</div>
+      <h2>Four Research Traditions AAC Stands On</h2>
+      <p>AAC's framework is not improvised. It is grounded in four distinct bodies of empirical literature, each of which contributes to a specific design decision in the instrument.</p>
+
+      <div class="foundation-grid">
+
+        <div class="foundation-card">
+          <div class="f-eyebrow">Tradition I</div>
+          <h4>Multidimensional<br>Eudaimonic Wellbeing</h4>
+          <p class="f-body">Thirty-five years of scholarship on measuring human flourishing across multiple distinct dimensions, grounded in clinical, developmental, existential, and humanistic psychology. Validates the structural conviction that wellbeing cannot be compressed into a single score. Ryff's work has been validated across cultures, including recent 20-year longitudinal trajectories in a national sample and cross-cultural validations.</p>
+          <div class="f-scholars">Carol D. Ryff (2023, 2024, 2026); Boylan, Choi, Kirsch &amp; Ryff (2025)</div>
+        </div>
+
+        <div class="foundation-card">
+          <div class="f-eyebrow">Tradition II</div>
+          <h4>Global Flourishing<br>Measurement</h4>
+          <p class="f-body">A comprehensive framework measuring flourishing across six coequal domains — happiness and life satisfaction, mental and physical health, meaning and purpose, character and virtue, close social relationships, and financial stability. The Global Flourishing Study (N = 202,898 across 22 countries) provides the most robust contemporary dataset validating multidimensional flourishing measurement. Treats meaning and purpose as a coequal domain, not a subcategory.</p>
+          <div class="f-scholars">Tyler J. VanderWeele &amp; the Harvard Human Flourishing Program (2021–2026)</div>
+        </div>
+
+        <div class="foundation-card">
+          <div class="f-eyebrow">Tradition III</div>
+          <h4>Spiritual Engagement<br>as Independent Predictor</h4>
+          <p class="f-body">A growing body of empirical work demonstrating that religiosity and spirituality are independent and measurable contributors to psychological wellbeing — distinct from, not reducible to, mental health constructs. Particular relevance for research with Black young adults, for whom spirituality has been shown to protect against suicidal ideation through pathways of hope and meaning, and predict wellbeing in early college.</p>
+          <div class="f-scholars">Lisa Miller (2019); McClintock et al. (2019); Gilbertson et al. (2022); Goodwill &amp; Hope (2024); Hope et al. (2024)</div>
+        </div>
+
+        <div class="foundation-card">
+          <div class="f-eyebrow">Tradition IV</div>
+          <h4>Multiphase Optimization<br>of Multicomponent Interventions</h4>
+          <p class="f-body">A rigorous methodological framework (MOST) for optimizing interventions built from multiple components. Permits component analysis through factorial and fractional-factorial designs — enabling researchers to isolate which pieces of a multicomponent intervention are actually producing observed effects. Directly applicable to AAC's four-pillar daily formation rhythm.</p>
+          <div class="f-scholars">Linda M. Collins; Szeszulski &amp; Guastaferro (2024); Watkins &amp; Newbold (2020)</div>
+        </div>
+
+      </div>
+
+      <div class="callout" style="margin-top:28px;">
+        <p><strong>The departure.</strong> AAC treats the spiritual dimension as coequal with the other four — rather than omitting it, subordinating it to mental health, or relegating it to demographic variable status. VanderWeele, Haque &amp; Peteet (2026) argue that this omission is a measurement blind spot even within psychiatry itself. AAC's architecture addresses that gap by design.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-eyebrow">Priority Partnership Context</div>
+      <h2>Why HBCU Partnerships Matter</h2>
+      <p>The empirical literature on student wellbeing at Historically Black Colleges and Universities names two converging realities:</p>
+      <ul>
+        <li><strong>Significant unmet mental health need.</strong> Systematic assessments of HBCU student populations have documented high prevalence of depression and anxiety, combined with low utilization of available mental health resources and persistent stigma around help-seeking — particularly among Black male students. <span class="citation">(Moore et al., 2022; Wang &amp; Goodman, 2021; Ayyad et al., 2023; Gere &amp; Salimi, 2025)</span></li>
+        <li><strong>Spirituality as cultural strength and protective factor.</strong> For Black emerging adults, spirituality functions as an independent protective factor against suicidal ideation and depression, operating through pathways of hope and meaning in life. Yet most contemporary wellbeing instruments either exclude the spiritual dimension or subordinate it. <span class="citation">(Quinn et al., 2023; Goodwill &amp; Hope, 2024; Hope et al., 2024; Golden et al., 2025)</span></li>
+      </ul>
+      <p>These realities converge on an institutional context in which a formation instrument that measures the spiritual dimension as coequal — and that treats the whole person without collapsing spirituality into mental health — has particular theoretical and practical relevance.</p>
+      <p>Research partnerships with HBCUs allow AAC to be validated with the population its design was built to serve well, while contributing to a literature that has historically been undersupported by instruments built for other demographics.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-eyebrow">Research Questions</div>
+      <h2>Questions AAC Is Open to Investigating</h2>
+      <p>Among the research questions AAC is prepared to support collaboratively with qualified academic partners:</p>
+      <ul>
+        <li><strong>Longitudinal flourishing change.</strong> Does engagement with AAC's assessment-and-formation cycle over 90 days produce measurable change in self-reported flourishing — overall and dimension by dimension? Validation of the instrument's responsiveness relative to established measures such as Ryff's Psychological Well-Being Scales and the Harvard Human Flourishing Measure. <span class="citation">(Weziak-Bialowolska et al., 2021; Chen et al., 2022)</span></li>
+        <li><strong>The spiritual dimension in populations where it matters most.</strong> How does the spiritual dimension score correlate with the other four dimensions in populations for whom spiritual identity is self-reported as central? Does engagement with explicitly spiritual formation content produce change beyond the spiritual dimension itself — and is that cross-dimensional transfer stronger in Black emerging adult populations than in the general population? <span class="citation">(Hope et al., 2024; Goodwill &amp; Hope, 2024)</span></li>
+        <li><strong>Component analysis of the four daily content pillars.</strong> Which of AAC's four content pillars — Scripture, Call to Action, Quote, Chant — is most strongly associated with formation change? AAC is specifically prepared to support studies using the Multiphase Optimization Strategy (MOST) framework to isolate independent and interaction effects of each content pillar through factorial or fractional-factorial designs. <span class="citation">(Szeszulski &amp; Guastaferro, 2024; Green et al., 2024)</span></li>
+        <li><strong>HBCU developmental patterns.</strong> What developmental patterns emerge across the five dimensions in longitudinal studies of HBCU students, and how do these patterns compare to published longitudinal data from predominantly white institutions? What role does spiritual engagement play in moderating the relationship between race-related stress and student flourishing? <span class="citation">(Williams et al., 2025; Thyden et al., 2023)</span></li>
+        <li><strong>Formation across life stages.</strong> How do dimensional patterns differ between early college students, mid-career adults, and older adults engaging the same instrument? Educational and age-based trajectories in AAC compared with the 20-year MIDUS national dataset trajectories. <span class="citation">(Boylan et al., 2025)</span></li>
+      </ul>
+      <p>These questions are offered as starting points. The specific research question for any partnership is appropriately shaped by the faculty principal investigator in dialogue with AAC.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-eyebrow">What We Provide</div>
+      <h2>What AAC Brings to a Research Partnership</h2>
+      <p>AAC is prepared to provide to qualified research partners:</p>
+      <ul>
+        <li><strong>The Above Average Assessment instrument</strong> — 20 items across five dimensions, administration protocols, scoring documentation, and interleaved item ordering.</li>
+        <li><strong>Daily formation content</strong> — the full four-pillar daily rhythm (Scripture, Call to Action, Quote, Chant), configurable by study design to support component analysis.</li>
+        <li><strong>Anonymized participant data</strong> under IRB-approved protocols and formal data use agreements.</li>
+        <li><strong>Technical and data architecture</strong> adapted for FERPA compliance and institutional review standards — including anonymization, informed consent flows, and data processing agreements.</li>
+        <li><strong>A modest financial contribution</strong> to studies that scope within AAC's operational capacity — typically covering participant incentives, research assistant support, and required technical adaptations.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-eyebrow">What We Ask</div>
+      <h2>Standards of Academic Collaboration</h2>
+      <p>AAC asks of research partners the normal standards of institutional collaboration:</p>
+      <ul>
+        <li><strong>University faculty serving as principal investigator(s).</strong> The academic research team owns the research design, protocol, and methodology.</li>
+        <li><strong>IRB approval before participant enrollment.</strong> No participant data is collected until a university's Institutional Review Board has approved the protocol.</li>
+        <li><strong>A formal Memorandum of Understanding</strong> governing the partnership — scope, timeline, responsibilities, and terms.</li>
+        <li><strong>A Data Use Agreement</strong> specifying privacy protections, data retention, and permitted analyses.</li>
+        <li><strong>Publication rights owned by the research team</strong>, with appropriate industry acknowledgment of AAC and Skye Pointe, LLC.</li>
+      </ul>
+      <p>AAC is not seeking marketing endorsement, promotional access, or student contact outside the research protocol. Any partnership is proposed as genuine scholarly collaboration whose outcomes are owned by the academic team.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-eyebrow">Priority Interest</div>
+      <h2>Where AAC Is Most Eager to Partner</h2>
+      <p>AAC has particular interest in research partnerships with institutions whose founding missions already honor the whole-person formation framework AAC was built to measure:</p>
+      <ul>
+        <li><strong>Historically Black Colleges and Universities</strong> — particularly those with faith-rooted founding missions whose student populations hold spiritual identity as central to self-understanding.</li>
+        <li><strong>Christian colleges and universities</strong> whose stated institutional purpose addresses academic, social, and spiritual formation together.</li>
+        <li><strong>Faith-based institutions and seminaries</strong> whose formation traditions treat the spiritual and intellectual as inseparable.</li>
+      </ul>
+      <p>These institutional contexts align with the specific empirical commitments AAC was built to honor. AAC welcomes conversations with faculty at other types of institutions as well — the alignment above reflects priority, not exclusivity.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-eyebrow">The Research Brief</div>
+      <h2>Available on Request</h2>
+      <p>The full AAC Research Brief is a multi-page document covering:</p>
+      <ul>
+        <li>The theoretical foundation of the instrument (Ryff, VanderWeele, PERMA, WHO-5, Miller, Koenig)</li>
+        <li>Detailed instrument structure and psychometric design decisions</li>
+        <li>Specific proposed research questions with hypothesized mechanisms</li>
+        <li>Partnership structure, timeline, and resource commitments</li>
+        <li>Data architecture and privacy framework (FERPA alignment path)</li>
+      </ul>
+      <p>The brief is shared with faculty who have expressed interest in exploring a research collaboration. It is not a sales document. It is a scholarly conversation starter.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-eyebrow">Selected Reading</div>
+      <h2>A Partial Reading List</h2>
+      <p>The references below name a portion of the empirical literature on which AAC's framework stands. The list is selective, not exhaustive, and favors recent work (2019–2026) to signal the active research conversations AAC is prepared to join.</p>
+
+      <div class="references">
+        <h3>Partial Bibliography</h3>
+
+        <div class="ref-group">
+          <div class="ref-group-label">Multidimensional Wellbeing Measurement</div>
+          <ol>
+            <li><span class="ref-authors">Ryff, C. D.</span> (2023). <span class="ref-title">Contributions of eudaimonic well-being to mental health practice.</span> <span class="ref-source">Mental Health &amp; Prevention. PMC10769108.</span></li>
+            <li><span class="ref-authors">Ryff, C. D.</span> (2024). <span class="ref-title">The privilege of well-being in an increasingly unequal society.</span> <span class="ref-source">PMC11694774.</span></li>
+            <li><span class="ref-authors">Boylan, J. M., Choi, J. H., Kirsch, J. A., &amp; Ryff, C. D.</span> (2025). <span class="ref-title">Educational disparities in 20-year trajectories of psychological well-being in a national sample.</span> <span class="ref-source">PMC11968840.</span></li>
+            <li><span class="ref-authors">Ryff, C. D.</span> (2026). <span class="ref-title">Eudaimonia as personal growth: Decades of research and needed future directions.</span> <span class="ref-source">PMC13296169.</span></li>
+          </ol>
+        </div>
+
+        <div class="ref-group">
+          <div class="ref-group-label">Global Flourishing (Harvard Human Flourishing Program)</div>
+          <ol>
+            <li><span class="ref-authors">Weziak-Bialowolska, D., Bialowolski, P., Lee, M. T., Chen, Y., VanderWeele, T. J., &amp; McNeely, E.</span> (2021). <span class="ref-title">Psychometric properties of flourishing scales from a comprehensive well-being assessment.</span> <span class="ref-source">Frontiers in Psychology. PMC8097094.</span></li>
+            <li><span class="ref-authors">Chen, Y., Weziak-Bialowolska, D., Lee, M. T., Bialowolski, P., McNeely, E., &amp; VanderWeele, T. J.</span> (2022). <span class="ref-title">Longitudinal associations between domains of flourishing.</span> <span class="ref-source">Scientific Reports. PMC8854559.</span></li>
+            <li><span class="ref-authors">Lomas, T., Bradshaw, M., Case, B., Cowden, R. G., et al.</span> (2025). <span class="ref-title">The development of the Global Flourishing Study questionnaire: Charting the evolution of a new 109-item inventory of human flourishing.</span> <span class="ref-source">PMC12042518.</span></li>
+            <li><span class="ref-authors">Zambelli, M., Tse, D. C. K., Cowden, R. G., Höltge, J., Johnson, B. R., Padgett, R. N., &amp; VanderWeele, T. J.</span> (2025). <span class="ref-title">The psychometric network of individual flourishing across nationally representative samples from 22 countries.</span> <span class="ref-source">PMC12361562.</span></li>
+            <li><span class="ref-authors">VanderWeele, T. J., Haque, O. S., &amp; Peteet, J. R.</span> (2026). <span class="ref-title">What psychiatry measures, and what it misses: Flourishing as a blind spot in patient-centered care.</span> <span class="ref-source">PMC13561093.</span></li>
+          </ol>
+        </div>
+
+        <div class="ref-group">
+          <div class="ref-group-label">Spirituality, Religion, and Flourishing</div>
+          <ol>
+            <li><span class="ref-authors">Miller, L.</span> (2019). <span class="ref-title">The pervasive orienting power of religiousness and spirituality.</span> <span class="ref-source">Journal of Research on Adolescence. PMID 31206879.</span></li>
+            <li><span class="ref-authors">McClintock, C. H., Anderson, M., Svob, C., Wickramaratne, P., Neugebauer, R., Miller, L., &amp; Weissman, M. M.</span> (2019). <span class="ref-title">Multidimensional understanding of religiosity/spirituality: Relationship to major depression and familial risk.</span> <span class="ref-source">PMC6513730.</span></li>
+            <li><span class="ref-authors">Gilbertson, M. K., Brady, S. T., Ablorh, T., Logel, C., &amp; Schnitker, S. A.</span> (2022). <span class="ref-title">Closeness to God, spiritual struggles, and wellbeing in the first year of college.</span> <span class="ref-source">PMC9008207.</span></li>
+            <li><span class="ref-authors">Quinn, C. R., Waller, B., Hughley, A., Boyd, D., et al.</span> (2023). <span class="ref-title">The relationship between religion, substance misuse, and mental health among Black youth.</span> <span class="ref-source">PMC10673626.</span></li>
+            <li><span class="ref-authors">Goodwill, J. R., &amp; Hope, M. O.</span> (2024). <span class="ref-title">Religion and suicide in Black emerging adults: Examining pathways through hope and meaning in life.</span> <span class="ref-source">PMID 38244102.</span></li>
+            <li><span class="ref-authors">Hope, M. O., Nguyen, A. W., Taylor, R. J., &amp; Chatters, L.</span> (2024). <span class="ref-title">Correlates of spirituality among African American and Black Caribbean emerging adults.</span> <span class="ref-source">PMC11027557.</span></li>
+            <li><span class="ref-authors">Golden, K., Raynor, P., Worthy, K., Vick, L., &amp; Tavakoli, A. S.</span> (2025). <span class="ref-title">Exploring religiosity, perceived mental health, and coping behaviors of undergraduate African American college students in the South.</span> <span class="ref-source">PMC12106747.</span></li>
+          </ol>
+        </div>
+
+        <div class="ref-group">
+          <div class="ref-group-label">HBCU Student Wellbeing and Mental Health</div>
+          <ol>
+            <li><span class="ref-authors">Bernard, D. L., Jones, S. C. T., &amp; Volpe, V. V.</span> (2020). <span class="ref-title">Impostor phenomenon and psychological well-being: The moderating roles of John Henryism and school racial composition among Black college students.</span> <span class="ref-source">PMC7377315.</span></li>
+            <li><span class="ref-authors">Wang, S. X., &amp; Goodman, J.</span> (2021). <span class="ref-title">Mental health of HBCU college students during the COVID-19 pandemic.</span> <span class="ref-source">PMID 35622998.</span></li>
+            <li><span class="ref-authors">Moore, J. R., Pollio, D. E., Tamminga, C., Wiles, P., &amp; North, C. S.</span> (2022). <span class="ref-title">A systematic mental health assessment of first-year students at a historically Black college.</span> <span class="ref-source">PMID 35849766.</span></li>
+            <li><span class="ref-authors">Thyden, N. H., McGuire, C., Slaughter-Acey, J., Widome, R., Warren, J. R., &amp; Osypuk, T. L.</span> (2023). <span class="ref-title">Estimating the long-term causal effects of attending Historically Black Colleges or Universities on depressive symptoms.</span> <span class="ref-source">PMC10372863.</span></li>
+            <li><span class="ref-authors">Ayyad, A. A., Maestri, T. J., Harris, S., Casanova, N., &amp; Ibrahim, H.</span> (2023). <span class="ref-title">Assessing underutilization of mental health resources at a Historically Black College and University (HBCU).</span> <span class="ref-source">PMC10775398.</span></li>
+            <li><span class="ref-authors">Gere, B., &amp; Salimi, N.</span> (2025). <span class="ref-title">Mental health literacy, stigma, and help-seeking behavior among Black male college students in Historically Black Universities.</span> <span class="ref-source">PMC11848867.</span></li>
+            <li><span class="ref-authors">Williams, T. R., Erving, C. L., Crayton, L. S., Tookes-Williams, K., Mashburn, R., &amp; Moses, M. A.</span> (2025). <span class="ref-title">Anticipatory race-related stress and general worry among Black women students at an HBCU: The mediating effects of internal psychological resources.</span> <span class="ref-source">PMC12572699.</span></li>
+          </ol>
+        </div>
+
+        <div class="ref-group">
+          <div class="ref-group-label">Multicomponent Intervention Research (MOST Framework)</div>
+          <ol>
+            <li><span class="ref-authors">Watkins, E. R., &amp; Newbold, A.</span> (2020). <span class="ref-title">Factorial designs help to understand how psychological therapy works.</span> <span class="ref-source">Frontiers in Psychology. PMC7240021.</span></li>
+            <li><span class="ref-authors">Carcone, A. I., Ellis, D. A., Eggly, S., MacDonell, K. E., et al.</span> (2020). <span class="ref-title">Improving diabetes management in emerging adulthood: An intervention development study using the Multiphase Optimization Strategy.</span> <span class="ref-source">PMC7609201.</span></li>
+            <li><span class="ref-authors">Szeszulski, J., &amp; Guastaferro, K.</span> (2024). <span class="ref-title">Optimization of implementation strategies using the Multiphase Optimization Strategy (MOST) framework: Practical guidance using the factorial design.</span> <span class="ref-source">PMC12466312.</span></li>
+            <li><span class="ref-authors">Green, S. M. C., Smith, S. G., Collins, L. M., &amp; Strayhorn, J. C.</span> (2024). <span class="ref-title">Decision-making in the Multiphase Optimization Strategy: Applying decision analysis for intervention value efficiency.</span> <span class="ref-source">PMC11282575.</span></li>
+          </ol>
+        </div>
+
+      </div>
+
+      <p style="margin-top:22px; font-size:13px; opacity:0.75; font-style:italic;">Note: AAC maintains this reading list as a living document. New entries are added as the empirical literature evolves and as specific research questions sharpen within our partnerships. Faculty interested in a more comprehensive bibliography — including unpublished working papers in our possession — may request it.</p>
+    </div>
+
+    <div class="contact-block">
+      <h3>Initiate a Conversation</h3>
+      <p>Research inquiries may be directed to:</p>
+      <p style="font-size:18px; margin-top:12px;"><a href="mailto:info@aboveaverageclub.com?subject=Research%20Inquiry">info@aboveaverageclub.com</a></p>
+      <p style="margin-top:10px; font-size:13px; opacity:0.75;">Please include "Research Inquiry" in the subject line.</p>
+      <p style="margin-top:22px; font-size:14px; font-style:italic; opacity:0.8;">We respond to every serious inquiry — typically within one week.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-mark"><span>AAC</span></div>
+  <div class="footer-motto">— Average Is the New Mediocre —</div>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/framework">Framework</a>
+    <a href="/research">Research</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/privacy">Privacy &amp; Terms</a>
+    <a href="mailto:info@aboveaverageclub.com">Contact</a>
+  </div>
+  <div class="footer-copy">© Above Average Club. All rights reserved.</div>
+  <div class="footer-owner">A Skye Pointe, LLC Company</div>
+</footer>
+
+<script>
+  document.getElementById('mobile-toggle').addEventListener('click', function() {
+    document.getElementById('site-nav').classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>
