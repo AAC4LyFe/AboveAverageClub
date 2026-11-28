@@ -17,28 +17,46 @@
 
 <!--
 ============================================================
-LARRY — HOW THE FORM IS WIRED (FORMSPREE)
+LARRY — HOW THE FORM IS WIRED
 ============================================================
 
-The assessment results form on this page sends submissions to
-Formspree, which forwards them to info@profitablefellows.com.
+The plan: Vercel hosts your site and a Vercel Function handles
+email delivery. Secrets belong in Vercel Environment Variables —
+not in this HTML file.
 
-BEFORE THIS FILE WILL CAPTURE REAL SUBMISSIONS:
-  Search this file for: PASTE_YOUR_FORMSPREE_FORM_ID_HERE
-  Replace it with the form ID Formspree gives you (see setup
-  instructions in your chat with Claude). Keep the quotes.
-  Save the file. Commit to GitHub. Vercel redeploys automatically.
+STEP 1 — Configure email environment variables
+  In Vercel Project Settings → Environment Variables, add either:
+  - WEB3FORMS_ACCESS_KEY for admin waitlist/assessment notifications, or
+  - RESEND_API_KEY and RESULT_EMAIL_FROM for admin notifications.
+  To email assessment results to the person who took the assessment,
+  RESEND_API_KEY and RESULT_EMAIL_FROM are required.
+  Optional: ASSESSMENT_ADMIN_EMAIL defaults to info@profitablefellows.com.
 
-WHAT YOU RECEIVE per submission at info@profitablefellows.com:
-  - First name, last name, email
-  - Overall score and rank
-  - Score for each of the 5 dimensions
-  - Strongest and weakest dimension
+STEP 2 — Deploy
+  Commit this file and api/assessment-submit.js, then deploy through Vercel.
 
-WHAT THE ASSESSMENT-TAKER RECEIVES:
-  - Free tier: nothing automatic — you respond manually
-  - Professional tier ($30/mo): Formspree autoresponder sends
-    them a confirmation with their submission data
+STEP 3 — Test the full flow
+  Open the live site, take the assessment, submit your email, and confirm:
+  - info@profitablefellows.com receives the assessment details.
+  - The assessment taker receives their result email.
+
+STEP 4 — Point your domain if needed
+  In Vercel: Your project → Settings → Domains → Add Domain
+  Type aboveaverageclub.com and follow Vercel's DNS instructions.
+  Update DNS at your registrar (GoDaddy, Namecheap, etc.)
+  DNS propagation takes 1–24 hours. The site is already live —
+  the custom domain is cosmetic.
+
+STEP 5 — Share the link
+  Send the URL to one person. That's the finish line.
+  AAC exists in the world.
+
+============================================================
+LATER (not this weekend):
+When you need proper newsletter delivery, sign up for Beehiiv,
+export your assessment submissions from your inbox or email provider
+dashboard, and import to Beehiiv as a starting list. That's a
+future problem for future-Larry.
 ============================================================
 -->
 
@@ -1282,17 +1300,17 @@ WHAT THE ASSESSMENT-TAKER RECEIVES:
       </div>
 
       <div class="results-waitlist">
-        <h3>Get your full report<br>emailed to you.</h3>
-        <p>Your score. Your five dimensions. Your first above average action for tomorrow. Delivered as a keepable email you can return to any time.</p>
+        <h3>Email me my results<br>and join the list.</h3>
+        <p>Enter your email and we will send your assessment results to you, while keeping your spot on the Above Average Club waitlist.</p>
         <form class="email-form-full" id="email-form-result">
           <div class="name-row">
             <input class="email-input" type="text" name="first_name" placeholder="First name" required autocomplete="given-name">
             <input class="email-input" type="text" name="last_name" placeholder="Last name" required autocomplete="family-name">
           </div>
           <input class="email-input" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-          <button class="btn-submit" type="submit">Send My Report</button>
+          <button class="btn-submit" type="submit">Email My Results</button>
         </form>
-        <div class="form-note">Your score comes with you. Nothing else.</div>
+        <div class="form-note">Your score will be emailed to you and saved with your waitlist signup.</div>
       </div>
 
       <div class="share-row">
@@ -1325,18 +1343,12 @@ WHAT THE ASSESSMENT-TAKER RECEIVES:
 
 <script>
 // ============================================================
-// FORM HANDLING — WIRED TO FORMSPREE
+// FORM HANDLING — POSTS TO A VERCEL FUNCTION
 // ============================================================
-// Sign up at formspree.io. Create a new form set to send
-// submissions to info@profitablefellows.com. Formspree will
-// give you a URL like https://formspree.io/f/xnqewrbg.
-// Paste the FORM ID (the part after /f/) below.
-// Free tier: 50 submissions per month, notifications only.
-// Professional ($30/mo): adds autoresponder for the submitter.
+// The serverless function at /api/assessment-submit sends admin
+// notifications and participant result emails. Configure delivery
+// with Vercel environment variables instead of exposing keys here.
 // ============================================================
-
-const FORMSPREE_FORM_ID = "xdaqpgpg";
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/" + FORMSPREE_FORM_ID;
 
 // ============================================================
 // THE 20 QUESTIONS — INTERLEAVED ORDER
@@ -1617,6 +1629,30 @@ const ACTIONS = {
 let step = 0;
 let answers = {};
 let lastResults = null;
+const DIMENSION_KEY_MAP = {
+  Spiritual: 'spiritual_score',
+  Physical: 'physical_score',
+  Intellectual: 'intellectual_score',
+  Social: 'social_score',
+  Emotional: 'emotional_score',
+};
+const REQUIRED_ASSESSMENT_KEYS = [
+  '_subject',
+  'first_name',
+  'last_name',
+  'email',
+  'source',
+  'score',
+  'rank',
+  'weakest_dimension',
+  'strongest_dimension',
+  'spiritual_score',
+  'physical_score',
+  'intellectual_score',
+  'social_score',
+  'emotional_score',
+];
+const MAX_ASSESSMENT_SCORE = 20;
 
 const totalQ = QUESTIONS.length;
 const $ = (id) => document.getElementById(id);
@@ -1709,6 +1745,82 @@ function statusFor(score) {
   return { label: 'Neglected', cls: 'neglected' };
 }
 
+function formatScore(value) {
+  return Number.isFinite(value) ? value.toFixed(2) : 'N/A';
+}
+
+function titleCaseWord(word) {
+  if (!word) return '';
+  return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+}
+
+function deriveNameFromEmail(email) {
+  if (typeof email !== 'string') return { firstName: '', lastName: '' };
+  const local = (email.split('@')[0] || '').replace(/[^a-zA-Z0-9._-]/g, '');
+  const parts = local.split(/[._-]+/).filter(Boolean);
+  const firstName = titleCaseWord(parts[0] || '');
+  const lastName = titleCaseWord(parts[1] || '');
+  return { firstName, lastName };
+}
+
+function firstArrayValueOrFallback(value, fallback) {
+  return Array.isArray(value) && value[0] ? value[0] : fallback;
+}
+
+function buildAssessmentPayload(email, source, firstName, lastName) {
+  const derivedName = deriveNameFromEmail(email);
+  firstName = firstName || derivedName.firstName;
+  lastName = lastName || derivedName.lastName;
+  const hasResults = Boolean(lastResults);
+  const fullName = [firstName, lastName].filter(Boolean).join(' ') || 'Unknown';
+  const score = hasResults ? formatScore(lastResults.overall) : 'N/A';
+  const rank = hasResults ? lastResults.rank : 'N/A';
+  const normalizedSource = hasResults && source === 'assessment_result' ? 'assessment_result' : 'waitlist_' + source;
+  const subject = hasResults
+    ? `AAC Assessment: ${fullName} — ${score}/${MAX_ASSESSMENT_SCORE} ${rank}`
+    : `AAC Waitlist Signup: ${fullName}`;
+
+  const payload = {
+    _subject: subject,
+    first_name: firstName,
+    last_name: lastName,
+    email: email,
+    source: normalizedSource,
+    score: score,
+    rank: rank,
+    weakest_dimension: hasResults ? firstArrayValueOrFallback(lastResults.weakest, 'N/A') : 'N/A',
+    strongest_dimension: hasResults ? firstArrayValueOrFallback(lastResults.strongest, 'N/A') : 'N/A',
+    spiritual_score: 'N/A',
+    physical_score: 'N/A',
+    intellectual_score: 'N/A',
+    social_score: 'N/A',
+    emotional_score: 'N/A',
+  };
+
+  if (hasResults) {
+    Object.entries(DIMENSION_KEY_MAP).forEach(([dimension, key]) => {
+      if (lastResults.dimScores && Object.prototype.hasOwnProperty.call(lastResults.dimScores, dimension)) {
+        payload[key] = formatScore(lastResults.dimScores[dimension]);
+      }
+    });
+  }
+
+  return payload;
+}
+
+function validateAssessmentPayload(payload) {
+  const missingKeys = REQUIRED_ASSESSMENT_KEYS.filter(
+    key => !Object.prototype.hasOwnProperty.call(payload, key),
+  );
+  if (missingKeys.length) {
+    throw new Error('Missing payload fields: ' + missingKeys.join(', '));
+  }
+  const invalidTypeKeys = REQUIRED_ASSESSMENT_KEYS.filter(key => typeof payload[key] !== 'string');
+  if (invalidTypeKeys.length) {
+    throw new Error('Invalid payload field types: ' + invalidTypeKeys.join(', '));
+  }
+}
+
 function renderResults() {
   const r = computeResults();
   lastResults = r;
@@ -1792,63 +1904,22 @@ async function handleEmailSubmit(e, source) {
   const originalText = submitBtn.textContent;
   submitBtn.textContent = 'Sending...';
 
-  // Build subject line — includes name and score when available
-  const nameForSubject = (firstName || lastName) ? (firstName + ' ' + lastName).trim() : email;
-  const scoreForSubject = lastResults ? (' — ' + lastResults.overall.toFixed(2).replace(/\.?0+$/, '') + '/20 ' + lastResults.rank) : '';
+  const assessmentPayload = buildAssessmentPayload(email, source, firstName, lastName);
+  validateAssessmentPayload(assessmentPayload);
 
-  // Build payload for Formspree
-  // Note: Formspree special fields are prefixed with underscore.
-  //   _subject sets the notification email subject line.
-  //   The 'email' field is used automatically as the reply-to.
-  const payload = {
-    _subject: 'AAC Assessment: ' + nameForSubject + scoreForSubject,
-    first_name: firstName,
-    last_name: lastName,
-    email: email,
-    source: source,
-  };
-  if (lastResults) {
-    payload.score = lastResults.overall.toFixed(2);
-    payload.rank = lastResults.rank;
-    payload.weakest_dimension = lastResults.weakest[0];
-    payload.strongest_dimension = lastResults.strongest[0];
-    payload.spiritual_score = lastResults.dimScores['Spiritual'].toFixed(2);
-    payload.physical_score = lastResults.dimScores['Physical'].toFixed(2);
-    payload.intellectual_score = lastResults.dimScores['Intellectual'].toFixed(2);
-    payload.social_score = lastResults.dimScores['Social'].toFixed(2);
-    payload.emotional_score = lastResults.dimScores['Emotional'].toFixed(2);
-  }
-
-  // If the form ID hasn't been set yet, run in demo mode
-  // so Larry can still visually test the flow before deployment.
-  if (FORMSPREE_FORM_ID === 'PASTE_YOUR_FORMSPREE_FORM_ID_HERE') {
-    console.log('%c[DEMO MODE]', 'color: #D4A93E; font-weight: bold;', 'Formspree form ID not configured yet.');
-    console.log('Payload that would have been sent:', payload);
-    console.log('Get your form ID at formspree.io, then paste it into FORMSPREE_FORM_ID.');
-    setTimeout(() => {
-      submitBtn.textContent = originalText;
-      submitBtn.disabled = false;
-      showProgress(false);
-      show('screen-thanks');
-    }, 700);
-    return;
-  }
-
-  // Real submission to Formspree
   try {
-    const response = await fetch(FORMSPREE_ENDPOINT, {
+    const response = await fetch('/api/assessment-submit', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(assessmentPayload),
     });
 
     const result = await response.json();
-    // Formspree returns { ok: true } on success
-    if (response.ok && (result.ok === true || result.next)) {
-      console.log('%c[SUBMITTED]', 'color: #D4A93E; font-weight: bold;', payload);
+    if (result.success) {
+      console.log('%c[SUBMITTED]', 'color: #D4A93E; font-weight: bold;', assessmentPayload);
       submitBtn.textContent = originalText;
       submitBtn.disabled = false;
       showProgress(false);
@@ -1924,11 +1995,7 @@ document.querySelectorAll('.email-form, .email-form-full').forEach(form => {
 
 console.log('%c⬧ Above Average Club', 'color: #D4A93E; font-family: serif; font-size: 20px; font-weight: bold;');
 console.log('%cAverage is the new mediocre.', 'color: #D4A93E; font-style: italic;');
-if (FORMSPREE_FORM_ID === 'PASTE_YOUR_FORMSPREE_FORM_ID_HERE') {
-  console.log('%c⚠ Formspree form ID not configured. See instructions at top of file.', 'color: #d97757;');
-} else {
-  console.log('%cForm submissions route to Formspree.', 'color: #D4A93E; opacity: 0.7;');
-}
+console.log('%cForm submissions route through /api/assessment-submit.', 'color: #D4A93E; opacity: 0.7;');
 
 // ============================================================
 // 28-DAY LAUNCH COUNTDOWN
