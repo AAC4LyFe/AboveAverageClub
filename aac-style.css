@@ -297,3 +297,84 @@ footer.site-footer { background: var(--navy-deep); color: rgba(255,255,255,.75);
 .footer-copy { font-size: 12.5px; opacity: .65; }
 .footer-owner { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .55; margin-top: 6px; }
 @media (max-width: 860px) { #harmony-principle, #founding { grid-template-columns: 1fr !important; } }
+
+/* ============================================================
+   NAVY PAGES (Dec 5): solid navy page ground, ivory text, gold accents.
+   Overrides the light theme above.
+   ============================================================ */
+:root { --page: #0F1D32; --panel: #182C4B; --panel-2: #13243F; --text: #F4F1EA; --text-2: #D5DAE3; --text-3: #A9B2C3; --rule: rgba(244,241,234,0.12); }
+body { background: var(--page); color: var(--text); }
+header.site-header { background: rgba(9,19,34,0.94); border-bottom-color: var(--rule); }
+.logo { color: var(--text); }
+.logo-tag, .muted { color: var(--text-3); }
+nav.site-nav a { color: var(--text); }
+nav.site-nav a:hover, nav.site-nav a.current { color: var(--gold-soft); }
+nav.site-nav a.nav-cta { background: var(--gold); color: var(--navy); }
+nav.site-nav a.nav-cta:hover { background: var(--gold-soft); color: var(--navy); }
+.mobile-toggle { background: var(--panel); color: var(--text); border-color: var(--rule); }
+@media (max-width: 900px) { nav.site-nav.open { background: var(--navy-deep); border-bottom-color: var(--rule); } }
+h1.display, h2.h2, h3.h3, .q-text, .big-score, .price, .serif { color: var(--text); }
+.lead-text { color: var(--text-2); }
+.eyebrow, .pill { color: var(--gold-soft); }
+.pill { border-color: rgba(231,204,143,0.45); background: rgba(231,204,143,0.08); }
+.pill-dot { background: var(--emerald-soft); }
+.mark { background: rgba(200,159,79,0.22); color: var(--text); }
+.band-white { background: var(--panel-2); }
+.band-beige { background: var(--page); }
+.band-navy { background: radial-gradient(circle at top center, #1E3557 0%, var(--navy-deep) 100%); }
+.card, .dim-card, details.faq, .credential-card, .dim-item, .callout, .quiz-card, .move-box, .opt { background: var(--panel); border-color: var(--rule); color: var(--text); box-shadow: none; }
+.navy-card { background: var(--navy-deep); }
+.dim-card p, details.faq p, .dim-body p, .tier-card .muted { color: var(--text-3); }
+.dim-card h3, .dim-body h4, .pillar .word { color: var(--text); }
+.pillar .what, .check-list li::before { color: var(--gold-soft); }
+.pillar .time { color: var(--text-3); }
+.btn-navy { background: var(--gold); color: var(--navy); }
+.btn-navy:hover { background: var(--gold-soft); }
+.btn-outline { background: transparent; color: var(--text); border-color: rgba(244,241,234,0.35); }
+.btn-outline:hover { border-color: var(--gold); }
+.seg { background: var(--navy-deep); border-color: var(--rule); }
+.seg button { color: var(--text-3); }
+.seg button.active { background: var(--panel); color: var(--text); }
+.stat-row { border-top-color: var(--rule); }
+.stat-row .k { color: var(--text-3); }
+.input { background: var(--navy-deep); color: var(--text); border-color: rgba(244,241,234,0.2); }
+.input::placeholder { color: rgba(244,241,234,0.55); }
+.check { color: var(--text-2); }
+.form-msg.ok { color: var(--emerald-soft); }
+.form-msg.err { color: var(--coral-soft); }
+.progress { background: var(--navy-deep); }
+.q-meta, .linkbtn { color: var(--text-3); }
+.linkbtn:hover { color: var(--text); }
+.opt:hover { background: #1E3557; border-color: var(--gold); }
+.opt.selected { background: #22406A; border-color: var(--gold); }
+.opt .letter { background: var(--navy-deep); color: var(--gold-soft); }
+.opt.selected .letter { background: var(--gold); color: var(--navy); }
+.result-head { border-bottom-color: var(--rule); }
+.big-score small { color: var(--text-3); }
+.legend { color: var(--text-3); }
+.legend .dash { border-top-color: rgba(244,241,234,0.6); }
+.bar-track { background: var(--navy-deep); }
+.bar-avg { border-left-color: rgba(244,241,234,0.6); }
+.tone-emerald { color: var(--emerald-soft); background: rgba(52,211,153,0.10); border-color: rgba(52,211,153,0.35); }
+.tone-gold { color: var(--gold-soft); background: rgba(231,204,143,0.10); border-color: rgba(231,204,143,0.4); }
+.tone-coral { color: var(--coral-soft); background: rgba(224,122,95,0.10); border-color: rgba(224,122,95,0.4); }
+.care-card { background: #FFF7F2; color: #142033; }
+.care-card p { color: #142033; }
+.tier-card.featured { border-color: var(--gold); }
+.page-eyebrow { color: var(--gold-soft); border-color: rgba(231,204,143,0.45); background: rgba(231,204,143,0.08); }
+.page-title, .section h2, .section h3, .section ul li strong, .callout strong, .cred-big { color: var(--text); }
+.page-subtitle, .section p.lead { color: var(--gold-soft); }
+.section p, .section ul li { color: var(--text-2); }
+.section { border-top-color: var(--rule); }
+.section-eyebrow { color: var(--gold-soft); }
+.section a, a { color: var(--gold-soft); }
+.cred-label { color: var(--text-3); }
+.dim-badge { background: var(--navy-deep); }
+.doctrine-block, .contact-block { background: var(--navy-deep); border: 1px solid rgba(200,159,79,0.3); }
+footer.site-footer { border-top: 1px solid var(--rule); }
+/* Research page components (inline styles there are light-theme) */
+body .foundation-card, body .references { background: var(--panel); border-color: var(--rule); }
+body .foundation-card h4, body .references h3, body .references ol li .ref-authors { color: var(--text); }
+body .foundation-card .f-body, body .references ol li { color: var(--text-2); }
+body .foundation-card .f-scholars, body .citation, body .references ol li .ref-source { color: var(--text-3); }
+body .foundation-card .f-eyebrow, body .references .ref-group-label, body .references ol li::before { color: var(--gold-soft); }

@@ -10,6 +10,36 @@ function bar(v) {
     <td width="${Math.max(pct, 2)}%" style="background:${col};height:10px;border-radius:6px;font-size:0;line-height:0;">&nbsp;</td><td style="font-size:0;line-height:0;">&nbsp;</td></tr></table>`;
 }
 
+
+// Radar chart image for email (email apps cannot run charts). Drawn by QuickChart,
+// which receives only the five dimension scores — never a name or email address.
+function radarUrl(r) {
+  const cfg = {
+    type: 'radar',
+    data: {
+      labels: AAC.DIMS.map(d => d.label),
+      datasets: [
+        { label: 'Your line', data: AAC.DIMS.map(d => r.dims[d.key]), backgroundColor: 'rgba(200,159,79,0.30)', borderColor: '#C89F4F', borderWidth: 3, pointBackgroundColor: AAC.DIMS.map(d => r.dims[d.key] >= 3 ? '#1F8A5B' : (r.dims[d.key] <= 1 ? '#C8573D' : '#C89F4F')), pointRadius: 5 },
+        { label: 'The Average Line (2.0)', data: [2, 2, 2, 2, 2], fill: false, borderColor: '#8C93A1', borderDash: [6, 5], borderWidth: 2, pointRadius: 0 }
+      ]
+    },
+    options: {
+      legend: { position: 'bottom', labels: { fontColor: '#142033', fontSize: 13 } },
+      scale: { ticks: { min: 0, max: 4, stepSize: 1, backdropColor: 'rgba(0,0,0,0)', fontColor: '#8C93A1' }, pointLabels: { fontSize: 15, fontStyle: 'bold', fontColor: '#142033' }, gridLines: { color: '#E4DED3' }, angleLines: { color: '#E4DED3' } }
+    }
+  };
+  return 'https://quickchart.io/chart?w=520&h=440&bkg=white&c=' + encodeURIComponent(JSON.stringify(cfg));
+}
+
+function tierLadder(r) {
+  const cells = AAC.TIERS.slice().reverse().map(t => {
+    const on = t.name === r.tier.name;
+    const range = t.min === 85 ? '85–100' : t.min + '–' + (AAC.TIERS[AAC.TIERS.indexOf(t) - 1].min - 1);
+    return `<td width="20%" style="padding:8px 4px;text-align:center;font-size:11px;line-height:1.3;border-radius:6px;${on ? 'background:#0F1D32;color:#FFFFFF;font-weight:bold;' : 'background:#F1ECE3;color:#5B6576;'}">${L.esc(t.name)}<br><span style="font-size:10px;">${range}</span></td>`;
+  }).join('<td width="4" style="font-size:0;">&nbsp;</td>');
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0 4px;"><tr>${cells}</tr></table>`;
+}
+
 function reportEmail(first, r) {
   const rows = AAC.DIMS.map(d => {
     const v = r.dims[d.key];
@@ -33,6 +63,17 @@ function reportEmail(first, r) {
       <div style="font-size:13px;color:#B9C1CF;margin-top:6px;">Raw score: ${r.raw.toFixed(2)} / 20</div>
     </td></tr></table>
     <p style="color:#364256;">${L.esc(r.tier.summary)}</p>
+    ${tierLadder(r)}
+    <p style="margin:2px 0 0;font-size:12px;color:#5B6576;text-align:center;">Where your Harmony Score falls today</p>
+    <h3 style="font-family:Georgia,'Times New Roman',serif;font-size:19px;margin:24px 0 6px;">Your shape</h3>
+    <p style="margin:0 0 8px;font-size:13px;color:#5B6576;">A balanced life forms an even shape outside the dashed Average Line.</p>
+    <div style="text-align:center;"><img src="${radarUrl(r)}" width="520" alt="Your five-dimension chart: ${AAC.DIMS.map(d => d.label + ' ' + r.dims[d.key].toFixed(2)).join(', ')}" style="max-width:100%;height:auto;border:1px solid #E4DED3;border-radius:10px;"></div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 6px;background:#FAF8F5;border:1px solid #E4DED3;border-radius:10px;"><tr><td style="padding:16px 18px;">
+      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9A7631;font-weight:bold;">What your numbers mean</div>
+      <p style="margin:8px 0 6px;"><strong>The Harmony Index</strong> is the measuring tool: 20 honest questions across five parts of life — Spiritual, Physical, Intellectual, Social, and Emotional. Each part is scored from 0 to 4. A 2 is the Average Line.</p>
+      <p style="margin:0 0 6px;"><strong>Your Harmony Score</strong> is one number from 0 to 100. Half of it comes from your average across all five, and half from your lowest one. That is why balance counts — and why raising your lowest area lifts your score the most.</p>
+      <p style="margin:0;color:#5B6576;font-size:13px;">Your raw score (out of 20) simply adds the five together.</p>
+    </td></tr></table>
     <h3 style="font-family:Georgia,'Times New Roman',serif;font-size:19px;margin:22px 0 6px;">Your five dimensions</h3>
     <p style="margin:0 0 4px;font-size:13px;color:#5B6576;">Scale 0–4. The Average Line is 2.0.</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>
