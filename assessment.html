@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Five-Dimension Assessment — Above Average Club</title>
+<meta name="description" content="Twenty honest questions across the Spiritual, Physical, Intellectual, Social, and Emotional dimensions. See your Harmony Score in about three minutes.">
+<meta property="og:title" content="The Five-Dimension Assessment — Above Average Club">
+<meta property="og:description" content="Twenty honest questions across the Spiritual, Physical, Intellectual, Social, and Emotional dimensions. See your Harmony Score in about three minutes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aboveaverageclub.com/assessment">
+<link rel="canonical" href="https://aboveaverageclub.com/assessment">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aac-style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="Above Average Club home">
+      <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="3" y1="16" x2="21" y2="16" stroke="#8C93A1" stroke-width="1.6" stroke-dasharray="2.6 2.4"/><path d="M5 12.5L12 5.5L19 12.5" stroke="#C89F4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><span class="logo-name">Above Average Club</span><span class="logo-tag">Average Is the New Mediocre</span></span>
+    </a>
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="/">Home</a>
+      <a href="/framework">Framework</a>
+      <a href="/research">Research</a>
+      <a href="/membership">Membership</a>
+      <a href="/about">About</a>
+      <a class="nav-cta" href="/assessment">Take the Assessment</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- INTRO -->
+  <section class="band" id="screen-intro">
+    <div class="narrow center">
+      <span class="pill">Harmony Index v1.1 · Free</span>
+      <h1 class="display" style="font-size:clamp(36px,5.2vw,58px);">Where do you actually stand?</h1>
+      <p class="lead-text" style="margin:0 auto 26px;">Twenty questions across the five dimensions of a whole life. Answer for how things are, not how you wish they were. There are no trick questions and no timer.</p>
+      <button class="btn btn-navy" type="button" id="start-btn">Begin the Assessment →</button>
+      <div class="grid-3" style="margin-top:44px;text-align:left;">
+        <div class="card"><h3 class="h3">Your Harmony Score</h3><p class="muted">A 0–100 score: half your average, half your lowest dimension. Balance counts.</p></div>
+        <div class="card"><h3 class="h3">Your Biggest Lever</h3><p class="muted">The dimension where a small step lifts your whole score the most.</p></div>
+        <div class="card"><h3 class="h3">One Move Today</h3><p class="muted">A single, concrete, above-average action matched to your answers.</p></div>
+      </div>
+      <p class="muted" style="font-size:13px;margin-top:24px;">Your results appear on screen right away. Nothing is saved unless you choose to email yourself the report. AAC is a formation tool, not a medical or psychological assessment. <a href="/privacy">Privacy &amp; Terms</a></p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="band hidden" id="screen-quiz">
+    <div class="container">
+      <div class="card quiz-card">
+        <div class="q-meta"><span id="q-dim">Spiritual</span><span id="q-num">1 of 20</span></div>
+        <div class="progress"><div id="q-prog"></div></div>
+        <h2 class="q-text" id="q-text"></h2>
+        <div id="q-opts" role="radiogroup"></div>
+        <div class="q-nav">
+          <button class="linkbtn" type="button" id="q-back">← Back</button>
+          <span class="muted" style="font-size:13px;">Choose the answer closest to true right now.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="band hidden" id="screen-results">
+    <div class="container" style="max-width:1040px;">
+      <div class="card">
+        <div class="result-head">
+          <div>
+            <span class="eyebrow">Your result — here is your line</span>
+            <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;">
+              <div class="big-score"><span id="r-h">0</span> <small>/ 100</small></div>
+              <span class="tier-badge" id="r-tier"></span>
+            </div>
+            <p class="muted" style="max-width:600px;margin-top:10px;" id="r-summary"></p>
+          </div>
+          <div style="text-align:right;">
+            <div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">Raw score</div>
+            <div class="serif" style="font-size:30px;font-weight:700;"><span id="r-raw"></span> / 20</div>
+            <button class="btn btn-outline" type="button" id="share-btn" style="margin-top:10px;">↗ Share my score</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin:22px 0 10px;">
+          <div class="legend">
+            <span><i class="dash"></i>The Average Line (2.0)</span>
+            <span><i style="background:#1F8A5B"></i>Above the line (3–4)</span>
+            <span><i style="background:#C89F4F"></i>Near the line</span>
+            <span><i style="background:#C8573D"></i>Below the line (0–1)</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div><svg id="r-radar" role="img" aria-label="Your five-dimension radar chart"></svg>
+            <p class="muted center" style="font-size:13px;">A balanced life forms an even shape outside the dashed Average Line.</p></div>
+          <div id="r-bars"></div>
+        </div>
+      </div>
+
+      <div class="care-card hidden" id="r-care" style="margin-top:20px;">
+        <span class="eyebrow" style="color:#C8573D;">A note from our team</span>
+        <p>Some of your answers suggest you may be carrying something heavy right now. Please consider reaching out to a doctor, a counselor, a pastor, or someone you trust. AAC is meant to walk alongside real care — never replace it.</p>
+        <p style="margin-top:8px;"><strong>If you are in crisis or thinking about harming yourself, call or text 988</strong> (Suicide &amp; Crisis Lifeline, U.S.) or your local emergency number. Reaching out is above average.</p>
+      </div>
+
+      <div class="card move-card" style="margin-top:20px;">
+        <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;">
+          <div style="max-width:620px;">
+            <span class="eyebrow">Your next move · Biggest lever: <span id="r-low"></span></span>
+            <h2 class="h3" id="r-move-title"></h2>
+            <p class="muted" id="r-move-why"></p>
+            <div class="move-box">
+              <div class="eyebrow" style="margin-bottom:4px;">One above-average move today</div>
+              <p style="font-weight:600;" id="r-action"></p>
+            </div>
+          </div>
+          <div style="min-width:200px;">
+            <div class="muted" style="font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">Strongest dimension</div>
+            <div style="font-weight:700;color:#1F8A5B;margin-bottom:12px;" id="r-strong"></div>
+            <div class="muted" style="font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">Primary focus</div>
+            <div style="font-weight:700;color:#C8573D;" id="r-focus"></div>
+            <p class="muted" style="font-size:12.5px;margin-top:8px;" id="r-ties"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="navy-card" style="margin-top:20px;" id="report-card">
+        <span class="eyebrow">Get your full report</span>
+        <h2 class="serif" style="font-size:clamp(22px,3vw,30px);margin-bottom:6px;">Email me my Harmony report</h2>
+        <p class="muted" style="margin-bottom:16px;">Your scores, your biggest lever, and today’s move — in your inbox so you can come back to it. When the Founding Cohort opens in January 2027, you’ll hear about it first.</p>
+        <form id="report-form" novalidate>
+          <div class="form-row">
+            <input class="input" name="first_name" placeholder="First name" autocomplete="given-name" required maxlength="60">
+            <input class="input" name="last_name" placeholder="Last name" autocomplete="family-name" maxlength="60">
+            <input class="input" name="email" type="email" placeholder="Email address" autocomplete="email" required maxlength="120" style="flex-basis:240px;">
+          </div>
+          <label class="check" style="color:rgba(255,255,255,.8);"><input type="checkbox" name="witness" checked> Also send me the free Weekly Witness email. Unsubscribe anytime.</label>
+          <div class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
+          <div style="margin-top:16px;"><button class="btn btn-gold" type="submit">Send My Report</button></div>
+          <p class="form-msg" role="status"></p>
+          <p class="muted" style="font-size:12.5px;margin-top:10px;">By sending, you agree that we store your name, email, and answers to deliver your report. We never sell your data. <a href="/privacy" style="color:#E7CC8F;">Privacy &amp; Terms</a></p>
+        </form>
+      </div>
+
+      <p class="center" style="margin-top:26px;"><button class="linkbtn" type="button" id="retake">Retake the assessment</button></p>
+    </div>
+  </section>
+
+  <!-- SHARE MODAL -->
+  <div id="share-modal" class="hidden" style="position:fixed;inset:0;z-index:200;background:rgba(9,19,34,.7);display:flex;align-items:center;justify-content:center;padding:16px;">
+    <div class="card" style="max-width:460px;width:100%;max-height:92vh;overflow:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 class="h3" style="margin:0;">Share your line</h3>
+        <button class="linkbtn" type="button" id="share-close" aria-label="Close">✕</button>
+      </div>
+      <canvas id="share-canvas" width="1080" height="1080" style="width:100%;border-radius:12px;border:1px solid #E4DED3;"></canvas>
+      <div class="form-row" style="margin-top:14px;">
+        <button class="btn btn-navy" type="button" id="share-dl" style="flex:1;">Download image</button>
+        <button class="btn btn-outline" type="button" id="share-copy" style="flex:1;">Copy text</button>
+      </div>
+      <p class="form-msg" id="share-msg"></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span class="logo-mark" style="margin:0 auto;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="3" y1="16" x2="21" y2="16" stroke="#8C93A1" stroke-width="1.6" stroke-dasharray="2.6 2.4"/><path d="M5 12.5L12 5.5L19 12.5" stroke="#C89F4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <div class="footer-motto">Average Is the New Mediocre</div>
+  <div class="footer-links">
+    <a href="/">Home</a><a href="/assessment">Assessment</a><a href="/framework">Framework</a><a href="/research">Research</a><a href="/membership">Membership</a><a href="/about">About</a><a href="/privacy">Privacy &amp; Terms</a><a href="mailto:info@aboveaverageclub.com">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Above Average Club. All rights reserved.</div>
+  <div class="footer-owner">A Skye Pointe, LLC Company</div>
+</footer>
+
+<script src="/harmony.js"></script>
+<script src="/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var Q = AAC.QUESTIONS, step = 0, answers = [], result = null;
+  var $ = function (id) { return document.getElementById(id); };
+  function show(id) {
+    ['screen-intro', 'screen-quiz', 'screen-results'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
+    window.scrollTo(0, 0);
+  }
+  function labelOf(key) { return AAC.DIMS.filter(function (d) { return d.key === key; })[0].label; }
+
+  function renderQ() {
+    var q = Q[step];
+    $('q-dim').textContent = labelOf(q.dim);
+    $('q-num').textContent = (step + 1) + ' of 20';
+    $('q-prog').style.width = (step / 20 * 100) + '%';
+    $('q-text').textContent = q.text;
+    $('q-back').style.visibility = step === 0 ? 'hidden' : 'visible';
+    var box = $('q-opts'); box.innerHTML = '';
+    q.options.forEach(function (t, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt' + (answers[step] === i ? ' selected' : '');
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', answers[step] === i ? 'true' : 'false');
+      b.innerHTML = '<span class="letter">' + AAC.LETTERS[i] + '</span><span></span>';
+      b.lastChild.textContent = t;
+      b.addEventListener('click', function () { choose(i); });
+      box.appendChild(b);
+    });
+  }
+  function choose(i) {
+    answers[step] = i;
+    renderQ();
+    setTimeout(function () {
+      if (step < 19) { step++; renderQ(); } else { finish(); }
+    }, 180);
+  }
+  $('start-btn').addEventListener('click', function () { step = 0; answers = []; show('screen-quiz'); renderQ(); });
+  $('q-back').addEventListener('click', function () { if (step > 0) { step--; renderQ(); } });
+  $('retake').addEventListener('click', function () { step = 0; answers = []; show('screen-intro'); });
+
+  function finish() {
+    result = AAC.score(answers);
+    var r = result;
+    $('r-h').textContent = r.harmony;
+    $('r-raw').textContent = r.raw.toFixed(2).replace(/\.00$/, '');
+    var t = $('r-tier'); t.textContent = r.tier.name; t.className = 'tier-badge tone-' + r.tier.tone;
+    $('r-summary').textContent = r.tier.summary;
+    AACSite.drawRadar($('r-radar'), r.dims);
+
+    $('r-bars').innerHTML = '<h3 class="h3" style="font-size:18px;">Five dimensions · scale 0–4</h3>' + AAC.DIMS.map(function (d) {
+      var v = r.dims[d.key], c = AACSite.colorFor(v), tag = '', tone = '';
+      if (d.key === r.lowest.key && r.spread > 0) { tag = 'Biggest lever'; tone = 'tone-coral'; }
+      else if (v === r.max && v >= 3 && r.spread > 0) { tag = 'Strongest'; tone = 'tone-emerald'; }
+      else if (v >= 3) { tag = 'Above the line'; tone = 'tone-emerald'; }
+      else if (v <= 1) { tag = 'Below the line'; tone = 'tone-coral'; }
+      else { tag = 'Near the line'; tone = 'tone-gold'; }
+      return '<div class="bar-row"><div class="bar-top"><span><span class="bar-name">' + d.label + '</span><span class="tag ' + tone + '">' + tag +
+        '</span></span><strong style="color:' + c + '">' + v.toFixed(2) + ' / 4</strong></div><div class="bar-track"><div class="bar-fill" style="width:' +
+        (v / 4 * 100) + '%;background:' + c + '"></div><div class="bar-avg" title="Average Line (2.0)"></div></div></div>';
+    }).join('');
+
+    $('r-care').classList.toggle('hidden', !r.careFlag);
+    $('r-low').textContent = r.lowest.label;
+    $('r-move-title').textContent = (r.spread === 0 && r.min >= 3)
+      ? 'Sharpen ' + r.lowest.label + '. Keep raising the standard.'
+      : 'Start with ' + r.lowest.label + '. Raise the floor, lift the rest.';
+    $('r-move-why').textContent = (r.leverage.lowest > r.leverage.strongest)
+      ? 'You don’t need to overhaul all five dimensions by tomorrow. A quarter-point gain in ' + r.lowest.label + ' adds about ' + r.leverage.lowest +
+        ' points to your Harmony Score' + (r.leverage.strongest > 0 ? ' — more than the same gain in ' + r.strongest.label + ' (+' + r.leverage.strongest + ').' : '.') +
+        ' Your answers point to ' + r.lowestFacet.toLowerCase() + ' as the place to begin.'
+      : 'Your dimensions are even. Pick one edge to sharpen this month — your answers point to ' + r.lowestFacet.toLowerCase() + '.';
+    $('r-action').textContent = r.action;
+    $('r-strong').textContent = r.strongest.label + ' (' + r.dims[r.strongest.key].toFixed(2) + ' / 4)';
+    $('r-focus').textContent = r.lowest.label + ' (' + r.dims[r.lowest.key].toFixed(2) + ' / 4)';
+    $('r-ties').textContent = r.lowestTies.length > 1 ? 'Also tied at the bottom: ' + r.lowestTies.filter(function (x) { return x !== r.lowest.label; }).join(', ') + '. Start with just one.' : '';
+
+    var f = $('report-form'); f.classList.remove('hidden'); f.querySelector('.form-msg').textContent = '';
+    show('screen-results');
+  }
+
+  // Email report — success is shown only after the server confirms the email was sent.
+  $('report-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, msg = f.querySelector('.form-msg'), btn = f.querySelector('button[type=submit]');
+    var email = f.email.value.trim(), first = f.first_name.value.trim();
+    if (!first) { msg.className = 'form-msg err'; msg.textContent = 'Please enter your first name.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = 'form-msg err'; msg.textContent = 'Please enter a valid email address.'; return; }
+    btn.disabled = true; msg.className = 'form-msg'; msg.textContent = 'Sending your report…';
+    fetch('/api/assessment', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answers: answers, first_name: first, last_name: f.last_name.value.trim(), email: email,
+        witness: f.witness.checked, company: f.company.value, version: AAC.VERSION }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error((res.j && res.j.error) || 'error');
+        msg.className = 'form-msg ok';
+        msg.textContent = 'Sent. Your Harmony report is on its way to ' + email + '. If you don’t see it in a few minutes, check your spam or promotions folder.';
+        btn.textContent = 'Report sent';
+      })
+      .catch(function () {
+        btn.disabled = false;
+        msg.className = 'form-msg err';
+        msg.textContent = 'We couldn’t send your report just now, and nothing was emailed. Your results are still on this page — please try again in a minute, or screenshot this page.';
+      });
+  });
+
+  // Share card (1080×1080)
+  function drawShare() {
+    var r = result, c = $('share-canvas'), x = c.getContext('2d'), W = 1080;
+    var g = x.createRadialGradient(540, 0, 50, 540, 300, 900); g.addColorStop(0, '#182C4B'); g.addColorStop(1, '#091322');
+    x.fillStyle = g; x.fillRect(0, 0, W, W);
+    x.strokeStyle = 'rgba(200,159,79,.45)'; x.lineWidth = 3; x.strokeRect(36, 36, W - 72, W - 72);
+    x.textAlign = 'center';
+    x.fillStyle = '#E7CC8F'; x.font = '700 26px Inter, sans-serif'; x.fillText('ABOVE AVERAGE CLUB  ·  MY LINE', 540, 116);
+    x.fillStyle = '#FFFFFF'; x.font = '700 120px "Playfair Display", Georgia, serif'; x.fillText(r.harmony + ' / 100', 540, 250);
+    x.fillStyle = '#E7CC8F'; x.font = '600 30px Inter, sans-serif'; x.fillText('HARMONY SCORE  ·  ' + r.tier.name.toUpperCase(), 540, 302);
+    var cx = 540, cy = 600, R = 200;
+    function pt(i, v) { var a = Math.PI * 2 * i / 5 - Math.PI / 2, rr = v / 4 * R; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; }
+    function path(fn) { x.beginPath(); AAC.DIMS.forEach(function (d, i) { var p = fn(d, i); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }); x.closePath(); }
+    [1, 2, 3, 4].forEach(function (l) { path(function (d, i) { return pt(i, l); }); x.setLineDash(l === 2 ? [12, 9] : []); x.strokeStyle = l === 2 ? 'rgba(255,255,255,.6)' : 'rgba(255,255,255,.14)'; x.lineWidth = l === 2 ? 3 : 2; x.stroke(); });
+    x.setLineDash([]);
+    path(function (d, i) { return pt(i, Math.max(r.dims[d.key], .15)); });
+    x.fillStyle = 'rgba(200,159,79,.28)'; x.fill(); x.strokeStyle = '#C89F4F'; x.lineWidth = 5; x.stroke();
+    var offs = [[0, -48, 'center'], [32, 0, 'left'], [24, 34, 'left'], [-24, 34, 'right'], [-32, 0, 'right']];
+    AAC.DIMS.forEach(function (d, i) {
+      var v = r.dims[d.key], p = pt(i, Math.max(v, .15)), o = pt(i, 4), col = v >= 3 ? '#34D399' : (v <= 1 ? '#E07A5F' : '#E7CC8F');
+      x.beginPath(); x.arc(p[0], p[1], 11, 0, Math.PI * 2); x.fillStyle = col; x.fill();
+      x.textAlign = offs[i][2]; x.fillStyle = '#FFFFFF'; x.font = '700 28px Inter, sans-serif'; x.fillText(d.label, o[0] + offs[i][0], o[1] + offs[i][1]);
+      x.fillStyle = col; x.font = '600 25px Inter, sans-serif'; x.fillText(v.toFixed(2) + ' / 4', o[0] + offs[i][0], o[1] + offs[i][1] + 32);
+    });
+    x.textAlign = 'center'; x.fillStyle = 'rgba(255,255,255,.8)'; x.font = '500 27px Inter, sans-serif';
+    x.fillText('Strongest: ' + r.strongest.label + '   ·   Next focus: ' + r.lowest.label, 540, 900);
+    x.fillStyle = '#C89F4F'; x.font = '700 27px Inter, sans-serif'; x.fillText('aboveaverageclub.com  —  Average Is the New Mediocre', 540, 990);
+  }
+  function shareText() {
+    return 'I just took the Above Average Club Five-Dimension Assessment. Harmony Score: ' + result.harmony + '/100 (' + result.tier.name + '). Strongest: ' +
+      result.strongest.label + '. Next focus: ' + result.lowest.label + '. Find your line: https://aboveaverageclub.com/assessment';
+  }
+  $('share-btn').addEventListener('click', function () { drawShare(); $('share-modal').classList.remove('hidden'); });
+  $('share-close').addEventListener('click', function () { $('share-modal').classList.add('hidden'); });
+  $('share-modal').addEventListener('click', function (e) { if (e.target.id === 'share-modal') e.target.classList.add('hidden'); });
+  $('share-dl').addEventListener('click', function () {
+    try { var a = document.createElement('a'); a.download = 'my-harmony-score.png'; a.href = $('share-canvas').toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); }
+    catch (e) { $('share-msg').className = 'form-msg err'; $('share-msg').textContent = 'Your browser blocked the download. Long-press or right-click the image to save it.'; }
+  });
+  $('share-copy').addEventListener('click', function () {
+    var m = $('share-msg'), t = shareText();
+    var done = function () { m.className = 'form-msg ok'; m.textContent = 'Copied. Paste it anywhere.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { m.className = 'form-msg err'; m.textContent = t; });
+    else { m.className = 'form-msg'; m.textContent = t; }
+  });
+})();
+</script>
+</body>
+</html>

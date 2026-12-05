@@ -6,33 +6,31 @@
 <title>The Framework — Above Average Club</title>
 <meta name="description" content="Five dimensions. Coequal. Measurable. Honest. The academic grounding and measurement structure of the Above Average Assessment.">
 <meta property="og:title" content="The Framework — Above Average Club">
-<meta property="og:description" content="Five dimensions. Coequal. Measurable. Honest.">
+<meta property="og:description" content="Five dimensions. Coequal. Measurable. Honest. The academic grounding and measurement structure of the Above Average Assessment.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aboveaverageclub.com/framework">
-<meta property="og:image" content="https://aboveaverageclub.com/AAC-ComingSoon.png">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://aboveaverageclub.com/framework">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="aac-style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aac-style.css">
 </head>
 <body>
-
-<header>
+<header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="/">
-      <div class="logo-mark"><span>AAC</span></div>
-      <span class="logo-text">Above Average Club</span>
+    <a class="logo" href="/" aria-label="Above Average Club home">
+      <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="3" y1="16" x2="21" y2="16" stroke="#8C93A1" stroke-width="1.6" stroke-dasharray="2.6 2.4"/><path d="M5 12.5L12 5.5L19 12.5" stroke="#C89F4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><span class="logo-name">Above Average Club</span><span class="logo-tag">Average Is the New Mediocre</span></span>
     </a>
-    <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">Menu</button>
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav">
       <a href="/">Home</a>
-      <a href="/about">About</a>
       <a href="/framework" class="current">Framework</a>
       <a href="/research">Research</a>
-      <a href="/pricing">Pricing</a>
-      <a class="nav-cta" href="/#take-assessment">Take the Assessment</a>
+      <a href="/membership">Membership</a>
+      <a href="/about">About</a>
+      <a class="nav-cta" href="/assessment">Take the Assessment</a>
     </nav>
   </div>
 </header>
@@ -64,7 +62,7 @@
     <div class="section">
       <div class="section-eyebrow">The Five Dimensions</div>
       <h2>What AAC Measures</h2>
-      <p>The Above Average Assessment measures the whole person across five coequal dimensions. Each dimension is scored independently (0–4) and then combined into an overall flourishing score (0–20).</p>
+      <p>The Above Average Assessment measures the whole person across five coequal dimensions. Each dimension is scored independently (0–4). The five are then combined into a Harmony Score (0–100) that rewards balance, alongside a raw total (0–20).</p>
 
       <div class="dim-list">
         <div class="dim-item">
@@ -113,10 +111,11 @@
         <li><strong>20 self-report items</strong> — four items per dimension, each measuring a distinct facet of that dimension.</li>
         <li><strong>Interleaved order</strong> — no dimension appears in adjacent positions, and no dimension appears twice within any three-question window. This prevents context bias, halo effects, and consistency inflation.</li>
         <li><strong>0–4 Likert-type response scale</strong> — five response options per item (A through E) scored 1.0, 0.75, 0.5, 0.25, and 0.</li>
-        <li><strong>Overall flourishing score of 0–20</strong> — the sum of all five dimension scores.</li>
-        <li><strong>Rank classification</strong> — Elite (17–20), Above Average (13–16), On The Line (9–12), Average (5–8), or Drifting (0–4).</li>
+        <li><strong>Raw score of 0–20</strong> — the sum of all five dimension scores, shown for transparency.</li>
+        <li><strong>Harmony Score of 0–100</strong> — half the average of the five dimensions and half the lowest dimension: <em>Harmony = 100 × (½ mean + ½ minimum) ÷ 4</em>. Improving any dimension never lowers the score, and raising the lowest dimension counts most.</li>
+        <li><strong>Five classifications</strong> — Harmonized Standard (85–100), Above Average (70–84), Building Momentum (55–69), Developing (40–54), and Fragile Foundation (0–39). These cut-offs are version 1.1 design choices, not population norms.</li>
         <li><strong>Strongest and weakest dimensions identified</strong> — enabling targeted formation focus for each member.</li>
-        <li><strong>Mental health safeguard</strong> — when Emotional or Social scores are severely low, results include a pastoral note recommending professional support.</li>
+        <li><strong>Care safeguard</strong> — independent of any score: when the Emotional or Social dimension is at or below 1.0, or a respondent reports having no one to call in a crisis or feeling overwhelmed by stress, results include a note recommending real support and the 988 Lifeline.</li>
       </ul>
     </div>
 
@@ -189,27 +188,15 @@
   </div>
 </main>
 
-<footer>
-  <div class="footer-mark"><span>AAC</span></div>
-  <div class="footer-motto">— Average Is the New Mediocre —</div>
+<footer class="site-footer">
+  <span class="logo-mark" style="margin:0 auto;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="3" y1="16" x2="21" y2="16" stroke="#8C93A1" stroke-width="1.6" stroke-dasharray="2.6 2.4"/><path d="M5 12.5L12 5.5L19 12.5" stroke="#C89F4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <div class="footer-motto">Average Is the New Mediocre</div>
   <div class="footer-links">
-    <a href="/">Home</a>
-    <a href="/about">About</a>
-    <a href="/framework">Framework</a>
-    <a href="/research">Research</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/privacy">Privacy &amp; Terms</a>
-    <a href="mailto:info@aboveaverageclub.com">Contact</a>
+    <a href="/">Home</a><a href="/assessment">Assessment</a><a href="/framework">Framework</a><a href="/research">Research</a><a href="/membership">Membership</a><a href="/about">About</a><a href="/privacy">Privacy &amp; Terms</a><a href="mailto:info@aboveaverageclub.com">Contact</a>
   </div>
-  <div class="footer-copy">© Above Average Club. All rights reserved.</div>
+  <div class="footer-copy">© 2026 Above Average Club. All rights reserved.</div>
   <div class="footer-owner">A Skye Pointe, LLC Company</div>
 </footer>
-
-<script>
-  document.getElementById('mobile-toggle').addEventListener('click', function() {
-    document.getElementById('site-nav').classList.toggle('open');
-  });
-</script>
-
+<script src="/site.js"></script>
 </body>
 </html>

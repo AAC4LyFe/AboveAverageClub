@@ -5,34 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — Above Average Club</title>
 <meta name="description" content="Above Average Club is a formation and wellbeing instrument built by Larry Carter Jr. and wholly owned by Skye Pointe, LLC. A private company. A pastor's work. A measurable instrument for human formation.">
-<meta property="og:title" content="About Above Average Club">
-<meta property="og:description" content="A formation instrument. A private company. A pastor's work.">
+<meta property="og:title" content="About — Above Average Club">
+<meta property="og:description" content="Above Average Club is a formation and wellbeing instrument built by Larry Carter Jr. and wholly owned by Skye Pointe, LLC. A private company. A pastor's work. A measurable instrument for human formation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aboveaverageclub.com/about">
-<meta property="og:image" content="https://aboveaverageclub.com/AAC-ComingSoon.png">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://aboveaverageclub.com/about">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="aac-style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aac-style.css">
 </head>
 <body>
-
-<header>
+<header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="/">
-      <div class="logo-mark"><span>AAC</span></div>
-      <span class="logo-text">Above Average Club</span>
+    <a class="logo" href="/" aria-label="Above Average Club home">
+      <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="3" y1="16" x2="21" y2="16" stroke="#8C93A1" stroke-width="1.6" stroke-dasharray="2.6 2.4"/><path d="M5 12.5L12 5.5L19 12.5" stroke="#C89F4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><span class="logo-name">Above Average Club</span><span class="logo-tag">Average Is the New Mediocre</span></span>
     </a>
-    <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">Menu</button>
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav">
       <a href="/">Home</a>
-      <a href="/about" class="current">About</a>
       <a href="/framework">Framework</a>
       <a href="/research">Research</a>
-      <a href="/pricing">Pricing</a>
-      <a class="nav-cta" href="/#take-assessment">Take the Assessment</a>
+      <a href="/membership">Membership</a>
+      <a href="/about" class="current">About</a>
+      <a class="nav-cta" href="/assessment">Take the Assessment</a>
     </nav>
   </div>
 </header>
@@ -127,27 +125,15 @@
   </div>
 </main>
 
-<footer>
-  <div class="footer-mark"><span>AAC</span></div>
-  <div class="footer-motto">— Average Is the New Mediocre —</div>
+<footer class="site-footer">
+  <span class="logo-mark" style="margin:0 auto;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="3" y1="16" x2="21" y2="16" stroke="#8C93A1" stroke-width="1.6" stroke-dasharray="2.6 2.4"/><path d="M5 12.5L12 5.5L19 12.5" stroke="#C89F4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <div class="footer-motto">Average Is the New Mediocre</div>
   <div class="footer-links">
-    <a href="/">Home</a>
-    <a href="/about">About</a>
-    <a href="/framework">Framework</a>
-    <a href="/research">Research</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/privacy">Privacy &amp; Terms</a>
-    <a href="mailto:info@aboveaverageclub.com">Contact</a>
+    <a href="/">Home</a><a href="/assessment">Assessment</a><a href="/framework">Framework</a><a href="/research">Research</a><a href="/membership">Membership</a><a href="/about">About</a><a href="/privacy">Privacy &amp; Terms</a><a href="mailto:info@aboveaverageclub.com">Contact</a>
   </div>
-  <div class="footer-copy">© Above Average Club. All rights reserved.</div>
+  <div class="footer-copy">© 2026 Above Average Club. All rights reserved.</div>
   <div class="footer-owner">A Skye Pointe, LLC Company</div>
 </footer>
-
-<script>
-  document.getElementById('mobile-toggle').addEventListener('click', function() {
-    document.getElementById('site-nav').classList.toggle('open');
-  });
-</script>
-
+<script src="/site.js"></script>
 </body>
 </html>
