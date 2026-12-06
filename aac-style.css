@@ -270,7 +270,7 @@ details.faq p { margin-top: 10px; color: var(--muted); }
 .doctrine-block { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 34px 30px; margin: 30px 0; text-align: center; }
 .doctrine-block .doctrine-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 12px; }
 .doctrine-block blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(19px, 2.2vw, 25px); line-height: 1.45; }
-.credential-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0 32px; }
+.credential-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0 32px; }
 @media (max-width: 640px) { .credential-grid { grid-template-columns: 1fr; } }
 .credential-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
 .cred-big { font-family: var(--serif); font-size: 34px; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 8px; }
@@ -384,7 +384,6 @@ body .foundation-card .f-eyebrow, body .references .ref-group-label, body .refer
 .founder-grid { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 44px; align-items: start; margin: 8px 0 40px; }
 .founder-photo { margin: 0; position: sticky; top: 96px; }
 .founder-photo img { display: block; width: 100%; height: auto; border-radius: 12px; border: 2px solid #C89F4F; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
-.founder-note p:first-child { font-family: var(--serif); font-size: clamp(19px, 1.9vw, 22px); line-height: 1.5; }
 .founder-sign { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(200,159,79,.45); }
 .founder-name { font-family: var(--serif); font-style: italic; font-size: 26px; color: #E7CC8F; }
 .founder-title { font-weight: 600; font-size: 14.5px; letter-spacing: .02em; color: var(--text, #F4F1EA); margin-top: 4px; }
