@@ -108,23 +108,35 @@
         <div class="card pillar"><div class="time">7 PM</div><div class="word">Become</div><div class="what">Chant</div><p class="muted">A short declaration of who you are becoming.</p></div>
       </div>
       <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;">
-        <p style="max-width:720px;"><strong>Scripture is at the heart of AAC and never behind a paywall.</strong> Members choose the Full Rhythm (all four) or the Core Rhythm (without Scripture) on any tier, at no extra cost. When membership opens, each member’s rhythm will be shaped by their Harmony profile — more attention where the floor is lowest.</p>
+        <p style="max-width:720px;"><strong>Scripture is at the heart of AAC and never behind a paywall.</strong> Members choose the Full Rhythm (all four) or the Core Rhythm (without Scripture) on any tier, at no extra cost. Each day is one connected thread: the Scripture sets the theme, and the call to action, quote, and chant build on it. When membership opens, each member’s themes will be chosen from their Harmony profile — more attention where the floor is lowest.</p>
         <a class="btn btn-outline" href="/membership">See Membership</a>
       </div>
     </div>
   </section>
 
-  <!-- COUNTDOWN + WEEKLY WITNESS -->
+  <!-- FOUNDING SEASON + WEEKLY WITNESS -->
   <section class="band band-navy" id="witness">
     <div class="narrow center">
-      <span class="eyebrow">The Founding Cohort</span>
-      <h2 class="h2">Doors open to the public January 22, 2027.</h2>
-      <p class="muted">Don’t wait for a calendar flip to hold a higher standard. Take your baseline now and step into 2027 already in motion.</p>
-      <div class="clock" id="clock">
-        <div class="tile"><div class="n" data-d>--</div><div class="l">Days</div></div>
-        <div class="tile"><div class="n" data-h>--</div><div class="l">Hours</div></div>
-        <div class="tile"><div class="n" data-m>--</div><div class="l">Minutes</div></div>
-        <div class="tile"><div class="n" data-s>--</div><div class="l">Seconds</div></div>
+      <span class="eyebrow">Our Founding Season</span>
+      <h2 class="h2">Open now. Daily membership opens January&nbsp;22,&nbsp;2027.</h2>
+      <p class="muted">The assessment and the Weekly Witness are open to everyone today, free. Take your baseline now and step into 2027 already in motion.</p>
+      <div class="season-grid">
+        <div class="season-card season-now">
+          <div class="season-label">Open now &middot; Free</div>
+          <ul class="season-list">
+            <li>The Harmony Index assessment</li>
+            <li>Your personal Harmony report</li>
+            <li>The Weekly Witness</li>
+          </ul>
+        </div>
+        <div class="season-card">
+          <div class="season-label">Opens January 22, 2027</div>
+          <ul class="season-list">
+            <li>The Daily Standard</li>
+            <li>The Formation Circle</li>
+            <li>Founding Membership, first 100</li>
+          </ul>
+        </div>
       </div>
 
       <div class="navy-card" style="background:rgba(255,255,255,.04);text-align:left;margin-top:10px;">
@@ -191,7 +203,6 @@
   document.querySelectorAll('[data-profile]').forEach(function (b) { b.addEventListener('click', function () { showProfile(b.dataset.profile); }); });
   showProfile('lopsided');
 
-  AACSite.startCountdown('clock', '2027-01-22T12:00:00-05:00', 'The Founding Cohort is open.');
   AACSite.wireSubscribe('witness-form');
 </script>
 </body>
