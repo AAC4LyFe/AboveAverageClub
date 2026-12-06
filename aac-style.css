@@ -402,3 +402,10 @@ body .foundation-card .f-eyebrow, body .references .ref-group-label, body .refer
 .season-list li { position: relative; padding-left: 22px; margin-bottom: 9px; font-size: 15.5px; }
 .season-list li::before { content: ''; position: absolute; left: 3px; top: 9px; width: 7px; height: 7px; background: #C89F4F; transform: rotate(45deg); }
 @media (max-width: 600px) { .season-grid { grid-template-columns: 1fr; } }
+
+/* ===== QUIZ ON TOUCH SCREENS (Dec 6): no "sticky" hover after a tap ===== */
+@media (hover: none) {
+  .opt:hover { background: var(--panel); border-color: var(--rule); }
+  .opt.selected, .opt.selected:hover { background: #22406A; border-color: var(--gold); }
+}
+.opt { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }

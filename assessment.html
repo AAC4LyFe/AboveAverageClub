@@ -9,6 +9,11 @@
 <meta property="og:description" content="Twenty honest questions across the Spiritual, Physical, Intellectual, Social, and Emotional dimensions. See your Harmony Score in about three minutes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aboveaverageclub.com/assessment">
+<meta property="og:image" content="https://aboveaverageclub.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What's your Harmony Score? A free 20-question assessment from Above Average Club.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://aboveaverageclub.com/assessment">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,6 +167,7 @@
       </div>
       <canvas id="share-canvas" width="1080" height="1080" style="width:100%;border-radius:12px;border:1px solid #E4DED3;"></canvas>
       <div class="form-row" style="margin-top:14px;">
+        <button class="btn btn-gold hidden" type="button" id="share-native" style="flex:1 1 100%;">Share image &amp; link</button>
         <button class="btn btn-navy" type="button" id="share-dl" style="flex:1;">Download image</button>
         <button class="btn btn-outline" type="button" id="share-copy" style="flex:1;">Copy text</button>
       </div>
@@ -185,7 +191,7 @@
 <script>
 (function () {
   'use strict';
-  var Q = AAC.QUESTIONS, step = 0, answers = [], result = null;
+  var Q = AAC.QUESTIONS, step = 0, answers = [], result = null, busy = false;
   var $ = function (id) { return document.getElementById(id); };
   function show(id) {
     ['screen-intro', 'screen-quiz', 'screen-results'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
@@ -211,15 +217,23 @@
       box.appendChild(b);
     });
   }
+  function keepInView() {
+    var top = $('screen-quiz').getBoundingClientRect().top;
+    if (top < 0) window.scrollTo(0, window.pageYOffset + top - 76);
+  }
   function choose(i) {
+    if (busy) return;            // ignore double taps while the next question loads
+    busy = true;
     answers[step] = i;
     renderQ();
     setTimeout(function () {
-      if (step < 19) { step++; renderQ(); } else { finish(); }
-    }, 180);
+      if (step < 19) { step++; renderQ(); keepInView(); busy = false; }
+      else if (AAC.validAnswers ? AAC.validAnswers(answers) : answers.length === 20) { finish(); busy = false; }
+      else { busy = false; step = answers.findIndex(function (a) { return a == null; }); if (step < 0) step = 0; renderQ(); }
+    }, 220);
   }
-  $('start-btn').addEventListener('click', function () { step = 0; answers = []; show('screen-quiz'); renderQ(); });
-  $('q-back').addEventListener('click', function () { if (step > 0) { step--; renderQ(); } });
+  $('start-btn').addEventListener('click', function () { step = 0; answers = []; busy = false; show('screen-quiz'); renderQ(); });
+  $('q-back').addEventListener('click', function () { if (!busy && step > 0) { step--; renderQ(); keepInView(); } });
   $('retake').addEventListener('click', function () { step = 0; answers = []; show('screen-intro'); });
 
   function finish() {
@@ -316,10 +330,26 @@
     x.fillStyle = '#C89F4F'; x.font = '700 27px Inter, sans-serif'; x.fillText('aboveaverageclub.com  —  Average Is the New Mediocre', 540, 990);
   }
   function shareText() {
-    return 'I just took the Above Average Club Five-Dimension Assessment. Harmony Score: ' + result.harmony + '/100 (' + result.tier.name + '). Strongest: ' +
-      result.strongest.label + '. Next focus: ' + result.lowest.label + '. Find your line: https://aboveaverageclub.com/assessment';
+    return 'I just took the Above Average Club assessment.\n\nMy Harmony Score: ' + result.harmony + '/100 (' + result.tier.name + ')\nStrongest: ' +
+      result.strongest.label + '\nNext focus: ' + result.lowest.label + '\n\n20 questions, about 3 minutes, free. Find your line:\nhttps://aboveaverageclub.com/assessment';
   }
-  $('share-btn').addEventListener('click', function () { drawShare(); $('share-modal').classList.remove('hidden'); });
+  var shareFile = null;
+  function prepShareFile() {
+    shareFile = null;
+    var c = $('share-canvas');
+    if (!c.toBlob || !window.File || !navigator.canShare) return;
+    c.toBlob(function (b) {
+      try {
+        var f = new File([b], 'my-harmony-score.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [f] })) { shareFile = f; $('share-native').classList.remove('hidden'); }
+      } catch (e) {}
+    }, 'image/png');
+  }
+  $('share-native').addEventListener('click', function () {
+    if (!shareFile) return;
+    navigator.share({ files: [shareFile], title: 'My Harmony Score', text: shareText() }).catch(function () {});
+  });
+  $('share-btn').addEventListener('click', function () { drawShare(); $('share-modal').classList.remove('hidden'); prepShareFile(); });
   $('share-close').addEventListener('click', function () { $('share-modal').classList.add('hidden'); });
   $('share-modal').addEventListener('click', function (e) { if (e.target.id === 'share-modal') e.target.classList.add('hidden'); });
   $('share-dl').addEventListener('click', function () {
