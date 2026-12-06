@@ -378,3 +378,18 @@ body .foundation-card h4, body .references h3, body .references ol li .ref-autho
 body .foundation-card .f-body, body .references ol li { color: var(--text-2); }
 body .foundation-card .f-scholars, body .citation, body .references ol li .ref-source { color: var(--text-3); }
 body .foundation-card .f-eyebrow, body .references .ref-group-label, body .references ol li::before { color: var(--gold-soft); }
+
+
+/* ===== FOUNDER NOTE (Dec 5) ===== */
+.founder-grid { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 44px; align-items: start; margin: 8px 0 40px; }
+.founder-photo { margin: 0; position: sticky; top: 96px; }
+.founder-photo img { display: block; width: 100%; height: auto; border-radius: 12px; border: 2px solid #C89F4F; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.founder-note p:first-child { font-family: var(--serif); font-size: clamp(19px, 1.9vw, 22px); line-height: 1.5; }
+.founder-sign { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(200,159,79,.45); }
+.founder-name { font-family: var(--serif); font-style: italic; font-size: 26px; color: #E7CC8F; }
+.founder-title { font-weight: 600; font-size: 14.5px; letter-spacing: .02em; color: var(--text, #F4F1EA); margin-top: 4px; }
+.founder-org { font-size: 13.5px; font-style: italic; color: var(--text-3, #A9B2C3); margin-top: 2px; }
+@media (max-width: 820px) {
+  .founder-grid { grid-template-columns: 1fr; gap: 28px; }
+  .founder-photo { position: static; max-width: 360px; margin: 0 auto; }
+}

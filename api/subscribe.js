@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
       html: L.layout(`<p style="font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:bold;margin:0 0 12px;">${hi} to the Weekly Witness.</p>
         <p>Once a week you’ll receive a Scripture, a call to action, a quote, and a chant — one higher standard for the week ahead.</p>
         <p>If you haven’t yet, take the free <a href="${L.SITE}/assessment" style="color:#9A7631;">Five-Dimension Assessment</a> and see your Harmony Score.</p>
-        <p>Keep the standard.</p><p>Larry Carter Jr.<br><span style="color:#5B6576;">Above Average Club</span></p>`, 'One email a week. One higher standard.')
+        <p>Keep the standard.</p><p>Larry Carter Jr.<br><span style="color:#5B6576;">Founder &amp; Steward, Above Average Club</span></p>`, 'One email a week. One higher standard.')
     });
   } catch (err) { console.error('welcome email failed', err.message); }
 

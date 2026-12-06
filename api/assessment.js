@@ -90,7 +90,7 @@ function reportEmail(first, r) {
     <p>Above Average Club’s Founding Cohort opens to the public on January 22, 2027. You’ll hear about it before the doors open.
     In the meantime, you can retake the assessment anytime at <a href="${L.SITE}/assessment" style="color:#9A7631;">aboveaverageclub.com/assessment</a> to see your line move.</p>
     <p>Until then, keep the standard.</p>
-    <p style="margin-top:22px;">Larry Carter Jr.<br><span style="color:#5B6576;">Above Average Club</span></p>
+    <p style="margin-top:22px;">Larry Carter Jr.<br><span style="color:#5B6576;">Founder &amp; Steward, Above Average Club</span></p>
     <p style="font-size:14px;color:#364256;"><strong>P.S.</strong> Hit reply and tell me the one above-average thing you’re doing today.</p>`;
   const text = [
     `Here is your line, ${first}.`, '',
@@ -100,7 +100,7 @@ function reportEmail(first, r) {
     `Your one above-average move today: ${r.action}`, '',
     r.careFlag ? 'A note from our team: some of your answers suggest you may be carrying something heavy. Please reach out to someone you trust or a professional. If you are in crisis, call or text 988 (U.S.).\n' : '',
     'The Founding Cohort opens to the public on January 22, 2027. Retake the assessment anytime: ' + L.SITE + '/assessment', '',
-    'Keep the standard.', 'Larry Carter Jr.', 'Above Average Club', '',
+    'Keep the standard.', 'Larry Carter Jr.', 'Founder & Steward, Above Average Club', '',
     'P.S. Hit reply and tell me the one above-average thing you’re doing today.'
   ].join('\n');
   return { subject: `Your Harmony Score: ${r.harmony}/100 — here is your line`, html: L.layout(html, 'Here is your line across all five dimensions, and your first move today.'), text };
