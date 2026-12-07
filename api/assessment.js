@@ -32,12 +32,16 @@ function radarUrl(r) {
 }
 
 function tierLadder(r) {
-  const cells = AAC.TIERS.slice().reverse().map(t => {
+  // One tier per row, highest at the top, so names never wrap on a phone.
+  const rows = AAC.TIERS.map(t => {
     const on = t.name === r.tier.name;
     const range = t.min === 85 ? '85–100' : t.min + '–' + (AAC.TIERS[AAC.TIERS.indexOf(t) - 1].min - 1);
-    return `<td width="20%" style="padding:8px 4px;text-align:center;font-size:11px;line-height:1.3;border-radius:6px;${on ? 'background:#0F1D32;color:#FFFFFF;font-weight:bold;' : 'background:#F1ECE3;color:#5B6576;'}">${L.esc(t.name)}<br><span style="font-size:10px;">${range}</span></td>`;
-  }).join('<td width="4" style="font-size:0;">&nbsp;</td>');
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0 4px;"><tr>${cells}</tr></table>`;
+    const cell = on ? 'background:#0F1D32;color:#FFFFFF;font-weight:bold;' : 'background:#F1ECE3;color:#5B6576;';
+    return `<tr><td style="padding:9px 14px;font-size:14px;border-radius:6px 0 0 6px;${cell}">${L.esc(t.name)}${on ? ' <span style="color:#E7CC8F;">&larr; You are here</span>' : ''}</td>` +
+      `<td style="padding:9px 14px;font-size:13px;text-align:right;white-space:nowrap;border-radius:0 6px 6px 0;${cell}">${range}</td></tr>` +
+      `<tr><td colspan="2" style="height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>`;
+  }).join('');
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0 4px;">${rows}</table>`;
 }
 
 function reportEmail(first, r) {
