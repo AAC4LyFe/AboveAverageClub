@@ -147,6 +147,7 @@
             <input class="input" name="email" type="email" placeholder="Email address" autocomplete="email" required maxlength="120" style="flex-basis:240px;">
           </div>
           <label class="check" style="color:rgba(255,255,255,.8);"><input type="checkbox" name="witness" checked> Also send me the free Weekly Witness email. Unsubscribe anytime.</label>
+          <label class="check" style="color:rgba(255,255,255,.8);"><input type="checkbox" name="research"> <span>Optional: allow my answers, with my name and email removed, to be used in research on whole-person growth. Results are only reported for groups of 10 or more. <a href="/privacy#research" style="color:#E7CC8F;">Details</a></span></label>
           <div class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
           <div style="margin-top:16px;"><button class="btn btn-gold" type="submit">Send My Report</button></div>
           <p class="form-msg" role="status"></p>
@@ -286,7 +287,7 @@
     btn.disabled = true; msg.className = 'form-msg'; msg.textContent = 'Sending your report…';
     fetch('/api/assessment', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ answers: answers, first_name: first, last_name: f.last_name.value.trim(), email: email,
-        witness: f.witness.checked, company: f.company.value, version: AAC.VERSION }) })
+        witness: f.witness.checked, research: f.research.checked, company: f.company.value, version: AAC.VERSION }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error((res.j && res.j.error) || 'error');

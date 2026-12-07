@@ -130,14 +130,23 @@ module.exports = async (req, res) => {
   }
 
   // 2) Store the result (after a successful send). Failures are logged, not hidden.
+  const row = {
+    first_name: first, last_name: last || null, email,
+    answers: b.answers, dims: r.dims, raw_score: r.raw, harmony: r.harmony, tier: r.tier.name,
+    lowest_dim: r.lowest.key, lowest_facet: r.lowestFacet, care_flag: r.careFlag,
+    care_reasons: r.careReasons, version: r.version, wants_witness: !!b.witness,
+    research_consent: b.research === true
+  };
   try {
-    await L.dbInsert('assessments', {
-      first_name: first, last_name: last || null, email,
-      answers: b.answers, dims: r.dims, raw_score: r.raw, harmony: r.harmony, tier: r.tier.name,
-      lowest_dim: r.lowest.key, lowest_facet: r.lowestFacet, care_flag: r.careFlag,
-      care_reasons: r.careReasons, version: r.version, wants_witness: !!b.witness
-    });
-  } catch (err) { console.error('db insert failed', err.message); warnings.push('db'); }
+    await L.dbInsert('assessments', row);
+  } catch (err) {
+    // If the research_consent column hasn't been added yet, still save the result without it.
+    if (/research_consent/.test(err.message || '')) {
+      const { research_consent, ...rest } = row;
+      try { await L.dbInsert('assessments', rest); warnings.push('research_consent column missing'); }
+      catch (err2) { console.error('db insert failed', err2.message); warnings.push('db'); }
+    } else { console.error('db insert failed', err.message); warnings.push('db'); }
+  }
 
   // 3) Weekly Witness opt-in.
   if (b.witness) {
@@ -154,7 +163,7 @@ module.exports = async (req, res) => {
       subject: `New assessment: ${(first + " " + last).trim()} — ${r.harmony}/100${r.careFlag ? ' — CARE FLAG' : ''}`,
       text: [`${first} ${last} <${email}>`, `Harmony ${r.harmony}/100 (${r.tier.name}), raw ${r.raw}/20`,
         ...AAC.DIMS.map(d => `${d.label}: ${r.dims[d.key]}`), `Lowest: ${r.lowest.label} (${r.lowestFacet})`,
-        `Care flag: ${r.careFlag ? 'YES — ' + r.careReasons.join('; ') : 'no'}`, `Weekly Witness: ${b.witness ? 'yes' : 'no'}`,
+        `Care flag: ${r.careFlag ? 'YES — ' + r.careReasons.join('; ') : 'no'}`, `Weekly Witness: ${b.witness ? 'yes' : 'no'}`, `Research consent: ${b.research === true ? 'yes' : 'no'}`,
         warnings.length ? 'Storage warnings: ' + warnings.join(', ') : ''].join('\n'),
       html: undefined
     });
