@@ -70,6 +70,7 @@
           <button class="linkbtn" type="button" id="q-back">← Back</button>
           <span class="muted" style="font-size:13px;">Answer for the past 30 days unless the question says otherwise. Choose what is true, not what you wish were true.</span>
         </div>
+        <p class="kbd-hint">Keyboard: press A–E or 1–5 to answer, ← to go back.</p>
       </div>
     </div>
   </section>
@@ -122,6 +123,11 @@
             <span class="eyebrow">Your next move · Biggest lever: <span id="r-low"></span></span>
             <h2 class="h3" id="r-move-title"></h2>
             <p class="muted" id="r-move-why"></p>
+            <div class="lev hidden" id="r-lev" aria-label="Where a small gain moves your score most">
+              <div class="lev-row"><span class="lev-name" id="lev-low-name"></span><span class="lev-track"><span class="lev-fill lev-low" id="lev-low-bar"></span></span><strong id="lev-low-val"></strong></div>
+              <div class="lev-row"><span class="lev-name" id="lev-hi-name"></span><span class="lev-track"><span class="lev-fill lev-hi" id="lev-hi-bar"></span></span><strong id="lev-hi-val"></strong></div>
+              <p class="lev-note">Points added to your Harmony Score by the same quarter-point gain in each dimension.</p>
+            </div>
             <div class="move-box">
               <div class="eyebrow" style="margin-bottom:4px;">One above-average move today</div>
               <p style="font-weight:600;" id="r-action"></p>
@@ -135,6 +141,24 @@
             <p class="muted" style="font-size:12.5px;margin-top:8px;" id="r-ties"></p>
           </div>
         </div>
+      </div>
+
+      <div class="card day1-card" style="margin-top:20px;" id="day1">
+        <div class="day1-head">
+          <div>
+            <span class="eyebrow" style="margin-bottom:4px;">A sample Daily Standard day · built for <span id="d1-dim"></span></span>
+            <h2 class="h3" style="margin:0;">What one day of membership looks like</h2>
+          </div>
+          <span class="day1-pill">Daily membership scheduled to open January 22, 2027</span>
+        </div>
+        <p class="muted" style="margin:10px 0 18px;">One Scripture sets the theme. The move, the quote and the closing line all point the same way, so the day pulls in one direction.</p>
+        <div class="grid-4 day1-grid">
+          <div class="d1-step"><div class="d1-time">6:00 AM · Ground</div><div class="d1-ref" id="d1-ref"></div><p class="d1-scripture" id="d1-scripture"></p></div>
+          <div class="d1-step"><div class="d1-time">9:00 AM · Do</div><p id="d1-do"></p></div>
+          <div class="d1-step"><div class="d1-time">1:00 PM · See</div><p class="d1-quote" id="d1-quote"></p><div class="d1-src" id="d1-src"></div></div>
+          <div class="d1-step"><div class="d1-time">7:00 PM · Become</div><p class="d1-become" id="d1-become"></p></div>
+        </div>
+        <p class="muted" style="font-size:12.5px;margin-top:14px;">Scripture quotations are from the ESV&reg; Bible. Want a taste before January? The free Weekly Witness arrives every Monday. Check the box below when you email your report.</p>
       </div>
 
       <div class="navy-card" style="margin-top:20px;" id="report-card">
@@ -274,9 +298,68 @@
     $('r-focus').textContent = r.lowest.label + ' (' + r.dims[r.lowest.key].toFixed(2) + ' / 4)';
     $('r-ties').textContent = r.lowestTies.length > 1 ? 'Also tied at the bottom: ' + r.lowestTies.filter(function (x) { return x !== r.lowest.label; }).join(', ') + '. Start with just one.' : '';
 
+    renderExtras(r);
     var f = $('report-form'); f.classList.remove('hidden'); f.querySelector('.form-msg').textContent = '';
     show('screen-results');
   }
+
+  // Sample Daily Standard day. Each set comes from one verified Weekly Witness issue (ESV; quotes checked to their sources).
+  var DAY1 = {
+    spiritual: { ref: 'Psalm 139:23–24', text: 'Search me, O God, and know my heart! Try me and know my thoughts! And see if there be any grievous way in me, and lead me in the way everlasting!',
+      doText: 'Step away for ten quiet minutes. Read these two verses slowly, then ask God to show you one thing to change today.',
+      quote: 'The unexamined life is not worth living.', src: 'Socrates, in Plato’s Apology (38a)',
+      become: 'I will not hide from the mirror.\nI will rise from my lowest place.\nI will not rise alone.' },
+    social: { ref: 'Ecclesiastes 4:9–10', text: 'Two are better than one, because they have a good reward for their toil. For if they fall, one will lift up his fellow. But woe to him who is alone when he falls and has not another to lift him up!',
+      doText: 'Call one person today. Not a text, a call. Ask, “How are you, really?” Then listen more than you talk.',
+      quote: 'No man is an island, entire of itself; every man is a piece of the continent, a part of the main.', src: 'John Donne, Devotions upon Emergent Occasions, Meditation XVII (1624)',
+      become: 'I was not made to stand alone.\nI will lift, and I will be lifted.\nTogether we rise.' },
+    emotional: { ref: 'Philippians 4:6–7', text: 'Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus.',
+      doText: 'When a worry rises today, write it down in one sentence. Turn it into a one-line prayer, then write one thing you are thankful for underneath it.',
+      quote: 'All shall be well, and all shall be well, and all manner of thing shall be well.', src: 'Julian of Norwich, Revelations of Divine Love, chapter 27',
+      become: 'I will not carry what I can give to God.\nI will meet my worry with thanksgiving.\nPeace will guard my heart.' },
+    physical: { ref: 'Psalm 127:2', text: 'It is in vain that you rise up early and go late to rest, eating the bread of anxious toil; for he gives to his beloved sleep.',
+      doText: 'Choose a fixed bedtime tonight and keep it. Put screens away 30 minutes before it.',
+      quote: 'Sleep is that golden chain that ties health and our bodies together.', src: 'Thomas Dekker, The Gull’s Hornbook (1609)',
+      become: 'I am not built for anxious toil.\nRest is a gift I will receive.\nI will rise renewed.' },
+    intellectual: { ref: 'Romans 12:2', text: 'Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect.',
+      doText: 'Read ten pages of a worthwhile book today. Tonight, write one sentence about what you learned.',
+      quote: 'Reading maketh a full man; conference a ready man; and writing an exact man.', src: 'Francis Bacon, “Of Studies,” Essays (1625)',
+      become: 'I will not drift with the world.\nI will renew my mind each day.\nI will become what I practice.' }
+  };
+  function renderExtras(r) {
+    var d = DAY1[r.lowest.key];
+    $('day1').classList.toggle('hidden', !d);
+    if (d) {
+      $('d1-dim').textContent = r.lowest.label;
+      $('d1-ref').textContent = d.ref + ' (ESV)';
+      $('d1-scripture').textContent = '“' + d.text + '”';
+      $('d1-do').textContent = d.doText;
+      $('d1-quote').textContent = '“' + d.quote + '”';
+      $('d1-src').textContent = '— ' + d.src;
+      $('d1-become').textContent = d.become;
+    }
+    var lo = r.leverage.lowest, hi = r.leverage.strongest, show = lo > hi && r.lowest.key !== r.strongest.key;
+    $('r-lev').classList.toggle('hidden', !show);
+    if (show) {
+      var top = Math.max(lo, hi, 1);
+      $('lev-low-name').textContent = r.lowest.label + ' (lowest)';
+      $('lev-hi-name').textContent = r.strongest.label + ' (strongest)';
+      $('lev-low-val').textContent = '+' + lo;
+      $('lev-hi-val').textContent = '+' + hi;
+      $('lev-low-bar').style.width = (lo / top * 100) + '%';
+      $('lev-hi-bar').style.width = Math.max(3, hi / top * 100) + '%';
+    }
+  }
+
+  // Keyboard: A–E or 1–5 answers, Left arrow / Backspace goes back (quiz screen only)
+  document.addEventListener('keydown', function (e) {
+    if ($('screen-quiz').classList.contains('hidden') || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') return;
+    var k = e.key.toUpperCase(), i = 'ABCDE'.indexOf(k);
+    if (i < 0 && k >= '1' && k <= '5') i = +k - 1;
+    if (i >= 0 && k.length === 1) { e.preventDefault(); choose(i); }
+    else if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); $('q-back').click(); }
+  });
 
   // Email report — success is shown only after the server confirms the email was sent.
   $('report-form').addEventListener('submit', function (e) {
