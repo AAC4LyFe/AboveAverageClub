@@ -2,6 +2,7 @@
 'use strict';
 const AAC = require('../harmony.js');
 const L = require('./_lib.js');
+const W = require('./_witness.js');
 
 function bar(v) {
   const pct = Math.round((v / 4) * 100);
@@ -152,12 +153,15 @@ module.exports = async (req, res) => {
     } else { console.error('db insert failed', err.message); warnings.push('db'); }
   }
 
-  // 3) Weekly Witness opt-in.
+  // 3) Weekly Witness opt-in: save, then send this week's issue right away.
+  let witnessStatus = 'not requested';
   if (b.witness) {
-    try { await L.dbInsert('subscribers', { email, first_name: first, source: 'assessment' }, { upsertOn: 'email' }); }
+    try { await L.dbInsert('subscribers', { email, first_name: first, source: 'assessment', unsubscribed_at: null }, { upsertOn: 'email', merge: true }); }
     catch (err) { console.error('subscriber insert failed', err.message); warnings.push('subscriber'); }
     try { await L.addContact({ email, first_name: first, last_name: last }); }
     catch (err) { console.error('resend contact failed', err.message); }
+    try { witnessStatus = await W.sendToOne({ email, first, welcome: true }); }
+    catch (err) { console.error('witness send failed', err.message); witnessStatus = 'error: ' + err.message.slice(0, 80); }
   }
 
   // 4) Notify the AAC inbox.
@@ -167,7 +171,7 @@ module.exports = async (req, res) => {
       subject: `New assessment: ${(first + " " + last).trim()} — ${r.harmony}/100${r.careFlag ? ' — CARE FLAG' : ''}`,
       text: [`${first} ${last} <${email}>`, `Harmony ${r.harmony}/100 (${r.tier.name}), raw ${r.raw}/20`,
         ...AAC.DIMS.map(d => `${d.label}: ${r.dims[d.key]}`), `Lowest: ${r.lowest.label} (${r.lowestFacet})`,
-        `Care flag: ${r.careFlag ? 'YES — ' + r.careReasons.join('; ') : 'no'}`, `Weekly Witness: ${b.witness ? 'yes' : 'no'}`, `Research consent: ${b.research === true ? 'yes' : 'no'}`,
+        `Care flag: ${r.careFlag ? 'YES — ' + r.careReasons.join('; ') : 'no'}`, `Weekly Witness: ${b.witness ? 'yes (' + witnessStatus + ')' : 'no'}`, `Research consent: ${b.research === true ? 'yes' : 'no'}`,
         warnings.length ? 'Storage warnings: ' + warnings.join(', ') : ''].join('\n'),
       html: undefined
     });

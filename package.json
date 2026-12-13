@@ -1,0 +1,7 @@
+{
+  "name": "above-average-club",
+  "private": true,
+  "dependencies": {
+    "@vercel/schedules": "0.0.3"
+  }
+}
