@@ -41,8 +41,6 @@
 </header>
 
 <main>
-  <!-- Retain the start hook used by the existing access.js controller. -->
-  <div id="screen-intro" hidden><button id="start-btn" type="button">Start</button></div>
   <noscript>Please enable JavaScript to take the assessment.</noscript>
 
   <!-- QUIZ -->
@@ -58,15 +56,14 @@
           <details id="example-box"><summary>Give me an example</summary><p id="example"></p></details>
         </div>
         <p id="sound-msg" role="status"></p>
-        <div id="q-opts" role="radiogroup" aria-labelledby="q-text"></div>
-        <p id="pass-note" hidden>Skipped questions stay unscored. You can return during review.</p>
+        <div id="q-opts" role="radiogroup" aria-required="true" aria-labelledby="q-text"></div>
         <div class="q-nav">
           <button class="linkbtn" type="button" id="q-back">← Back</button>
           <button class="btn btn-gold" type="button" id="q-next" disabled>Continue →</button>
         </div>
       </div>
     </div>
-    <p class="muted" style="max-width:760px;margin:14px auto;padding:0 16px;font-size:14px">You can review your answers before finishing. Answer all 20 for a Harmony Score. If you skip a question, you’ll see only completed dimensions. This is a personal development tool, not a clinical assessment. <a href="/privacy">Privacy &amp; Terms</a></p>
+    <p class="muted" style="max-width:760px;margin:14px auto;padding:0 16px;font-size:14px">Choose the answer that best describes your experience. You can review all 20 answers before calculating your Harmony Score. This is a personal development tool, not a clinical assessment. <a href="/privacy">Privacy &amp; Terms</a></p>
   </section>
   <section class="band hidden" id="screen-review">
     <div class="container"><div class="card quiz-card">
@@ -76,17 +73,6 @@
       <button type="button" class="btn btn-gold" id="calculate"></button>
     </div></div>
   </section>
-  <section class="band hidden" id="screen-partial">
-    <div class="container"><div class="card quiz-card">
-      <h2 class="h2" tabindex="-1" id="partial-title">Your reflection</h2>
-      <p>Only complete dimensions receive a score. Skipped answers stay blank. A Harmony Score requires all 20 answers.</p>
-      <p>Your identity is greater than your assessment. Your worth is greater than your score. Your current circumstances do not establish the limits of your future development.</p><div id="partial-rows"></div><div id="partial-care"></div>
-      <h3 class="h3">One step for today</h3><p>You can keep this reflection without a score. To assign a week across all five dimensions, AAC needs all 20 answers. Return to review if you can answer the skipped questions. Otherwise, notice one commitment that needs your attention today.</p>
-      <div class="cta-row"><button type="button" class="btn btn-gold" id="return-review">Review my answers</button>
-      <button class="linkbtn" type="button" id="partial-done">Finish and start over</button></div>
-    </div></div>
-  </section>
-
   <!-- RESULTS -->
   <section class="band hidden" id="screen-results">
     <div class="container" style="max-width:1040px;">
@@ -213,16 +199,15 @@
   var answers = [], result = null;
   var $ = function (id) { return document.getElementById(id); };
   function show(id) {
-    ['screen-intro','screen-quiz','screen-review','screen-partial','screen-results'].forEach(function(s){ $(s).classList.toggle('hidden',s!==id); });
+    ['screen-quiz','screen-review','screen-results'].forEach(function(s){ $(s).classList.toggle('hidden',s!==id); });
     window.scrollTo(0,0);
   }
-  AACAccess.mount(AAC,function(values){answers=values;finish();});
+  var startQuiz=AACAccess.mount(AAC,function(values){answers=values;finish();});
   function openAssessment(){
     answers=[];result=null;
-    $('start-btn').click();
+    startQuiz();
   }
   $('retake').onclick=openAssessment;
-  $('partial-done').onclick=openAssessment;
   openAssessment();
   function finish() {
     result = AAC.score(answers);

@@ -505,7 +505,7 @@ body .foundation-card .f-eyebrow, body .references .ref-group-label, body .refer
 #plan .move-box{margin-bottom:16px}
 
 /* Optional assessment aids and review */
-#screen-quiz,#screen-review,#screen-partial{padding:clamp(12px,3vw,36px) 0}
+#screen-quiz,#screen-review{padding:clamp(12px,3vw,36px) 0}
 .quiz-card{padding:clamp(16px,3vw,32px);overflow-wrap:anywhere}
 .quiz-card [hidden]{display:none!important}
 .quiz-card .progress{margin:10px 0 18px}
@@ -514,18 +514,16 @@ body .foundation-card .f-eyebrow, body .references .ref-group-label, body .refer
 .q-tools summary,#listen{font:600 14px var(--sans);color:#f2d390;background:none;border:none;min-height:44px;cursor:pointer;padding:12px 0}
 #listen:before{content:'▶';margin-right:6px;font-size:11px}
 .q-tools details[open]{flex-basis:100%}
-.q-tools details p,#pass-note,#sound-msg:not(:empty){background:#10213a;color:#eef2fa;padding:12px 15px;border-radius:10px;font-size:16px;margin:0 0 8px}
+.q-tools details p,#sound-msg:not(:empty){background:#10213a;color:#eef2fa;padding:12px 15px;border-radius:10px;font-size:16px;margin:0 0 8px}
 .quiz-card .opt{min-height:48px;padding:12px 14px;line-height:1.4;margin-bottom:7px;font-size:16px}
 .quiz-card .opt input{width:19px;height:19px;flex:none;accent-color:#f1cf83;margin:0}
-.quiz-card .pass{background:transparent;border-style:dashed;color:#dce5f4}
-.quiz-card .pass.selected{background:#22406a;border-color:#e7cc8f}
 .quiz-card .q-nav{align-items:center;gap:10px;flex-wrap:wrap}
 .quiz-card .linkbtn{min-height:44px;color:#e9edf7}
 #q-next{margin-left:auto}
 #q-next:disabled{background:#334865;color:#d6deea;cursor:default}
 .quiz-card :is(button,summary):focus-visible,.quiz-card label:focus-within{outline:3px solid #75e7ce;outline-offset:3px}
-#review-list,#partial-rows{margin:20px 0}
-#review-list button,#partial-rows p{display:grid;text-align:left;width:100%;border:0;border-top:1px solid #425776;background:none;color:#f4f1ea;padding:16px 0;font:400 16px/1.45 var(--sans);gap:6px 12px}
+#review-list{margin:20px 0}
+#review-list button{display:grid;text-align:left;width:100%;border:0;border-top:1px solid #425776;background:none;color:#f4f1ea;padding:16px 0;font:400 16px/1.45 var(--sans);gap:6px 12px}
 #review-list button{grid-template-columns:1fr auto;cursor:pointer}
 #review-list strong{grid-column:1;color:#7ae2c7}
 #review-list span:last-child{grid-column:2;grid-row:1;color:#f2d390;text-decoration:underline}

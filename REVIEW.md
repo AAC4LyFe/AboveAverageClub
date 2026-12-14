@@ -4,12 +4,12 @@ Based on the AAC v1.2.1 review build from the original archive at 52d7d4fcfbeda4
 ## Integration
 Use a preview branch. The assessment changes are in assessment.html, access.js, aac-style.css and audio/q01.mp3 through q20.mp3. Include the whole audio folder. This snapshot depends on the earlier v1.2.1 scoring and results changes. If using the original v1.2 repository, review the full diff including harmony.js and api/assessment.js. Preserve your deployment settings. Test with isolated mail and data services.
 
-The questions and choices are preserved. Review the updated action copy and report link. Skip is unscored. An incomplete profile cannot request a scored report. Full scoring, sharing and the seven-day plan follow confirmation of 20 valid answers. The support prompt checks available triggering responses and complete relevant dimensions. Review does not persist answers across a refresh.
+The questions and choices are preserved. Review the updated action copy and report link. Each question requires an explicit A–E choice. No answer is preselected. Full scoring, sharing and the seven-day plan follow confirmation of 20 valid answers. The support prompt checks available triggering responses and complete relevant dimensions. Review does not persist answers across a refresh.
 
 ## Maintain
 Run node tests/check.cjs and node tests/access.cjs from this folder. The latter simulates interface controls. Rebuild English synthetic narration with python scripts/audio.py using Node and FFmpeg with Flite. Update facet help examples when wording changes. Build the self-contained preview using python scripts/preview.py. It writes the HTML one directory above this project. Keep the standalone file outside the deployment.
 ## Before release
-On iPhone Safari and desktop Chrome check tap targets, audio start/stop, keyboard navigation, screen-reader announcements, zoom, and help expansion. Try skipping Q1 and answering B on the others. Expect four completed dimensions and no overall score. Return to review, set Q1 to B and confirm 75. Check editing, canceling and the last question. Verify private test email, storage and consent with synthetic accounts. No device accessibility certification, user-study evidence or live service verification is implied.
+On iPhone Safari and desktop Chrome check tap targets, audio start/stop, keyboard navigation, screen-reader announcements, zoom, and help expansion. On Q1 confirm Continue stays disabled until an answer is selected. Answer B on all 20, review and confirm 75. Check editing, canceling and the last question. Verify private test email, storage and consent with synthetic accounts. No device accessibility certification, user-study evidence or live service verification is implied.
 
 
 ## Daily rhythm pilot

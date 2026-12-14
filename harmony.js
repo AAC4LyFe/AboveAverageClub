@@ -312,7 +312,7 @@
   // answers: array of 20 integers 0–4 (0 = A … 4 = E)
   function validAnswers(answers) {
     return Array.isArray(answers) && answers.length === 20 &&
-      answers.every(function (a) { return a === 0 || a === 1 || a === 2 || a === 3 || a === 4; });
+      Array.from(answers).every(function (a) { return a === 0 || a === 1 || a === 2 || a === 3 || a === 4; });
   }
 
   function score(answers, focus) {
