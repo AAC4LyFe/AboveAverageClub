@@ -5,7 +5,7 @@ const guide={
 'Movement':['Think about days with 30 minutes or more of activity suited to you. If there were none, choose E.','Moving around as part of your job can count, even without a workout.'],
 'Learning':['Think of times you explored an idea that made you think in a new way.','You might listen to someone explain how a local decision affects your neighborhood.'],
 'Crisis Trust':['Count people you feel sure would help right away in an emergency at night.','A person you might try calling is different from someone you feel sure would respond.'],
-'Composure':['Think about a time this month when you felt real pressure. Everyday situations count, too.','A schedule changes without warning. Think about how you responded in that moment.'],
+'Composure':['Stress is how your mind and body respond to pressure. Even on an ordinary day, you might feel tense, lose patience or have trouble focusing. Think back over the past 30 days. When you felt pressure, how often could you choose how to respond?','You’re running late when someone asks for one more thing. What did you notice in your body or thoughts? What did you say or do next?'],
 'Strength':['Count days you used your muscles against weight or resistance.','Carrying heavy supplies at work can count. Several lifts in one shift still count as one day.'],
 'Deep Focus':['Count times you focused for a full hour without a break or phone interruptions.','Two separate 30-minute periods add up to an hour, but they are not one hour in a row.'],
 'Emotional Awareness':['Think about how often you can tell which feeling you are having. Use the words you normally use.','After plans change, you might feel disappointed, relieved or unsure how you feel.'],
