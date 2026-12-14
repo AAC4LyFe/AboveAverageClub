@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Five-Dimension Assessment — Above Average Club</title>
-<meta name="description" content="Twenty honest questions across the Spiritual, Physical, Intellectual, Social, and Emotional dimensions. Review your answers at your own pace.">
+<meta name="description" content="Twenty honest questions across the Spiritual, Physical, Intellectual, Social, and Emotional dimensions. See your Harmony Score in about three minutes.">
 <meta property="og:title" content="The Five-Dimension Assessment — Above Average Club">
-<meta property="og:description" content="Twenty honest questions across the Spiritual, Physical, Intellectual, Social, and Emotional dimensions. Review your answers at your own pace.">
+<meta property="og:description" content="Twenty honest questions across the Spiritual, Physical, Intellectual, Social, and Emotional dimensions. See your Harmony Score in about three minutes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aboveaverageclub.com/assessment">
 <meta property="og:image" content="https://aboveaverageclub.com/og-image.jpg">
@@ -35,15 +35,27 @@
       <a href="/research">Research</a>
       <a href="/membership">Membership</a>
       <a href="/about">About</a>
-
+      <a class="nav-cta" href="/assessment">Take the Assessment</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- Retain the start hook used by the existing access.js controller. -->
-  <div id="screen-intro" hidden><button id="start-btn" type="button">Start</button></div>
-  <noscript>Please enable JavaScript to take the assessment.</noscript>
+  <!-- INTRO -->
+  <section class="band" id="screen-intro">
+    <div class="narrow center">
+      <span class="pill">Harmony Index v1.1 · Free</span>
+      <h1 class="display" style="font-size:clamp(36px,5.2vw,58px);">Where do you actually stand?</h1>
+      <p class="lead-text" style="margin:0 auto 26px;">Twenty questions across the five dimensions of a whole life. Answer for how things are, not how you wish they were. There are no trick questions and no timer.</p>
+      <button class="btn btn-navy" type="button" id="start-btn">Begin the Assessment →</button>
+      <div class="grid-3" style="margin-top:44px;text-align:left;">
+        <div class="card"><h3 class="h3">Your Harmony Score</h3><p class="muted">A 0–100 score: half your average, half your lowest dimension. Balance counts.</p></div>
+        <div class="card"><h3 class="h3">Your Biggest Lever</h3><p class="muted">The dimension where a small step lifts your whole score the most.</p></div>
+        <div class="card"><h3 class="h3">One Move Today</h3><p class="muted">A single, concrete, above-average action matched to your answers.</p></div>
+      </div>
+      <p class="muted" style="font-size:13px;margin-top:24px;">Your results appear on screen right away. Nothing is saved unless you choose to email yourself the report. AAC is a formation tool, not a medical or psychological assessment. <a href="/privacy">Privacy &amp; Terms</a></p>
+    </div>
+  </section>
 
   <!-- QUIZ -->
   <section class="band hidden" id="screen-quiz">
@@ -51,40 +63,14 @@
       <div class="card quiz-card">
         <div class="q-meta"><span id="q-dim">Spiritual</span><span id="q-num">1 of 20</span></div>
         <div class="progress"><div id="q-prog"></div></div>
-        <h1 class="q-text" id="q-text" tabindex="-1"></h1>
-        <div class="q-tools">
-          <button id="listen" type="button">Read it to me</button>
-          <details id="help-box"><summary>Help me understand</summary><p id="meaning"></p></details>
-          <details id="example-box"><summary>Give me an example</summary><p id="example"></p></details>
-        </div>
-        <p id="sound-msg" role="status"></p>
-        <div id="q-opts" role="radiogroup" aria-labelledby="q-text"></div>
-        <p id="pass-note" hidden>Skipped questions stay unscored. You can return during review.</p>
+        <h2 class="q-text" id="q-text"></h2>
+        <div id="q-opts" role="radiogroup"></div>
         <div class="q-nav">
           <button class="linkbtn" type="button" id="q-back">← Back</button>
-          <button class="btn btn-gold" type="button" id="q-next" disabled>Continue →</button>
+          <span class="muted" style="font-size:13px;">Choose the answer closest to true right now.</span>
         </div>
       </div>
     </div>
-    <p class="muted" style="max-width:760px;margin:14px auto;padding:0 16px;font-size:14px">You can review your answers before finishing. Answer all 20 for a Harmony Score. If you skip a question, you’ll see only completed dimensions. This is a personal development tool, not a clinical assessment. <a href="/privacy">Privacy &amp; Terms</a></p>
-  </section>
-  <section class="band hidden" id="screen-review">
-    <div class="container"><div class="card quiz-card">
-      <h2 class="h2" tabindex="-1" id="review-title">Review my answers</h2>
-      <p id="review-summary"></p>
-      <div id="review-list"></div>
-      <button type="button" class="btn btn-gold" id="calculate"></button>
-    </div></div>
-  </section>
-  <section class="band hidden" id="screen-partial">
-    <div class="container"><div class="card quiz-card">
-      <h2 class="h2" tabindex="-1" id="partial-title">Your reflection</h2>
-      <p>Only complete dimensions receive a score. Skipped answers stay blank. A Harmony Score requires all 20 answers.</p>
-      <p>Your identity is greater than your assessment. Your worth is greater than your score. Your current circumstances do not establish the limits of your future development.</p><div id="partial-rows"></div><div id="partial-care"></div>
-      <h3 class="h3">One step for today</h3><p>You can keep this reflection without a score. To assign a week across all five dimensions, AAC needs all 20 answers. Return to review if you can answer the skipped questions. Otherwise, notice one commitment that needs your attention today.</p>
-      <div class="cta-row"><button type="button" class="btn btn-gold" id="return-review">Review my answers</button>
-      <button class="linkbtn" type="button" id="partial-done">Finish and start over</button></div>
-    </div></div>
   </section>
 
   <!-- RESULTS -->
@@ -95,10 +81,10 @@
           <div>
             <span class="eyebrow">Your result — here is your line</span>
             <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;">
-              <div class="big-score"><span id="r-h" tabindex="-1">0</span> <small>/ 100</small></div>
+              <div class="big-score"><span id="r-h">0</span> <small>/ 100</small></div>
               <span class="tier-badge" id="r-tier"></span>
             </div>
-            <p class="muted" style="max-width:600px;margin-top:10px;" id="r-summary"></p><p style="margin-top:16px;color:#f2d390">Your identity is greater than your assessment. Your worth is greater than your score. Your current circumstances do not establish the limits of your future development.</p>
+            <p class="muted" style="max-width:600px;margin-top:10px;" id="r-summary"></p>
           </div>
           <div style="text-align:right;">
             <div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">Raw score</div>
@@ -132,18 +118,16 @@
       <div class="card move-card" style="margin-top:20px;">
         <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;">
           <div style="max-width:620px;">
-            <span class="eyebrow">Seven days · <span id="r-low"></span></span>
-            <div id="plan"><h2 class="h3" id="r-move-title"></h2>
+            <span class="eyebrow">Your next move · Biggest lever: <span id="r-low"></span></span>
+            <h2 class="h3" id="r-move-title"></h2>
             <p class="muted" id="r-move-why"></p>
-            <div class="move-box" aria-live="polite">
+            <div class="move-box">
               <div class="eyebrow" style="margin-bottom:4px;">One above-average move today</div>
-              <p style="font-weight:600;" id="r-action"></p></div>
-            <p id="assignment-why" style="margin-top:16px"></p><details><summary>See my seven days</summary><ol id="assigned" style="padding-left:20px"></ol></details><p style="margin:16px 0"><a class="btn btn-gold" id="open-week" href="/week">Ground · Do · See · Become →</a></p><small>AAC assigns your week from your five scores and individual responses. The link carries practice numbers. Keep it private.</small>
-            <details><summary>How did AAC calculate this?</summary><p id="math"></p><p>These are AAC design benchmarks. Your score is not a population percentile or a measure of personal worth.</p></details>
+              <p style="font-weight:600;" id="r-action"></p>
             </div>
           </div>
           <div style="min-width:200px;">
-            <div class="muted" style="font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">Highest score</div>
+            <div class="muted" style="font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">Strongest dimension</div>
             <div style="font-weight:700;color:#34D399;margin-bottom:12px;" id="r-strong"></div>
             <div class="muted" style="font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">Primary focus</div>
             <div style="font-weight:700;color:#E07A5F;" id="r-focus"></div>
@@ -155,7 +139,7 @@
       <div class="navy-card" style="margin-top:20px;" id="report-card">
         <span class="eyebrow">Get your full report</span>
         <h2 class="serif" style="font-size:clamp(22px,3vw,30px);margin-bottom:6px;">Email me my Harmony report</h2>
-        <p class="muted" style="margin-bottom:16px;">Your scores, your focus, and today’s move — in your inbox so you can come back to it. When daily membership opens on January 22, 2027, you’ll hear about it first.</p>
+        <p class="muted" style="margin-bottom:16px;">Your scores, your biggest lever, and today’s move — in your inbox so you can come back to it. When daily membership opens on January 22, 2027, you’ll hear about it first.</p>
         <form id="report-form" novalidate>
           <div class="form-row">
             <input class="input" name="first_name" placeholder="First name" autocomplete="given-name" required maxlength="60">
@@ -204,26 +188,55 @@
 </footer>
 
 <script src="/harmony.js"></script>
-<script src="/course.js"></script>
-<script src="/access.js"></script>
 <script src="/site.js"></script>
 <script>
 (function () {
   'use strict';
-  var answers = [], result = null;
+  var Q = AAC.QUESTIONS, step = 0, answers = [], result = null, busy = false;
   var $ = function (id) { return document.getElementById(id); };
   function show(id) {
-    ['screen-intro','screen-quiz','screen-review','screen-partial','screen-results'].forEach(function(s){ $(s).classList.toggle('hidden',s!==id); });
-    window.scrollTo(0,0);
+    ['screen-intro', 'screen-quiz', 'screen-results'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
+    window.scrollTo(0, 0);
   }
-  AACAccess.mount(AAC,function(values){answers=values;finish();});
-  function openAssessment(){
-    answers=[];result=null;
-    $('start-btn').click();
+  function labelOf(key) { return AAC.DIMS.filter(function (d) { return d.key === key; })[0].label; }
+
+  function renderQ() {
+    var q = Q[step];
+    $('q-dim').textContent = labelOf(q.dim);
+    $('q-num').textContent = (step + 1) + ' of 20';
+    $('q-prog').style.width = (step / 20 * 100) + '%';
+    $('q-text').textContent = q.text;
+    $('q-back').style.visibility = step === 0 ? 'hidden' : 'visible';
+    var box = $('q-opts'); box.innerHTML = '';
+    q.options.forEach(function (t, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt' + (answers[step] === i ? ' selected' : '');
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', answers[step] === i ? 'true' : 'false');
+      b.innerHTML = '<span class="letter">' + AAC.LETTERS[i] + '</span><span></span>';
+      b.lastChild.textContent = t;
+      b.addEventListener('click', function () { choose(i); });
+      box.appendChild(b);
+    });
   }
-  $('retake').onclick=openAssessment;
-  $('partial-done').onclick=openAssessment;
-  openAssessment();
+  function keepInView() {
+    var top = $('screen-quiz').getBoundingClientRect().top;
+    if (top < 0) window.scrollTo(0, window.pageYOffset + top - 76);
+  }
+  function choose(i) {
+    if (busy) return;            // ignore double taps while the next question loads
+    busy = true;
+    answers[step] = i;
+    renderQ();
+    setTimeout(function () {
+      if (step < 19) { step++; renderQ(); keepInView(); busy = false; }
+      else if (AAC.validAnswers ? AAC.validAnswers(answers) : answers.length === 20) { finish(); busy = false; }
+      else { busy = false; step = answers.findIndex(function (a) { return a == null; }); if (step < 0) step = 0; renderQ(); }
+    }, 220);
+  }
+  $('start-btn').addEventListener('click', function () { step = 0; answers = []; busy = false; show('screen-quiz'); renderQ(); });
+  $('q-back').addEventListener('click', function () { if (!busy && step > 0) { step--; renderQ(); keepInView(); } });
+  $('retake').addEventListener('click', function () { step = 0; answers = []; show('screen-intro'); });
+
   function finish() {
     result = AAC.score(answers);
     var r = result;
@@ -235,7 +248,7 @@
 
     $('r-bars').innerHTML = '<h3 class="h3" style="font-size:18px;">Five dimensions · scale 0–4</h3>' + AAC.DIMS.map(function (d) {
       var v = r.dims[d.key], c = AACSite.colorFor(v), tag = '', tone = '';
-      if (v === r.min && r.spread > 0) { tag = r.lowestTies.length>1 ? 'Joint lowest' : 'Lowest'; tone = 'tone-coral'; }
+      if (d.key === r.lowest.key && r.spread > 0) { tag = 'Biggest lever'; tone = 'tone-coral'; }
       else if (v === r.max && v >= 3 && r.spread > 0) { tag = 'Strongest'; tone = 'tone-emerald'; }
       else if (v >= 3) { tag = 'Above the line'; tone = 'tone-emerald'; }
       else if (v <= 1) { tag = 'Below the line'; tone = 'tone-coral'; }
@@ -246,21 +259,20 @@
     }).join('');
 
     $('r-care').classList.toggle('hidden', !r.careFlag);
-    $('report-form').reset();
-    var a=result,name=a.lowest.label;
-    $('r-low').textContent=name;
-    $('r-move-title').textContent='Your first assignment';
-      $('r-move-why').textContent=a.explanation;
-      $('r-action').textContent=a.action;
-      const route=Rhythm.plan(AAC,answers);
-      $('assignment-why').textContent=route.reason;
-      $('assigned').replaceChildren();
-      Rhythm.course(AAC,route.ids).forEach(row=>{const li=document.createElement('li');li.textContent=row[8]+' · '+row[0];$('assigned').append(li)});
-      $('open-week').href='/week#r'+route.ids.join('-');
-      $('r-strong').textContent=(a.spread?a.highs.join(', '):'All five equal')+' ('+a.max.toFixed(2)+' / 4)';
-      $('r-focus').textContent=name+' · '+a.lowestFacet;
-      $('r-ties').textContent=a.spread?'':'There is no single weakest dimension.';
-      $('math').textContent='Average '+(a.raw/5).toFixed(2)+' / 4. Minimum '+a.min.toFixed(2)+' / 4. Give each half the weight, convert to 100 and round once. Your result is '+a.harmony+'.';
+    $('r-low').textContent = r.lowest.label;
+    $('r-move-title').textContent = (r.spread === 0 && r.min >= 3)
+      ? 'Sharpen ' + r.lowest.label + '. Keep raising the standard.'
+      : 'Start with ' + r.lowest.label + '. Raise the floor, lift the rest.';
+    $('r-move-why').textContent = (r.leverage.lowest > r.leverage.strongest)
+      ? 'You don’t need to overhaul all five dimensions by tomorrow. A quarter-point gain in ' + r.lowest.label + ' adds about ' + r.leverage.lowest +
+        ' points to your Harmony Score' + (r.leverage.strongest > 0 ? ' — more than the same gain in ' + r.strongest.label + ' (+' + r.leverage.strongest + ').' : '.') +
+        ' Your answers point to ' + r.lowestFacet.toLowerCase() + ' as the place to begin.'
+      : 'Your dimensions are even. Pick one edge to sharpen this month — your answers point to ' + r.lowestFacet.toLowerCase() + '.';
+    $('r-action').textContent = r.action;
+    $('r-strong').textContent = r.strongest.label + ' (' + r.dims[r.strongest.key].toFixed(2) + ' / 4)';
+    $('r-focus').textContent = r.lowest.label + ' (' + r.dims[r.lowest.key].toFixed(2) + ' / 4)';
+    $('r-ties').textContent = r.lowestTies.length > 1 ? 'Also tied at the bottom: ' + r.lowestTies.filter(function (x) { return x !== r.lowest.label; }).join(', ') + '. Start with just one.' : '';
+
     var f = $('report-form'); f.classList.remove('hidden'); f.querySelector('.form-msg').textContent = '';
     show('screen-results');
   }
@@ -315,12 +327,12 @@
       x.fillStyle = col; x.font = '600 25px Inter, sans-serif'; x.fillText(v.toFixed(2) + ' / 4', o[0] + offs[i][0], o[1] + offs[i][1] + 32);
     });
     x.textAlign = 'center'; x.fillStyle = 'rgba(255,255,255,.8)'; x.font = '500 27px Inter, sans-serif';
-    x.fillText('Strongest: ' + r.highText + '   ·   Next focus: ' + r.lowest.label, 540, 900);
+    x.fillText('Strongest: ' + r.strongest.label + '   ·   Next focus: ' + r.lowest.label, 540, 900);
     x.fillStyle = '#C89F4F'; x.font = '700 27px Inter, sans-serif'; x.fillText('aboveaverageclub.com  —  Average Is the New Mediocre', 540, 990);
   }
   function shareText() {
     return 'I just took the Above Average Club assessment.\n\nMy Harmony Score: ' + result.harmony + '/100 (' + result.tier.name + ')\nStrongest: ' +
-      result.highText + '\nNext focus: ' + result.lowest.label + '\n\n20 questions, about 3 minutes, free. Find your line:\nhttps://aboveaverageclub.com/assessment';
+      result.strongest.label + '\nNext focus: ' + result.lowest.label + '\n\n20 questions, about 3 minutes, free. Find your line:\nhttps://aboveaverageclub.com/assessment';
   }
   var shareFile = null;
   function prepShareFile() {
