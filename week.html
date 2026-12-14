@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily Rhythm | Above Average Club</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#142541,#0F1D32 65%);color:#fbf6eb;font:16px/1.55 system-ui,sans-serif;margin:0;min-height:100vh}main{max-width:700px;margin:auto;padding:25px 18px 60px;overflow-wrap:anywhere}
+header,#days,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid #42526a;padding-bottom:19px;margin-bottom:26px;font: bold 20px Georgia}header a{font:600 14px system-ui;color:#f5d287}
+b,.k{color:#f4ce80}.k{font:bold 12px system-ui;letter-spacing:2px;text-transform:uppercase}
+h1{font:normal clamp(34px,6vw,49px)/1.1 Georgia;margin:12px 0 16px;outline:none}h2{font:26px Georgia;margin:18px 0 10px}p{margin:8px 0 16px;color:#d4e1ec}
+.panel,details{background:#192c4b;border:1px solid #354e69;border-radius:16px;padding:16px 20px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0}input,textarea,select,button{font:inherit;min-width:0;color:#fff;background:#0c1c30;border:1px solid #65819d;border-radius:10px;padding:11px;width:100%;margin-top:5px}textarea{resize:vertical;display:block}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#dfbb71}button,summary{cursor:pointer;font-weight:650}summary{color:#f8d993}button:hover{border-color:#ffd788}button.primary,#days [aria-current]{color:#11233a;background:#efc16a;border-color:#efc16a}
+.row>*{flex:1;min-width:0}small,#notice{color:#bfd0dc;font-size:14px}#notice{color:#7be1c6}#days button{padding:10px 0;font-size:14px}button:disabled{opacity:.45;cursor:default}
+#purpose{font:italic 24px Georgia;color:#89dfc7}#plan{font-size:20px;color:#fff}#actions{border-top:1px solid #455a72;margin-top:22px;padding-top:10px}#actions button{font-size:14px}#evidence p{border-left:2px solid #e1b666;padding-left:14px}
+:focus-visible{outline:3px solid #83efd8;outline-offset:3px}footer{font:italic 17px/1.6 Georgia;color:#ccdae7;margin:30px 4px}
+@media(max-width:450px){.panel,details{padding:13px}#days{gap:4px}.row{display:block}header{font-size:17px}}
+.pillar{border:1px solid #354762;border-radius:18px;padding:clamp(19px,4vw,28px);background:#192c4b;margin:16px 0}
+.pillar h2{font:bold 33px Georgia;margin:7px 0 4px}.pillar h3{color:#e9c97e;margin:0 0 12px;font-size:18px}.pillar p{margin:6px 0;font-size:18px}.pillar .k{color:#b4c1d5}.pillar blockquote{margin:10px 0;font:22px/1.45 Georgia}.pillar.do{border-left:4px solid #d6ac55}#notice{font-weight:bold}#days button{min-height:44px}#record p{border-bottom:1px solid #445578;padding:10px 0}#title{margin-top:12px}
+</style></head><body><main>
+<header><span><b>∧</b> Above Average Club</span><a href="/">Home</a></header>
+<section id="setup">
+<div class="k">Seven days with Above Average Club</div>
+<h1>Ground. Do.<br>See. Become.</h1>
+<div id="empty" hidden><p>Begin with the five-dimension assessment. Your responses shape the Scripture, action, quote and chant you receive each day.</p><a href="/assessment" style="color:#f5d287">Take the assessment →</a></div>
+<div id="ready"><p id="allocation"></p><details><summary>Your seven assignments</summary><ol id="outline"></ol></details><p>AAC sets one assignment each day. Do the work, then come back and tell the truth about what happened. If you fall short, come back tomorrow.</p>
+<label><input type="checkbox" id="remember"> Remember my week in this browser</label>
+<p><small>On a shared device, leave this off. Anyone using this browser profile could read saved notes. Without saving, your week resets when you reload or leave. You can use the paper copy instead.</small></p>
+<button id="start" class="primary">Begin Day 1 →</button></div>
+</section>
+<section id="log" hidden>
+<p id="existing" hidden>This assessment gives you a new week. Your recorded entries are still here. Download them before replacing this week.<button id="replace">Start the newly assigned week</button></p>
+<div class="k" id="day"></div><h1 id="title" tabindex="-1"></h1>
+<nav id="days" aria-label="Day of the week"></nav>
+<p><small>Days open by local date. Times guide your day. No automatic messages.</small></p>
+<article class="pillar"><div class="k">6 AM</div><h2>Ground</h2><h3>Scripture</h3><blockquote id="verse"></blockquote><b id="ref"></b> · KJV excerpt<p id="thought"></p></article>
+<article class="pillar do"><div class="k">9 AM</div><h2>Do</h2><h3>Call to Action</h3><p id="action"></p></article>
+<article class="pillar"><div class="k">1 PM</div><h2>See</h2><h3>Quote</h3><blockquote id="quote"></blockquote><small>Above Average Club</small></article>
+<article class="pillar"><div class="k">7 PM</div><h2>Become</h2><h3>Chant</h3><p id="chant"></p></article>
+<form id="entry"><p id="guard" style="color:#edce87"></p><h2>How did you respond?</h2>
+<label>Today’s assignment<select required id="status"><option value="">Choose one</option><option>Completed</option><option>Attempted</option><option>Missed</option></select></label>
+<label><span id="prompt"></span><textarea id="note" maxlength="480" placeholder="Optional · Record one specific moment."></textarea></label>
+<label>What changed, if anything?<select id="gain"><option value="">Optional</option><option>Greater awareness</option><option>Greater understanding</option><option>Greater connection</option><option>Greater intentionality</option><option>Greater capacity to act</option><option>No change</option><option>Something got harder</option></select></label>
+<label>Did another part of life lose ground today?<select id="cost"><option value="">Optional</option><option>None noticed</option><option>Spiritual</option><option>Physical</option><option>Intellectual</option><option>Social</option><option>Emotional</option><option>More than one</option><option>Unsure</option></select></label><button class="primary">Record my day</button></form><p id="notice" role="status"></p>
+<details><summary>My week so far</summary><p id="summary"></p><div id="record"></div><small>This is your account of your effort. It does not change your Harmony Score.</small>
+<button id="download">Download recorded entries</button><button id="erase">Erase this week</button></details>
+</section>
+<button id="paper">Download the seven assignments</button>
+<footer>Your identity is greater than your assessment. Your worth is greater than your score. Your current circumstances do not establish the limits of your future development.</footer>
+</main><script src="/harmony.js"></script><script src="/course.js"></script><script src="/week.js"></script></body></html>

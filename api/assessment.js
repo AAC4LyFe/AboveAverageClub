@@ -1,6 +1,7 @@
 // POST /api/assessment — score on the server, store the result, email the report.
 'use strict';
 const AAC = require('../harmony.js');
+const Rhythm=require('../course.js');
 const L = require('./_lib.js');
 const W = require('./_witness.js');
 
@@ -84,12 +85,12 @@ function reportEmail(first, r) {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>
     <h3 style="font-family:Georgia,'Times New Roman',serif;font-size:19px;margin:24px 0 6px;">Your starting point: ${L.esc(r.lowest.label)}</h3>
     <p>You don’t need to overhaul your entire life by tomorrow morning. Trying to fix all five dimensions at once is how people burn out by Thursday.
-    Right now your biggest lever is <strong>${L.esc(r.lowest.label)}</strong>, and your answers point to <strong>${L.esc(r.lowestFacet.toLowerCase())}</strong>. Raising your floor here lifts everything else.</p>
+    ${L.esc(r.explanation)}</p>
     <div style="margin:16px 0;padding:16px 18px;border-left:4px solid #C89F4F;background:#FAF8F5;border-radius:0 10px 10px 0;">
       <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9A7631;font-weight:bold;">Your one above-average move today</div>
       <div style="font-weight:bold;margin-top:6px;">${L.esc(r.action)}</div>
     </div>
-    <p>Don’t overthink it. Do that one thing today, and you’ve already kept the standard.</p>
+    <p>${L.esc(r.reason)} <a href="${L.esc(r.weekLink)}">Open my seven-day rhythm</a>. Keep this link private.</p>
     ${care}
     <h3 style="font-family:Georgia,'Times New Roman',serif;font-size:19px;margin:24px 0 6px;">What happens next</h3>
     <p>Above Average Club’s Founding Cohort opens to the public on January 22, 2027. You’ll hear about it before the doors open.
@@ -101,8 +102,8 @@ function reportEmail(first, r) {
     `Here is your line, ${first}.`, '',
     `Harmony Score: ${r.harmony}/100 (${r.tier.name}) · Raw score: ${r.raw.toFixed(2)}/20`, r.tier.summary, '',
     ...AAC.DIMS.map(d => `${d.label}: ${r.dims[d.key].toFixed(2)} / 4`), '',
-    `Your starting point: ${r.lowest.label} (${r.lowestFacet})`,
-    `Your one above-average move today: ${r.action}`, '',
+    r.explanation, `Your starting point: ${r.lowest.label} (${r.lowestFacet})`,
+    `Your one above-average move today: ${r.action}`, r.reason, `Private seven-day rhythm: ${r.weekLink}`, '',
     r.careFlag ? 'A note from our team: some of your answers suggest you may be carrying something heavy. Please reach out to someone you trust or a professional. If you are in crisis, call or text 988 (U.S.).\n' : '',
     'The Founding Cohort opens to the public on January 22, 2027. Retake the assessment anytime: ' + L.SITE + '/assessment', '',
     'Keep the standard.', 'Larry Carter Jr.', 'Founder & Steward, Above Average Club', '',
@@ -123,6 +124,9 @@ module.exports = async (req, res) => {
   if (!AAC.validAnswers(b.answers)) return L.send(res, 400, { error: 'Answers are incomplete.' });
 
   const r = AAC.score(b.answers); // never trust a score computed in the browser
+  const schedule=Rhythm.plan(AAC,b.answers);
+  r.reason=schedule.reason;
+  r.weekLink=L.SITE+'/week#r'+schedule.ids.join('-');
   const warnings = [];
 
   // 1) Email the report. This is the promise the page makes, so it decides success.

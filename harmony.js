@@ -1,11 +1,11 @@
-/* Above Average Club — Harmony Index v1.2 (questions revised Dec 8, 2026; scoring unchanged from v1.1)
+/* Above Average Club — Harmony Index v1.2.1 (rounding corrected; questions revised Dec 8, 2026; scoring unchanged from v1.1)
    Shared by the browser (window.AAC) and the server (require('../harmony.js')).
    Scoring: A=1.00 B=0.75 C=0.50 D=0.25 E=0.00. Four items per dimension (0.00–4.00).
    Harmony Score = round(100 × (½·mean + ½·min) / 4)   — "half your average, half your floor".
    Tier cut-offs are v1.1/v1.2 starting design choices, not empirically normed. */
 (function (root) {
   'use strict';
-  var VERSION = 'v1.2';
+  var VERSION = 'v1.2.1';
   var POINTS = [1, 0.75, 0.5, 0.25, 0];
   var LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
@@ -264,13 +264,13 @@
     { min: 85, name: 'Harmonized Standard', tone: 'emerald',
       summary: 'Every dimension is standing above the line, and your floor is high. Your work now is guarding the standard when life gets busy.' },
     { min: 70, name: 'Above Average', tone: 'emerald',
-      summary: 'You are living above the line in most of your life. Raise your lowest dimension and the whole shape rises with it.' },
+      summary: 'Which habit helps you most? Consider how you could bring it into another area of life.' },
     { min: 55, name: 'Building Momentum', tone: 'gold',
-      summary: 'You have real strengths, and at least one dimension is holding the rest back. Raising your floor is the fastest way forward.' },
+      summary: 'Look across the five dimensions. What would make your week feel more manageable?' },
     { min: 40, name: 'Developing', tone: 'gold',
-      summary: 'You are near the Average Line in several places. One deliberate, above-average move each day will begin to separate you from autopilot.' },
+      summary: 'Carry out today’s assignment and notice what helps you follow through.' },
     { min: 0, name: 'Fragile Foundation', tone: 'coral',
-      summary: 'Several dimensions are running low right now. Seeing it honestly is the first step, and small daily moves can bring real relief.' }
+      summary: 'Begin with today’s assignment and record where you need support.' }
   ];
 
   var FACET_ACTIONS = {
@@ -278,29 +278,30 @@
     'Purpose': 'Write one sentence answering: what am I here to build or serve? Keep it where you will see it tomorrow.',
     'Values Integrity': 'Name one value you want to live by this week and one place you have been drifting from it. Make one choice today that honors it.',
     'Transcendence': 'Spend ten minutes today in worship, in nature, or serving someone, and notice what is bigger than you.',
-    'Movement': 'Take a deliberate 20-minute walk today without your phone in your hand.',
-    'Strength': 'Do one short strength session today: push-ups, squats, and a plank, at whatever level you can do safely.',
-    'Sleep': 'Set a hard screens-off time tonight, 30 minutes before you want to be asleep.',
-    'Nutrition': 'Make one meal today mostly whole foods — something that grew or walked, not something from a box.',
-    'Learning': 'Trade 15 minutes of scrolling tonight for 10 pages of a book that challenges how you think.',
-    'Deep Focus': 'Block 45 minutes today for one important task. No notifications, no tabs, no phone.',
+    'Movement': 'Set aside 20 minutes for purposeful movement within your usual safe limits. Keep necessary support and accessibility tools with you.',
+    'Strength': 'Complete a short strength practice you already know is safe for you. Record what you practiced. If unsure, seek guidance before attempting it.',
+    'Sleep': 'Put aside optional screens for 30 minutes before your main sleep. Keep essential tools available.',
+    'Nutrition': 'Plan and prepare one meal around whole foods available to you, in keeping with your dietary needs.',
+    'Learning': 'Spend 15 minutes reading or listening to something that challenges your thinking. Explain one idea in your own words.',
+    'Deep Focus': 'Give one task 45 minutes of focused attention today. Silence optional alerts and keep essential tools available.',
     'Skill Growth': 'Pick one skill you want to grow and spend 20 minutes practicing it today.',
     'Intellectual Humility': 'Pick one opinion you hold strongly and find the best argument against it. Read it honestly.',
-    'Crisis Trust': 'Reach out to one person you would want in your corner and tell them you value them. Trust is built before the crisis.',
+    'Crisis Trust': 'Identify a safe person or community support service. Make contact today and ask how to reach them when support is needed.',
     'Conversational Depth': 'In one conversation today, ask a second question: "How are you really doing?" Then listen.',
-    'Belonging': 'Show up somewhere this week where people know your name — church, a group, a team — and stay a little longer.',
+    'Belonging': 'Contact a community group today. Introduce yourself to one person and ask about the next gathering.',
     'Service': 'Do one quiet act of service today for someone outside your home, and tell no one.',
-    'Composure': 'The next time stress spikes today, pause for three slow breaths before you respond.',
+    'Composure': 'Revisit a tense moment. Pause for three breaths, then rehearse a measured response aloud or in writing.',
     'Emotional Awareness': 'Three times today, stop and name what you are feeling in one specific word.',
     'Gratitude': 'Before bed tonight, write down three specific things you are grateful for from today.',
-    'Setback Recovery': 'Write down one setback you are still carrying, and name one small, honest step to face it.'
+    'Setback Recovery': 'Recall a setback. Identify one responsibility it interrupted and take one concrete step toward resuming it today.'
   };
 
   function harmonyFrom(d) {
     var vals = DIMS.map(function (x) { return d[x.key]; });
-    var mean = vals.reduce(function (a, b) { return a + b; }, 0) / 5;
+    var sum = vals.reduce(function (a, b) { return a + b; }, 0);
     var min = Math.min.apply(null, vals);
-    return Math.round(100 * (0.5 * mean + 0.5 * min) / 4);
+    // Equivalent 50/50 weighting. Preserve exact quarter units until the last division.
+    return Math.round(5 * (sum + 5 * min) / 2);
   }
 
   function tierFor(h) {
@@ -314,7 +315,7 @@
       answers.every(function (a) { return a === 0 || a === 1 || a === 2 || a === 3 || a === 4; });
   }
 
-  function score(answers) {
+  function score(answers, focus) {
     if (!validAnswers(answers)) throw new Error('Invalid answers');
     var dims = {}, itemPts = {};
     DIMS.forEach(function (x) { dims[x.key] = 0; itemPts[x.key] = []; });
@@ -332,7 +333,8 @@
     var lowCandidates = DIMS.filter(function (x) { return dims[x.key] === min; });
     function weakestItem(k) { return itemPts[k].slice().sort(function (a, b) { return a.pts - b.pts || a.i - b.i; })[0]; }
     lowCandidates.sort(function (a, b) { return weakestItem(a.key).pts - weakestItem(b.key).pts; });
-    var lowest = lowCandidates[0];
+    var lowest = lowCandidates.find(function(d){return d.key === focus;}) || lowCandidates[0];
+    var highs = DIMS.filter(function(d){return dims[d.key]===max;}).map(function(d){return d.label;});
     var lowestFacet = weakestItem(lowest.key);
     var strongest = DIMS.filter(function (x) { return dims[x.key] === max; })[0];
 
@@ -353,7 +355,12 @@
       lowest: lowest, lowestTies: lowCandidates.map(function (x) { return x.label; }),
       lowestFacet: lowestFacet.facet,
       action: FACET_ACTIONS[lowestFacet.facet],
-      strongest: strongest,
+      strongest: strongest, highs: highs,
+      highText: highs.length===5 ? 'All five equal' : highs.length>1 ? highs.length+' tied' : highs[0],
+      explanation: min===max ? 'All five dimensions are equal. AAC starts with a practice from your lowest-rated responses. If they also tie, we use the first in our standard order.' :
+        lowCandidates.length>1 ? 'Several dimensions share your lowest score. AAC starts with the lowest individual response among them, using standard order for a tie. Improving one raises your average. Your minimum rises once all of them improve.' :
+        'This is your lowest dimension. Raising it by 0.25 would add '+gain(lowest.key)+' points to your score if the others stayed the same.',
+
       leverage: { lowest: gain(lowest.key), strongest: gain(strongest.key) },
       careFlag: care.length > 0, careReasons: care
     };
