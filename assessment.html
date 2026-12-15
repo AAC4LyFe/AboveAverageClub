@@ -72,7 +72,7 @@
         </div>
       </div>
     </div>
-    <p class="muted" style="max-width:760px;margin:14px auto;padding:0 16px;font-size:14px">Choose the answer that best describes your experience. You can review all 20 answers before calculating your Harmony Score. This is a personal development tool, not a clinical assessment. <a href="/privacy">Privacy &amp; Terms</a></p>
+    <p class="muted" style="max-width:760px;margin:14px auto;padding:0 16px;font-size:14px">Use your best estimate. Choose one answer for each question. You can review all 20 answers before calculating your Harmony Score. This is a personal development tool, not a clinical assessment. <a href="/privacy">Privacy &amp; Terms</a></p>
   </section>
   <section class="band hidden" id="screen-review">
     <div class="container"><div class="card quiz-card">
@@ -88,12 +88,12 @@
       <div class="card">
         <div class="result-head">
           <div>
-            <span class="eyebrow">Your result — here is your line</span>
+            <span class="eyebrow">Your result · <span id="r-version"></span></span>
             <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;">
               <div class="big-score"><span id="r-h" tabindex="-1">0</span> <small>/ 100</small></div>
               <span class="tier-badge" id="r-tier"></span>
             </div>
-            <p class="muted" style="max-width:600px;margin-top:10px;" id="r-summary"></p><p style="margin-top:16px;color:#f2d390">Your identity is greater than your assessment. Your worth is greater than your score. Your current circumstances do not establish the limits of your future development.</p>
+            <p class="muted" style="max-width:600px;margin-top:10px;" id="r-summary"></p><p class="muted" style="font-size:14px;margin-top:10px">The answer choices have changed. Use this as a new starting point when tracking your progress.</p><p style="margin-top:16px;color:#f2d390">Your identity is greater than your assessment. Your worth is greater than your score. Your current circumstances do not establish the limits of your future development.</p>
           </div>
           <div style="text-align:right;">
             <div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">Raw score</div>
@@ -197,9 +197,9 @@
   <div class="footer-owner">A Skye Pointe, LLC Company</div>
 </footer>
 
-<script src="/harmony.js"></script>
+<script src="/harmony.js?choices=13"></script>
 <script src="/course.js"></script>
-<script src="/access.js"></script>
+<script src="/access.js?choices=13"></script>
 <script src="/site.js"></script>
 <script>
 (function () {
@@ -238,6 +238,7 @@
     $('r-raw').textContent = r.raw.toFixed(2).replace(/\.00$/, '');
     var t = $('r-tier'); t.textContent = r.tier.name; t.className = 'tier-badge tone-' + r.tier.tone;
     $('r-summary').textContent = r.tier.summary;
+    $('r-version').textContent = r.version;
     AACSite.drawRadar($('r-radar'), r.dims);
 
     $('r-bars').innerHTML = '<h3 class="h3" style="font-size:18px;">Five dimensions · scale 0–4</h3>' + AAC.DIMS.map(function (d) {
@@ -283,8 +284,13 @@
     fetch('/api/assessment', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ answers: answers, first_name: first, last_name: f.last_name.value.trim(), email: email,
         witness: f.witness.checked, company: f.company.value, version: AAC.VERSION }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (res) {
+        if (res.status === 409) {
+          msg.className = 'form-msg err';
+          msg.textContent = 'This assessment has changed. Save a screenshot of your result before reloading to take the new version. No report was sent.';
+          return;
+        }
         if (!res.ok) throw new Error((res.j && res.j.error) || 'error');
         msg.className = 'form-msg ok';
         msg.textContent = 'Sent. Your Harmony report is on its way to ' + email + '. If you don’t see it in a few minutes, check your spam or promotions folder.';

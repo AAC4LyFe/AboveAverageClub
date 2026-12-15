@@ -1,11 +1,11 @@
-/* Above Average Club — Harmony Index v1.2.1 (rounding corrected; questions revised Dec 8, 2026; scoring unchanged from v1.1)
+/* Above Average Club — Harmony Index, clear choices pilot (same formula, revised response anchors)
    Shared by the browser (window.AAC) and the server (require('../harmony.js')).
    Scoring: A=1.00 B=0.75 C=0.50 D=0.25 E=0.00. Four items per dimension (0.00–4.00).
    Harmony Score = round(100 × (½·mean + ½·min) / 4)   — "half your average, half your floor".
    Tier cut-offs are v1.1/v1.2 starting design choices, not empirically normed. */
 (function (root) {
   'use strict';
-  var VERSION = 'v1.2.1';
+  var VERSION = 'v1.3-pilot';
   var POINTS = [1, 0.75, 0.5, 0.25, 0];
   var LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
@@ -20,241 +20,241 @@
   var QUESTIONS = [
   {
     "dim": "spiritual",
-    "text": "In the past 30 days, how often did you set aside time for spiritual practice, such as prayer, reading Scripture, worship, meditation or devotional time?",
+    "text": "In the past 30 days, on how many days did you set aside time for a spiritual practice?",
     "options": [
-      "5 to 7 days a week",
-      "2 to 4 days a week",
-      "About 1 day a week",
-      "1 to 3 times in the past 30 days",
-      "Not at all in the past 30 days"
+      "20 to 30 days",
+      "8 to 19 days",
+      "4 to 7 days",
+      "1 to 3 days",
+      "0 days"
     ],
     "facet": "Practice"
   },
   {
     "dim": "physical",
-    "text": "In the past 30 days, on how many days a week did you usually get at least 30 minutes of physical activity that suits your body, such as brisk walking, sports, exercise or physically active work?",
+    "text": "In the past 30 days, on how many days did you get at least 30 minutes of physical activity?",
     "options": [
-      "5 to 7 days a week",
-      "3 or 4 days a week",
-      "1 or 2 days a week",
-      "Less than once a week",
-      "Not at all in the past 30 days"
+      "20 to 30 days",
+      "12 to 19 days",
+      "4 to 11 days",
+      "1 to 3 days",
+      "0 days"
     ],
     "facet": "Movement"
   },
   {
     "dim": "intellectual",
-    "text": "In the past 30 days, how often did you spend time reading or studying something that stretched your thinking, such as a book, an in-depth article, a course, or an educational podcast or audiobook?",
+    "text": "In the past 30 days, on how many days did you study something that stretched your thinking?",
     "options": [
-      "5 to 7 days a week",
-      "2 to 4 days a week",
-      "About 1 day a week",
-      "1 to 3 times in the past 30 days",
-      "Not at all in the past 30 days"
+      "20 to 30 days",
+      "8 to 19 days",
+      "4 to 7 days",
+      "1 to 3 days",
+      "0 days"
     ],
     "facet": "Learning"
   },
   {
     "dim": "social",
-    "text": "How many people could you call or text at 2 AM in a real emergency, knowing they would help you right away?",
+    "text": "If you had an emergency at 2 AM, how many people could you count on to help right away?",
     "options": [
-      "Three or more",
-      "Two",
-      "One",
-      "I have people I could try, but none I am sure of",
+      "4 or more people",
+      "3 people",
+      "2 people",
+      "1 person",
       "No one"
     ],
     "facet": "Crisis Trust"
   },
   {
     "dim": "emotional",
-    "text": "In the past 30 days, when you were under real stress, how often were you able to stay steady and choose your response instead of simply reacting?",
+    "text": "Think of the last 4 times you felt under pressure. How many times did you pause to choose your response before reacting?",
     "options": [
-      "Almost always",
-      "Usually",
-      "About half the time",
-      "Rarely",
-      "Almost never; stress usually overwhelms me"
+      "All 4 times",
+      "3 times",
+      "2 times",
+      "1 time",
+      "0 times"
     ],
     "facet": "Composure"
   },
   {
     "dim": "physical",
-    "text": "In the past 30 days, how often did you do strength training that suits your body, such as weights, resistance bands, body-weight exercises like push-ups or squats, or heavy physical work?",
+    "text": "In the past 30 days, on how many days did you do strength exercises or heavy physical work?",
     "options": [
-      "3 or more days a week",
-      "2 days a week",
-      "1 day a week",
-      "1 to 3 times in the past 30 days",
-      "Not at all in the past 30 days"
+      "12 to 30 days",
+      "8 to 11 days",
+      "4 to 7 days",
+      "1 to 3 days",
+      "0 days"
     ],
     "facet": "Strength"
   },
   {
     "dim": "intellectual",
-    "text": "In the past 30 days, how often did you spend at least 60 minutes in a row on focused work, study or thinking, with your phone and notifications put away?",
+    "text": "In the past 30 days, on how many days did you focus on one task for at least 60 minutes in a row without distractions?",
     "options": [
-      "5 to 7 days a week",
-      "2 to 4 days a week",
-      "About 1 day a week",
-      "1 to 3 times in the past 30 days",
-      "Not at all in the past 30 days"
+      "20 to 30 days",
+      "8 to 19 days",
+      "4 to 7 days",
+      "1 to 3 days",
+      "0 days"
     ],
     "facet": "Deep Focus"
   },
   {
     "dim": "emotional",
-    "text": "When you feel something strongly, how often can you name the specific emotion, such as frustrated, lonely, anxious, disappointed or hopeful, instead of just “fine,” “stressed” or “tired”?",
+    "text": "Think of the last 4 times you felt a strong emotion. How many times could you name the feeling?",
     "options": [
-      "Almost always",
-      "Usually",
-      "About half the time",
-      "Rarely",
-      "Almost never"
+      "All 4 times",
+      "3 times",
+      "2 times",
+      "1 time",
+      "0 times"
     ],
     "facet": "Emotional Awareness"
   },
   {
     "dim": "spiritual",
-    "text": "How clearly do you know your life’s deeper purpose, beyond your daily roles and responsibilities?",
+    "text": "Which statement best describes how clearly you know your purpose in life?",
     "options": [
-      "Very clearly; I could explain it in a sentence or two",
-      "Clearly",
-      "Somewhat",
-      "Not yet; I am still searching",
-      "I have not given it much thought"
+      "I can explain my purpose in a few words.",
+      "I know my purpose but struggle to put it into words.",
+      "I have a few possible purposes in mind.",
+      "I’ve thought about it but have no clear idea yet.",
+      "I haven’t thought about my purpose yet."
     ],
     "facet": "Purpose"
   },
   {
     "dim": "social",
-    "text": "In the past 30 days, how often did you have a conversation that went deeper than small talk, news or logistics, about what really matters to you or the other person?",
+    "text": "In the past 30 days, how many conversations went beyond small talk to something that mattered to either of you?",
     "options": [
-      "Several times a week or more",
-      "About once a week",
-      "2 or 3 times in the past 30 days",
-      "Once in the past 30 days",
-      "Not at all in the past 30 days"
+      "8 or more conversations",
+      "4 to 7 conversations",
+      "2 or 3 conversations",
+      "1 conversation",
+      "0 conversations"
     ],
     "facet": "Conversational Depth"
   },
   {
     "dim": "intellectual",
-    "text": "In the past 30 days, how often did you practice to build a new skill or improve an existing one, at work, at home or in ministry?",
+    "text": "In the past 30 days, on how many days did you practice a skill you wanted to learn or improve?",
     "options": [
-      "5 to 7 days a week",
-      "2 to 4 days a week",
-      "About 1 day a week",
-      "1 to 3 times in the past 30 days",
-      "Not at all in the past 30 days"
+      "20 to 30 days",
+      "8 to 19 days",
+      "4 to 7 days",
+      "1 to 3 days",
+      "0 days"
     ],
     "facet": "Skill Growth"
   },
   {
     "dim": "emotional",
-    "text": "In the past 30 days, how often did you deliberately name specific things you are grateful for, whether spoken, written or in prayer?",
+    "text": "In the past 30 days, on how many days did you name something specific you were grateful for?",
     "options": [
-      "5 to 7 days a week",
-      "2 to 4 days a week",
-      "About 1 day a week",
-      "1 to 3 times in the past 30 days",
-      "Not at all in the past 30 days"
+      "20 to 30 days",
+      "8 to 19 days",
+      "4 to 7 days",
+      "1 to 3 days",
+      "0 days"
     ],
     "facet": "Gratitude"
   },
   {
     "dim": "physical",
-    "text": "In the past 30 days, how often did you wake up from your main sleep feeling rested?",
+    "text": "In the past 30 days, on how many days did you wake up feeling rested after your main sleep?",
     "options": [
-      "5 to 7 days a week",
-      "2 to 4 days a week",
-      "About 1 day a week",
-      "1 to 3 times in the past 30 days",
-      "Not at all in the past 30 days"
+      "20 to 30 days",
+      "8 to 19 days",
+      "4 to 7 days",
+      "1 to 3 days",
+      "0 days"
     ],
     "facet": "Sleep"
   },
   {
     "dim": "social",
-    "text": "In the communities you are part of, such as a church, team, club or volunteer group, how many people know you well enough that they would notice and check on you if you were missing?",
+    "text": "How many people in your groups or communities would check on you if you stopped showing up?",
     "options": [
-      "Ten or more",
-      "Five to nine",
-      "Two to four",
-      "One",
-      "No one, or I am not part of a community"
+      "10 or more people",
+      "5 to 9 people",
+      "2 to 4 people",
+      "1 person",
+      "No one"
     ],
     "facet": "Belonging"
   },
   {
     "dim": "spiritual",
-    "text": "In the past 30 days, how often did your choices match your deepest values, even when that cost you time, money, comfort or approval?",
+    "text": "Think of the last 4 times it was hard to live by your values. How many times did your choice match those values?",
     "options": [
-      "Almost always",
-      "Usually",
-      "About half the time",
-      "Rarely",
-      "Almost never"
+      "All 4 times",
+      "3 times",
+      "2 times",
+      "1 time",
+      "0 times"
     ],
     "facet": "Values Integrity"
   },
   {
     "dim": "emotional",
-    "text": "When you face a setback such as a failure, criticism or rejection (not the death of a loved one), how long does it usually take you to return to your normal routines and outlook?",
+    "text": "After an everyday setback, how many days does it typically take you to get back to your usual routine?",
     "options": [
-      "A day or two",
+      "0 to 2 days",
       "3 to 7 days",
-      "1 to 4 weeks",
-      "1 to 3 months",
-      "Longer than 3 months, or I often stay stuck"
+      "8 to 30 days",
+      "31 to 90 days",
+      "91 days or more"
     ],
     "facet": "Setback Recovery"
   },
   {
     "dim": "physical",
-    "text": "In the past 30 days, how many of your meals were built mostly around whole foods, such as vegetables, fruit, beans, whole grains, eggs, fish or lean meat, rather than fast food, sweets or packaged snacks?",
+    "text": "Think of your last 10 meals. How many were made up mostly of whole foods, like vegetables, fruit, beans, whole grains, eggs or fish?",
     "options": [
-      "Nearly all",
-      "Most",
-      "About half",
-      "A few",
-      "Very few or none"
+      "9 or 10 meals",
+      "7 or 8 meals",
+      "4 to 6 meals",
+      "2 or 3 meals",
+      "0 or 1 meal"
     ],
     "facet": "Nutrition"
   },
   {
     "dim": "social",
-    "text": "In the past 30 days, how often did you serve, mentor or help someone outside your household without expecting anything in return?",
+    "text": "In the past 30 days, how many times did you help someone outside your household without expecting anything in return?",
     "options": [
-      "Every week",
+      "4 or more times",
       "2 or 3 times",
-      "Once",
-      "Not in the past 30 days, but in the past year",
-      "Not in the past year"
+      "1 time",
+      "0 times, but I helped earlier in the past year",
+      "0 times in the past year"
     ],
     "facet": "Service"
   },
   {
     "dim": "intellectual",
-    "text": "When someone challenges an opinion you hold, how often do you honestly consider that you might be wrong before you respond?",
+    "text": "Think of the last 4 times someone disagreed with you. How many times did you consider that you might be wrong before replying?",
     "options": [
-      "Almost always",
-      "Usually",
-      "About half the time",
-      "Rarely",
-      "Almost never"
+      "All 4 times",
+      "3 times",
+      "2 times",
+      "1 time",
+      "0 times"
     ],
     "facet": "Intellectual Humility"
   },
   {
     "dim": "spiritual",
-    "text": "In the past 30 days, how often did you sense a real connection with God or with something greater than yourself, such as in worship, prayer, nature, service or moments of awe?",
+    "text": "In the past 30 days, on how many days did you feel connected to God or to something greater than yourself?",
     "options": [
-      "5 to 7 days a week",
-      "2 to 4 days a week",
-      "About 1 day a week",
-      "1 to 3 times in the past 30 days",
-      "Not at all in the past 30 days"
+      "20 to 30 days",
+      "8 to 19 days",
+      "4 to 7 days",
+      "1 to 3 days",
+      "0 days"
     ],
     "facet": "Transcendence"
   }
@@ -345,8 +345,8 @@
     var care = [];
     if (dims.emotional <= 1) care.push('Emotional score at or below 1.0');
     if (dims.social <= 1) care.push('Social score at or below 1.0');
-    if (answers[3] === 4) care.push('No one to call in a crisis (Q4)');
-    if (answers[4] === 4) care.push('Emotionally overwhelmed by stress (Q5)');
+    if (answers[3] === 4) care.push('No reliable contact reported for a nighttime emergency (Q4)');
+    if (answers[4] === 4) care.push('No pause reported in four recent moments of pressure (Q5)');
 
     return {
       version: VERSION,

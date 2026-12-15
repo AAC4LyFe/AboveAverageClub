@@ -33,7 +33,11 @@ async function invoke(handler, body, method = 'POST') {
   return res;
 }
 async function check() {
-  const body = { first_name: 'Synthetic', last_name: 'Reader', email: participant, answers };
+  const body = { first_name: 'Synthetic', last_name: 'Reader', email: participant, answers, version: AAC.VERSION };
+  for (const version of ['v1.2.1', undefined]) {
+    assert.equal((await invoke(report,{ ...body, version })).statusCode,409);
+  }
+  assert.equal(mails.length + inserts.length,0);
   const personal = await invoke(report, { ...body, research: true, witness: 'false' });
   assert.equal(personal.statusCode, 200);
   assert.equal(mails.length, 2);
@@ -43,6 +47,7 @@ async function check() {
     assert.ok(mails[0].html.includes(term));
   }
   assert.doesNotMatch(mails[0].html, /quickchart\.io/i);
+  assert.equal(inserts[0].row.version, AAC.VERSION);
   assert.equal(inserts[0].row.research_consent, false);
   assert.equal(inserts[0].row.wants_witness, false);
   assert.equal(newsletters.length, 0);

@@ -76,7 +76,7 @@ function reportEmail(first, r) {
     <p style="margin-top:22px;">Larry Carter Jr.<br><span style="color:#5B6576;">Founder &amp; Steward, Above Average Club</span></p>
     <p style="font-size:14px;color:#364256;"><strong>P.S.</strong> Hit reply and tell me the one above-average thing you’re doing today.</p>`;
   const text = [
-    `Here is your line, ${first}.`, '',
+    `Here is your line, ${first}. Assessment ${r.version}.`, '',
     `Harmony Score: ${r.harmony}/100 (${r.tier.name}) · Raw score: ${r.raw.toFixed(2)}/20`, r.tier.summary, '',
     ...AAC.DIMS.map(d => `${d.label}: ${r.dims[d.key].toFixed(2)} / 4`), '',
     r.explanation, `Your starting point: ${r.lowest.label} (${r.lowestFacet})`,
@@ -100,6 +100,7 @@ module.exports = async (req, res) => {
   if (!L.EMAIL_RE.test(email)) return L.send(res, 400, { error: 'A valid email is required.' });
   if (!AAC.validAnswers(b.answers)) return L.send(res, 400, { error: 'Answers are incomplete.' });
 
+  if (b.version !== AAC.VERSION) return L.send(res, 409, { error: 'Assessment version has changed.' });
   const r = AAC.score(b.answers); // never trust a score computed in the browser
   const schedule=Rhythm.plan(AAC,b.answers);
   r.reason=schedule.reason;

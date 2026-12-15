@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review the questions · Above Average Club</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{background:#0c1627;color:#f8f5ec;font:17px/1.55 system-ui,sans-serif;margin:0 auto;max-width:800px;padding:24px 16px 64px}
+header{display:flex;gap:.7rem;align-items:center;font: bold 21px Georgia,serif}header img{width:36px}
+h1,h2{font-family:Georgia,serif;text-wrap:pretty;line-height:1.22}
+h1{margin:1.25em 0 .45em;font-size:clamp(32px,5vw,44px)}h2{margin:.5em 0 .85em;font-size:clamp(23px,4vw,30px)}
+p{margin:.5em 0 1em;color:#c8d3e4}a,b,summary,small{color:#f4d385}small{text-transform:uppercase;font-size:13px;font-weight:700;letter-spacing:.1em}
+nav,footer{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+nav a,button,.start{border:1px solid #526682;border-radius:9px;padding:10px 14px;font:inherit;min-width:44px;text-align:center;background:#162741;text-decoration:none;color:#faf6ef;cursor:pointer}
+.start{background:#edcb80;color:#0c1627;font-weight:700;display:inline-block;border:0}
+section{margin:22px 0;padding:clamp(16px,4vw,32px);border:1px solid #34496a;background:#182b48;border-radius:18px;scroll-margin-top:12px}
+ol{padding:0;list-style:none}li{display:flex;padding:.55em 0;gap:.8em;border-top:1px solid #354969}
+summary{cursor:pointer;padding:10px 0}audio{width:100%;margin:8px 0}section>a{display:inline-block;padding:8px 0}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #7fe5c1;outline-offset:3px}
+@media print{body,li,section,small,b{color:black;background:white}header,h1,p,footer,nav,details,section>a,audio{display:none}section{break-inside:avoid;border:0;margin:0;padding:0;break-after:page}}
+</style>
+</head>
+<body id="top">
+<header><img src="/favicon.svg" alt="">Above Average Club</header>
+<h1>Review the questions</h1>
+<p>Read all 20 questions here, or jump to one below. Open the notes to see the help and example members get. This page collects no answers.</p>
+<nav aria-label="Jump to question"></nav>
+<p><small>Revised choices · Pilot</small></p>
+<footer><a class="start" href="/assessment">Try the assessment →</a><button type="button" onclick="window.print()">Print reading script</button></footer>
+<main></main>
+<script src="/harmony.js?choices=13"></script>
+<script src="/access.js?choices=13"></script>
+<script>
+const make=(parent,tag,text)=>{
+ const el=document.createElement(tag);
+ if(text) el.textContent=text;
+ parent.append(el);return el;
+};
+AAC.QUESTIONS.forEach(({dim,facet,text,options},i)=>{
+ const n=i+1,id='q'+n;
+ const link=make(document.querySelector('nav'),'a',String(n));
+ link.href='#'+id; link.setAttribute('aria-label','Question '+n+' · '+facet);
+ const s=make(document.querySelector('main'),'section');s.id=id;
+ make(s,'small','Question '+n+' of 20 · '+dim);
+ make(s,'h2',text);
+ const ol=make(s,'ol');
+ options.forEach((v,k)=>{const li=make(ol,'li');make(li,'b',AAC.LETTERS[k]+'.');make(li,'span',v)});
+ const notes=make(s,'details');make(notes,'summary','Help and example');
+ AACAccess.guide[facet].forEach((t,j)=>{make(notes,'b',j?'Give me an example':'Help me understand');make(notes,'p',t)});
+ const audio=make(s,'audio');audio.preload='none';audio.controls=true;
+ audio.src='/audio/choices/q'+String(n).padStart(2,'0')+'.mp3';
+ audio.setAttribute('aria-label','Read question '+n+' and its answers');
+ audio.onplay=()=>document.querySelectorAll('audio').forEach(a=>{if(a!==audio)a.pause()});
+ make(s,'a','↑ All questions').href='#top';
+});
+</script>
+</body>
+</html>

@@ -1,26 +1,86 @@
 // Keyed by stable facet name so help follows the question.
 (function(root){
 const guide={
-'Practice':['Count the days you intentionally made time for a spiritual practice.','Two periods of prayer on Tuesday count as one day.'],
-'Movement':['Think about days with 30 minutes or more of activity suited to you. If there were none, choose E.','Moving around as part of your job can count, even without a workout.'],
-'Learning':['Think of times you explored an idea that made you think in a new way.','You might listen to someone explain how a local decision affects your neighborhood.'],
-'Crisis Trust':['Count people you feel sure would help right away in an emergency at night.','A person you might try calling is different from someone you feel sure would respond.'],
-'Composure':['Stress is how your mind and body respond to pressure. Even on an ordinary day, you might feel tense, lose patience or have trouble focusing. Think back over the past 30 days. When you felt pressure, how often could you choose how to respond?','You’re running late when someone asks for one more thing. What did you notice in your body or thoughts? What did you say or do next?'],
-'Strength':['Count days you used your muscles against weight or resistance.','Carrying heavy supplies at work can count. Several lifts in one shift still count as one day.'],
-'Deep Focus':['Count times you focused for a full hour without a break or phone interruptions.','Two separate 30-minute periods add up to an hour, but they are not one hour in a row.'],
-'Emotional Awareness':['Think about how often you can tell which feeling you are having. Use the words you normally use.','After plans change, you might feel disappointed, relieved or unsure how you feel.'],
-'Purpose':['Think about how clearly you know what gives your life direction.','Two people doing the same job may describe very different reasons for doing it.'],
-'Conversational Depth':['Think about conversations in which you talked about something personally important.','Talking about moving day might turn into a conversation about missing your old neighborhood.'],
-'Skill Growth':['Think about time spent practicing something you wanted to learn or improve.','Practicing a new way to prepare a meal is one example of working on a skill.'],
-'Gratitude':['Count days you intentionally named something you appreciated.','Writing down three things on one evening counts as one day.'],
-'Sleep':['Think about how rested you felt after your longest usual sleep, whenever it happened.','If you work nights, your main sleep may end in the afternoon.'],
-'Belonging':['Think of people in your groups who would notice your absence and check on you.','A neighbor in a regular walking group might call if you missed a meeting. Count each person once.'],
-'Values Integrity':['Think about how often your decisions matched what matters most to you, including difficult choices.','You promised to help a friend, then a paid shift opened up. Think about the values behind your choice.'],
-'Setback Recovery':['Think about the time you usually need to feel like yourself and return to your routine after a setback.','A project falls through. Think about when both your outlook and your usual activities returned.'],
-'Nutrition':['Think about the share of meals made mostly from basic foods. A mixed dish counts as one meal.','A bowl of rice, vegetables and beans is one meal. Consider the main ingredients together.'],
-'Service':['Think of help you gave outside your household without expecting a favor back.','Helping a neighbor fill out a form is one occasion, even if you helped with several pages.'],
-'Intellectual Humility':['Think about whether you consider another view before responding. You can still disagree.','A coworker remembers an event differently. Think about what went through your mind before you replied.'],
-'Transcendence':['Think of days you felt connected to God or something larger than yourself. This asks about the experience.','A walk outdoors might feel like an ordinary walk or a moment of awe. Think about what you felt.']
+  "Practice": [
+    "Prayer, reading Scripture, worship, meditation and devotional time can all count. Count each day once. Your best estimate is fine.",
+    "If you prayed in the morning and read Scripture that evening, that counts as one day."
+  ],
+  "Movement": [
+    "Add up activity that suits your body, including active work, exercise or sports. Count each day once. Your best estimate is fine.",
+    "Two 15-minute walks on Monday add up to 30 minutes that day."
+  ],
+  "Learning": [
+    "Include reading, listening or taking a class to explore an idea that challenged you. Count each day once. Your best estimate is fine.",
+    "You listened to a podcast that helped you see a familiar issue from a different angle."
+  ],
+  "Crisis Trust": [
+    "Count only people you trust to respond if you called or texted. You do not need to have had an emergency.",
+    "You might have six relatives nearby but count on only two to answer at that hour. Count those two."
+  ],
+  "Composure": [
+    "Stress can show up as tension, impatience or trouble focusing. Include everyday pressure. Think back as far as you need to find four moments. A brief pause to decide what to do counts.",
+    "You were running late when someone asked for a favor. Did you decide how to answer first, or did the words come out right away?"
+  ],
+  "Strength": [
+    "Include activities that make your muscles work against resistance, such as lifting weights, using resistance bands or carrying heavy supplies. Count each day once. Your best estimate is fine.",
+    "Lifting boxes during one shift counts as one day, even if you made several trips."
+  ],
+  "Deep Focus": [
+    "Think of uninterrupted work, study or thinking time. An assistive device you need for the task is fine. Count each day once. Your best estimate is fine.",
+    "Two separate 30-minute sessions add up to an hour, but neither lasted an hour on its own."
+  ],
+  "Emotional Awareness": [
+    "Think back as far as needed. Count the times you could name a specific feeling, even if you kept it to yourself.",
+    "When plans changed, you might have recognized relief or disappointment, or just known you felt different."
+  ],
+  "Purpose": [
+    "Think about what gives your life direction beyond your job or daily responsibilities. You can use your own words in any language.",
+    "Two people might both work in a school. One sees their purpose as helping children feel safe. The other is still exploring what gives their work meaning."
+  ],
+  "Conversational Depth": [
+    "Count separate conversations, even with the same person. A conversation can be in person, by phone or by message.",
+    "A conversation about moving boxes turned into a talk about missing your old neighbors. That counts as one conversation."
+  ],
+  "Skill Growth": [
+    "Include practice at work, at home, in ministry or on your own. Count each day once. Your best estimate is fine.",
+    "Trying a new cooking technique twice on Saturday counts as one day of practice."
+  ],
+  "Gratitude": [
+    "You could have said it, written it, thought it or included it in a prayer. Count each day once. Your best estimate is fine.",
+    "Writing down three things you appreciated on one evening counts as one day."
+  ],
+  "Sleep": [
+    "Think about how you felt when you woke from your longest sleep, whatever time it ended. Count each day once. Your best estimate is fine.",
+    "If you work nights and wake up in the afternoon, use how you felt that afternoon."
+  ],
+  "Belonging": [
+    "Think of groups like a church, team, club or regular gathering. Count each person once. If you have no such group, choose “No one.”",
+    "A friend from church who also walks with your group counts as one person."
+  ],
+  "Values Integrity": [
+    "Think back as far as needed. Include choices where living by your values could have cost you time, money, comfort or someone’s approval. Count what you actually did.",
+    "You promised to help a friend, then a paid shift opened up. What mattered most to you, and what did you decide?"
+  ],
+  "Setback Recovery": [
+    "Think of setbacks like criticism or a rejected application. Leave out major losses such as the death of a loved one. Count whole days. If you kept your routine or returned that day, count zero.",
+    "You received disappointing news on Monday morning and resumed your routine the following Monday morning. That was seven days."
+  ],
+  "Nutrition": [
+    "Include meals at home and away. Count a meal if more than half of it was whole foods. Include foods like lean meat and frozen vegetables. Estimate by looking at the meal as a whole.",
+    "A bowl that was mostly beans, brown rice and vegetables counts as one meal. A small side of fruit alone would not make an entire meal count."
+  ],
+  "Service": [
+    "Count separate occasions, including volunteering or mentoring. If you count zero in the last 30 days, think back over the last 12 months to choose between D and E.",
+    "Helping a neighbor fill out several pages of a form in one sitting counts once."
+  ],
+  "Intellectual Humility": [
+    "Think back as far as needed. Include small disagreements. Count times you considered the other view even if you kept your opinion.",
+    "A friend remembered a conversation differently. Before answering, did you consider whether you had missed something?"
+  ],
+  "Transcendence": [
+    "Think about the connection you felt during prayer, worship, service, time in nature or other moments. Count each day once. Your best estimate is fine.",
+    "A walk outside might have felt like an ordinary walk or filled you with awe. Think about what you experienced."
+  ]
 };
 function mount(a,finish){
  const $=id=>document.getElementById(id), q=a.QUESTIONS, n=q.length;
@@ -63,7 +123,7 @@ function mount(a,finish){
  }
  $('listen').onclick=()=>{
  if(audio){stop();return;}
- const player=new Audio((window.aacAudio||[])[step]||'/audio/q'+String(step+1).padStart(2,'0')+'.mp3');
+ const player=new Audio((window.aacAudio||[])[step]||'/audio/choices/q'+String(step+1).padStart(2,'0')+'.mp3');
  audio=player;$('listen').textContent='Stop reading';
  const fail=()=>{if(audio===player){stop();$('sound-msg').textContent='Audio unavailable. Try again or continue with the text.';}};
  player.onended=()=>{if(audio===player)stop();};player.onerror=fail;
