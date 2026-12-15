@@ -1,0 +1,13 @@
+/* Highlight product names without changing surrounding text size or contrast. */
+.harmony-mark {
+  color: inherit;
+  background-color: rgba(231, 192, 113, .13);
+  border-radius: .22em;
+  padding: .025em .15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.btn-gold .harmony-mark { background-color: rgba(255, 249, 219, .23); }
+#calculate { white-space: normal; max-width: 100%; }
+#lock-note { margin: 0 0 14px; color: #e7cc8f; font-size: .95rem; }
+#screen-results .final-note { margin: 8px 0; color: #c3cee1; font-size: .92rem; }

@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://aboveaverageclub.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="What's your Harmony Score? A free 20-question assessment from Above Average Club.">
+<meta property="og:image:alt" content="What's your Harmony Score™? A free 20-question assessment from Above Average Club.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://aboveaverageclub.com/assessment">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -29,6 +29,7 @@
     #q-opts label { touch-action: manipulation; }
   }
 </style>
+<link rel="stylesheet" href="/harmony-marks.css">
 </head>
 <body>
 <header class="site-header">
@@ -72,14 +73,15 @@
         </div>
       </div>
     </div>
-    <p class="muted" style="max-width:760px;margin:14px auto;padding:0 16px;font-size:14px">Choose the answer that best describes your experience. You can review all 20 answers before calculating your Harmony Score. This is a personal development tool, not a clinical assessment. <a href="/privacy">Privacy &amp; Terms</a></p>
+    <p class="muted" style="max-width:760px;margin:14px auto;padding:0 16px;font-size:14px">Choose the answer that best describes your experience. You can review all 20 answers before calculating your <span class="harmony-mark">Harmony Score™</span>. This is a personal development tool, not a clinical assessment. <a href="/privacy">Privacy &amp; Terms</a></p>
   </section>
   <section class="band hidden" id="screen-review">
     <div class="container"><div class="card quiz-card">
       <h2 class="h2" tabindex="-1" id="review-title">Review my answers</h2>
       <p id="review-summary"></p>
       <div id="review-list"></div>
-      <button type="button" class="btn btn-gold" id="calculate"></button>
+      <p id="lock-note">Once you calculate your score, your answers are final.</p>
+      <button type="button" class="btn btn-gold" id="calculate" aria-describedby="lock-note" disabled><span>Calculate my <span class="harmony-mark">Harmony Score™</span></span></button>
     </div></div>
   </section>
   <!-- RESULTS -->
@@ -88,11 +90,12 @@
       <div class="card">
         <div class="result-head">
           <div>
-            <span class="eyebrow">Your result — here is your line</span>
+            <span class="eyebrow">Your <span class="harmony-mark">Harmony Score™</span></span>
             <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;">
               <div class="big-score"><span id="r-h" tabindex="-1">0</span> <small>/ 100</small></div>
               <span class="tier-badge" id="r-tier"></span>
             </div>
+            <p class="final-note">Your answers are locked for this assessment.</p>
             <p class="muted" style="max-width:600px;margin-top:10px;" id="r-summary"></p><p style="margin-top:16px;color:#f2d390">Your identity is greater than your assessment. Your worth is greater than your score. Your current circumstances do not establish the limits of your future development.</p>
           </div>
           <div style="text-align:right;">
@@ -112,8 +115,8 @@
         </div>
 
         <div class="grid-2">
-          <div><svg id="r-radar" role="img" aria-label="Your five-dimension radar chart"></svg>
-            <p class="muted center" style="font-size:13px;">A balanced life forms an even shape outside the dashed Average Line.</p></div>
+          <div><svg id="r-radar" role="img" aria-label="Harmony Radar™ showing your five dimensions"></svg>
+            <p class="muted center" style="font-size:13px;">Your <span class="harmony-mark">Harmony Radar™</span> shows all five dimensions. A balanced life forms an even shape outside the dashed Average Line.</p></div>
           <div id="r-bars"></div>
         </div>
       </div>
@@ -149,7 +152,7 @@
 
       <div class="navy-card" style="margin-top:20px;" id="report-card">
         <span class="eyebrow">Get your full report</span>
-        <h2 class="serif" style="font-size:clamp(22px,3vw,30px);margin-bottom:6px;">Email me my Harmony report</h2>
+        <h2 class="serif" style="font-size:clamp(22px,3vw,30px);margin-bottom:6px;">Email me my <span class="harmony-mark">Harmony Report™</span></h2>
         <p class="muted" style="margin-bottom:16px;">Your scores, your focus, and today’s move — in your inbox so you can come back to it.</p>
         <form id="report-form" novalidate>
           <div class="form-row">
@@ -165,7 +168,7 @@
         </form>
       </div>
 
-      <p class="center" style="margin-top:26px;"><button class="linkbtn" type="button" id="retake">Retake the assessment</button></p>
+      <p class="center" style="margin-top:26px;"><button class="linkbtn" type="button" id="retake">Start a new assessment</button></p>
     </div>
   </section>
 
@@ -173,7 +176,7 @@
   <div id="share-modal" class="hidden" style="position:fixed;inset:0;z-index:200;background:rgba(9,19,34,.7);display:flex;align-items:center;justify-content:center;padding:16px;">
     <div class="card" style="max-width:460px;width:100%;max-height:92vh;overflow:auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 class="h3" style="margin:0;">Share your line</h3>
+        <h3 class="h3" style="margin:0;">Share your <span class="harmony-mark">Harmony Score™</span></h3>
         <button class="linkbtn" type="button" id="share-close" aria-label="Close">✕</button>
       </div>
       <canvas id="share-canvas" width="1080" height="1080" style="width:100%;border-radius:12px;border:1px solid #E4DED3;"></canvas>
@@ -199,7 +202,7 @@
 
 <script src="/harmony.js"></script>
 <script src="/course.js"></script>
-<script src="/access.js"></script>
+<script src="/access.js?final=1"></script>
 <script src="/site.js"></script>
 <script>
 (function () {
@@ -226,17 +229,31 @@
   });
   var startQuiz=AACAccess.mount(AAC,function(values){answers=values;finish();});
   function openAssessment(){
-    answers=[];result=null;
+    answers=[];result=null;shareFile=null;
+    $('share-native').classList.add('hidden');
+    $('share-modal').classList.add('hidden');
+    $('share-msg').textContent='';
+    $('report-form').reset();
+    var sendButton=$('report-form').querySelector('button[type=submit]');
+    sendButton.disabled=false;
+    sendButton.textContent='Send My Report';
     startQuiz();
   }
   $('retake').onclick=openAssessment;
   openAssessment();
+  function displayTier(tier) {
+    return tier.name === 'Harmonized Standard' ? tier.name+'™' : tier.name;
+  }
   function finish() {
     result = AAC.score(answers);
     var r = result;
     $('r-h').textContent = r.harmony;
     $('r-raw').textContent = r.raw.toFixed(2).replace(/\.00$/, '');
-    var t = $('r-tier'); t.textContent = r.tier.name; t.className = 'tier-badge tone-' + r.tier.tone;
+    var t = $('r-tier'); t.className = 'tier-badge tone-' + r.tier.tone;
+    var tierLabel = document.createElement('span');
+    tierLabel.textContent = displayTier(r.tier);
+    if (r.tier.name === 'Harmonized Standard') tierLabel.className = 'harmony-mark';
+    t.replaceChildren(tierLabel);
     $('r-summary').textContent = r.tier.summary;
     AACSite.drawRadar($('r-radar'), r.dims);
 
@@ -253,7 +270,6 @@
     }).join('');
 
     $('r-care').classList.toggle('hidden', !r.careFlag);
-    $('report-form').reset();
     var a=result,name=a.lowest.label;
     $('r-low').textContent=name;
     $('r-move-title').textContent='Your first assignment';
@@ -275,6 +291,8 @@
   // Email report — success is shown only after the server confirms the email was sent.
   $('report-form').addEventListener('submit', function (e) {
     e.preventDefault();
+    if (!result || !Object.isFrozen(answers)) return;
+    var attempt=answers;
     var f = e.target, msg = f.querySelector('.form-msg'), btn = f.querySelector('button[type=submit]');
     var email = f.email.value.trim(), first = f.first_name.value.trim();
     if (!first) { msg.className = 'form-msg err'; msg.textContent = 'Please enter your first name.'; return; }
@@ -285,12 +303,17 @@
         witness: f.witness.checked, company: f.company.value, version: AAC.VERSION }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
+        if (attempt !== answers) return;
         if (!res.ok) throw new Error((res.j && res.j.error) || 'error');
         msg.className = 'form-msg ok';
-        msg.textContent = 'Sent. Your Harmony report is on its way to ' + email + '. If you don’t see it in a few minutes, check your spam or promotions folder.';
+        var reportName = document.createElement('span');
+        reportName.className='harmony-mark';
+        reportName.textContent='Harmony Report™';
+        msg.replaceChildren('Sent. Your ',reportName,' is on its way to ',email,'. If you don’t see it in a few minutes, check your spam or promotions folder.');
         btn.textContent = 'Report sent';
       })
       .catch(function () {
+        if (attempt !== answers) return;
         btn.disabled = false;
         msg.className = 'form-msg err';
         msg.textContent = 'We couldn’t send your report just now, and nothing was emailed. Your results are still on this page — please try again in a minute, or screenshot this page.';
@@ -306,7 +329,12 @@
     x.textAlign = 'center';
     x.fillStyle = '#E7CC8F'; x.font = '700 26px Inter, sans-serif'; x.fillText('ABOVE AVERAGE CLUB  ·  MY LINE', 540, 116);
     x.fillStyle = '#FFFFFF'; x.font = '700 120px "Playfair Display", Georgia, serif'; x.fillText(r.harmony + ' / 100', 540, 250);
-    x.fillStyle = '#E7CC8F'; x.font = '600 30px Inter, sans-serif'; x.fillText('HARMONY SCORE  ·  ' + r.tier.name.toUpperCase(), 540, 302);
+    x.font = '600 30px Inter, sans-serif';
+    var mark='HARMONY SCORE™', line=mark+'  ·  '+displayTier(r.tier).toUpperCase();
+    var left=540-x.measureText(line).width/2;
+    x.fillStyle='rgba(231,192,113,.13)';
+    x.fillRect(left-5,272,x.measureText(r.tier.name==='Harmonized Standard'?line:mark).width+10,40);
+    x.fillStyle='#E7CC8F'; x.fillText(line,540,302);
     var cx = 540, cy = 600, R = 200;
     function pt(i, v) { var a = Math.PI * 2 * i / 5 - Math.PI / 2, rr = v / 4 * R; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; }
     function path(fn) { x.beginPath(); AAC.DIMS.forEach(function (d, i) { var p = fn(d, i); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }); x.closePath(); }
@@ -326,15 +354,16 @@
     x.fillStyle = '#C89F4F'; x.font = '700 27px Inter, sans-serif'; x.fillText('aboveaverageclub.com  —  Average Is the New Mediocre', 540, 990);
   }
   function shareText() {
-    return 'I just took the Above Average Club assessment.\n\nMy Harmony Score: ' + result.harmony + '/100 (' + result.tier.name + ')\nStrongest: ' +
+    return 'I just took the Above Average Club assessment.\n\nMy Harmony Score™: ' + result.harmony + '/100 (' + displayTier(result.tier) + ')\nStrongest: ' +
       result.highText + '\nNext focus: ' + result.lowest.label + '\n\n20 questions, about 3 minutes, free. Find your line:\nhttps://aboveaverageclub.com/assessment';
   }
   var shareFile = null;
   function prepShareFile() {
     shareFile = null;
-    var c = $('share-canvas');
+    var c = $('share-canvas'), attempt = answers;
     if (!c.toBlob || !window.File || !navigator.canShare) return;
     c.toBlob(function (b) {
+      if (attempt !== answers) return;
       try {
         var f = new File([b], 'my-harmony-score.png', { type: 'image/png' });
         if (navigator.canShare({ files: [f] })) { shareFile = f; $('share-native').classList.remove('hidden'); }
@@ -343,7 +372,7 @@
   }
   $('share-native').addEventListener('click', function () {
     if (!shareFile) return;
-    navigator.share({ files: [shareFile], title: 'My Harmony Score', text: shareText() }).catch(function () {});
+    navigator.share({ files: [shareFile], title: 'My Harmony Score™', text: shareText() }).catch(function () {});
   });
   $('share-btn').addEventListener('click', function () { drawShare(); $('share-modal').classList.remove('hidden'); prepShareFile(); });
   $('share-close').addEventListener('click', function () { $('share-modal').classList.add('hidden'); });

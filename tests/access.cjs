@@ -18,7 +18,8 @@ global.document={getElementById:$,addEventListener(){},createElement(){return ne
 let playing=null;
 global.Audio=class{constructor(src){this.src=src}play(){playing=this.src} pause(){playing=null}};
 let submitted=null;
-const start=access.mount(a,v=>submitted=v);
+let finishes=0;
+const start=access.mount(a,v=>{finishes++;submitted=v;});
 const click=id=>$(id).onclick();
 function choose(i){let r=$('q-opts').children[i].firstChild;r.checked=true;r.onchange();}
 function take(fn){
@@ -47,3 +48,36 @@ for(let i=0;i<20;i++){
  const sparse=Array(20).fill(1);delete sparse[i];assert.equal(a.validAnswers(sparse),false);
 }
 console.log('A–E only, required responses, review, edit, cancel, audio and invalid responses passed.');
+
+submitted=null;take(()=>1);
+const stale=$('edit-16').onclick;
+stale();
+const oldRadio=$('q-opts').children[4].firstChild;
+choose(2); click('q-next');
+assert.equal($('review-list').children.length,20);
+const oldEdit=$('edit-16').onclick;
+const before=finishes;
+click('calculate');
+const locked=submitted;
+assert.ok(Object.isFrozen(locked));
+assert.equal(locked[16],2);
+assert.throws(()=>locked.push(1),TypeError);
+assert.equal($('calculate').disabled,true);
+assert.equal($('review-list').children.length,0);
+assert.equal($('q-opts').children.length,0);
+oldRadio.checked=true;
+for(const fire of [oldEdit,stale,oldRadio.onchange,$('q-back').onclick,$('q-next').onclick,$('calculate').onclick])fire();
+assert.equal(finishes,before+1);
+assert.equal($('screen-review').hidden,true);
+assert.equal($('q-opts').children.length,0);
+start();oldRadio.onchange();oldEdit();
+assert.equal($('q-num').textContent,'1 of 20');
+assert.ok($('q-opts').children.every(l=>!l.firstChild.checked));
+assert.ok($('q-next').disabled);
+submitted=null;take(()=>0);
+oldEdit();stale();
+assert.equal($('screen-review').hidden,false);
+click('calculate');
+assert.equal(a.score(submitted).harmony,100);
+assert.equal(locked[16],2);
+console.log('Final attempts resist double scoring, stale edits and old input events. A retake starts blank.');

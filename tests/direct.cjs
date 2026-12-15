@@ -18,6 +18,8 @@ global.document={getElementById:$,addEventListener(){},createElement(){return ne
 let playing=null;
 global.Audio=class{constructor(src){this.src=src}play(){playing=this.src} pause(){playing=null}};
 let submitted=null;
+Element.prototype.reset=function(){};
+Element.prototype.querySelector=function(){return new Element()};
 Element.prototype.click=function(){this.onclick()};
 Element.prototype.addEventListener=function(){};
 const AAC=a,AACAccess=access;
