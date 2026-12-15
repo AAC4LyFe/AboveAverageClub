@@ -7,10 +7,11 @@ const report = require('../api/assessment.js');
 const legacy = require('../api/assessment-submit.js');
 
 const mails = [], inserts = [], newsletters = [], logs = [];
-let failColumn = false, failDelivery = false;
+const staffReceipt = { to: 'info@aboveaverageclub.com', subject: 'AAC assessment report sent', text: 'A report was sent.' };
+let failColumn = false, failDelivery = false, failReceipt = false;
 L.sendEmail = async msg => {
   mails.push(msg);
-  if (failDelivery) throw new Error('private-synthetic-data');
+  if (failDelivery || (failReceipt && msg.to === staffReceipt.to)) throw new Error('private-synthetic-data');
 };
 L.dbInsert = async (table, row) => {
   inserts.push({ table, row });
@@ -20,7 +21,7 @@ L.dbInsert = async (table, row) => {
 };
 L.addContact = async contact => { newsletters.push(contact); };
 W.sendToOne = async contact => { newsletters.push(contact); };
-L.NOTIFY = () => { throw new Error('No routine staff notifications'); };
+L.NOTIFY = () => { throw new Error('Staff receipt must use the approved fixed address'); };
 const participant = 'synthetic-reader@example.invalid';
 const answers = Array(20).fill(4);
 assert.ok(AAC.validAnswers(answers));
@@ -35,7 +36,8 @@ async function check() {
   const body = { first_name: 'Synthetic', last_name: 'Reader', email: participant, answers };
   const personal = await invoke(report, { ...body, research: true, witness: 'false' });
   assert.equal(personal.statusCode, 200);
-  assert.equal(mails.length, 1);
+  assert.equal(mails.length, 2);
+  assert.deepEqual(mails[1], staffReceipt);
   assert.equal(mails[0].to, participant);
   for (const term of ['Harmony Score', 'Your five dimensions', 'seven-day rhythm', '988']) {
     assert.ok(mails[0].html.includes(term));
@@ -45,9 +47,11 @@ async function check() {
   assert.equal(inserts[0].row.wants_witness, false);
   assert.equal(newsletters.length, 0);
 
-  failColumn = true;
+  failColumn = failReceipt = true;
   assert.equal((await invoke(report, { ...body, witness: true })).statusCode, 200);
-  assert.equal(mails.length, 2);
+  assert.equal(mails.length, 4);
+  assert.deepEqual(mails[3], staffReceipt);
+  assert.ok(logs.includes('Assessment staff receipt failed'));
   assert.ok(inserts.some(e => e.table === 'assessments' && !Object.hasOwn(e.row, 'research_consent')));
   assert.equal(newsletters.length, 2);
 
@@ -55,6 +59,8 @@ async function check() {
   failDelivery = true;
   assert.equal((await invoke(report, body)).statusCode, 502);
   assert.equal(inserts.length, insertCount);
+  assert.equal(mails.length, 5);
+  assert.equal(mails[4].to, participant);
   assert.equal(logs.some(l => l.includes('private-synthetic-data')), false);
 
   const oldFetch = global.fetch;

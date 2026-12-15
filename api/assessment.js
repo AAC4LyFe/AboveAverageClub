@@ -114,6 +114,17 @@ module.exports = async (req, res) => {
     return L.send(res, 502, { error: 'Email could not be sent.' });
   }
 
+  // Staff get a receipt only, never a copy or any requester details.
+  try {
+    await L.sendEmail({
+      to: 'info@aboveaverageclub.com',
+      subject: 'AAC assessment report sent',
+      text: 'A report was sent.'
+    });
+  } catch {
+    console.error('Assessment staff receipt failed');
+  }
+
   // 2) Store the result (after a successful send). Failures are logged, not hidden.
   const row = {
     first_name: first, last_name: last || null, email,
