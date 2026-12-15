@@ -20,6 +20,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aac-style.css">
+<style>
+  html { scroll-behavior: auto; }
+  @media (pointer: coarse), (max-width: 768px) {
+    #screen-quiz { --toolbar: calc(96px + env(safe-area-inset-bottom, 0px)); }
+    #screen-quiz .q-nav { margin-bottom: var(--toolbar); scroll-margin-bottom: var(--toolbar); }
+    #screen-quiz .q-nav button { min-height: 50px; touch-action: manipulation; transform: none; transition: none; }
+    #q-opts label { touch-action: manipulation; }
+  }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -202,6 +211,20 @@
     ['screen-quiz','screen-review','screen-results'].forEach(function(s){ $(s).classList.toggle('hidden',s!==id); });
     window.scrollTo(0,0);
   }
+  // Leave room for floating browser controls without covering the last answers.
+  $('q-opts').addEventListener('change', function (event) {
+    if (!window.matchMedia('(pointer: coarse), (max-width: 768px)').matches) return;
+    var selected = event.target.closest('label');
+    var nav = $('q-next').parentElement;
+    var view = window.visualViewport;
+    var top = view ? view.offsetTop : 0;
+    var bottom = top + (view ? view.height : window.innerHeight);
+    var gap = parseFloat(getComputedStyle(nav).marginBottom) || 96;
+    var shift = nav.getBoundingClientRect().bottom + gap - bottom;
+    // Keep the selected response below the header, including with enlarged text.
+    var room = selected.getBoundingClientRect().top - top - 90;
+    if (shift > 0 && room > 0) window.scrollBy(0, Math.ceil(Math.min(room, shift)));
+  });
   var startQuiz=AACAccess.mount(AAC,function(values){answers=values;finish();});
   function openAssessment(){
     answers=[];result=null;
