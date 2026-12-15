@@ -330,6 +330,7 @@
     pts = []; x = 0;
   }
   function render(i) {
+    elapsed = 0; lastRead = performance.now();
     idx = i;
     Array.from($('pulse-five').children).forEach(function(el,k){
       el.style.transitionDelay = i===6 && !reduce ? k*.23+'s' : '0s';
@@ -416,10 +417,18 @@
     for (var px = 0; px <= W; px += 2) { var p = (px / (W / 4)) % 1, y = mid - sample(p, st, 0) * H * .36; px ? g.lineTo(px, y) : g.moveTo(px, y); }
     g.strokeStyle = st.c; g.lineWidth = 2.4; g.stroke();
   }
+  // Count visible reading time independently of the canvas frame rate.
+  var lastRead = performance.now();
+  setInterval(function () {
+    var now = performance.now(), delta = (now - lastRead) / 1000;
+    lastRead = now;
+    if (paused || !visible || document.hidden || STAGES[idx].end) return;
+    elapsed += delta;
+    if (elapsed >= STAGE_SEC) render(idx + 1);
+  }, 100);
   function tick(now) {
     var dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now;
     if (visible && !paused && !document.hidden) {
-      if (!paused && !STAGES[idx].end) { elapsed += dt; if (elapsed >= STAGE_SEC) { elapsed = 0; render(idx + 1); } }
       var st = STAGES[idx]; phase += dt * st.bpm / 60;
       var n = Math.floor(phase), p = phase - n;
       if (n !== lastCycle && p >= .23) { lastCycle = n; lubDub(st); }
