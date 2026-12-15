@@ -1,5 +1,5 @@
 # Above Average Club | Assessment and personalized daily rhythm pilot
-Based on the AAC v1.2.1 review build from the original archive at 52d7d4fcfbeda45473a7d622c4d88179e1aff4cc. No production deployment. This is a full snapshot. Compare with your latest branch before merging.
+Harmony v1.3 release candidate merged into main in PR #3. Check the public domain after deployment. The homepage opens with the heartbeat, the assessment begins at question 1, and the founder’s note closes with “you can finish yours, too.”
 
 ## Integration
 Use a preview branch. The assessment changes are in assessment.html, access.js, aac-style.css and audio/q01.mp3 through q20.mp3. Include the whole audio folder. This snapshot depends on the earlier v1.2.1 scoring and results changes. If using the original v1.2 repository, review the full diff including harmony.js and api/assessment.js. Preserve your deployment settings. Test with isolated mail and data services.
