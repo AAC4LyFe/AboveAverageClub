@@ -35,8 +35,25 @@ function counts(){
 function summary(){
  const [a,b,c,d]=counts();return a+' of 7 completed · '+b+' attempted · '+c+' missed · '+d+' unrecorded';
 }
+function reflection(){
+ const logs=state.logs.filter(Boolean);
+ if(!logs.length)return '';
+ const times=n=>n===1?'1 day':n+' days';
+ const gain=logs.filter(e=>e.gain?.startsWith('Greater ')).length;
+ const cost=logs.filter(e=>e.cost&&!['None noticed','Unsure'].includes(e.cost));
+ const last=logs[logs.length-1];
+ const next=cost.length?'Before your next assignment, name one thing you will protect and set aside time for it.':
+ last.gain==='Something got harder'?'Name what got harder and one person you can ask for help.':
+ last.status!=='Completed'?'Name the obstacle and set a time for your next assignment.':
+ gain?'Name one moment when your action made a difference. What will you repeat?':
+ 'What happened after your last action? Look for one specific example.';
+ return [gain?'You reported a gain on '+times(gain)+'.':'',
+ cost.length?'You reported losing ground on '+times(cost.length)+'.':'',
+ next].filter(Boolean).join(' ');
+}
 function report(){
  $('summary').textContent=summary();$('record').replaceChildren();
+ if(reflection()){const prompt=document.createElement('p');prompt.textContent=reflection();$('record').append(prompt)}
  days.forEach((row,i)=>{
  const entry=state.logs[i],p=document.createElement('p');
  p.textContent='Day '+(i+1)+' · '+row[0]+' — '+(entry?[entry.status,entry.gain,entry.note,entry.cost?'Cost: '+entry.cost:''].filter(Boolean).join(' / '):'Unrecorded');$('record').append(p)
@@ -69,7 +86,7 @@ function download(text,name){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 $('paper').onclick=()=>download(Rhythm.sheet(days),'AAC-Seven-Days.txt');
-$('download').onclick=()=>download(['Above Average Club · Week of '+state.start,summary(),...days.map((r,i)=>{const l=state.logs[i];return ['Day '+(i+1)+' · '+r[0],r[4],l?[l.status,l.gain,l.note,l.cost?'Cost: '+l.cost:''].filter(Boolean).join(' / '):'Unrecorded'].join('\n')}),'Self-reported activity. No change to your Harmony Score.'].join('\n\n'),'AAC-My-Record.txt');
+$('download').onclick=()=>download(['Above Average Club · Week of '+state.start,summary(),reflection(),...days.map((r,i)=>{const l=state.logs[i];return ['Day '+(i+1)+' · '+r[0],r[4],l?[l.status,l.gain,l.note,l.cost?'Cost: '+l.cost:''].filter(Boolean).join(' / '):'Unrecorded'].join('\n')}),'Self-reported activity. No change to your Harmony Score.'].join('\n\n'),'AAC-My-Record.txt');
 $('erase').onclick=()=>{if(!confirm('Erase this week on this device? Download your record first if you need it.'))return;try{if(remember)localStorage.removeItem(key)}catch{$('notice').textContent='Unable to erase. Check your browser settings.';return}location.reload()};
 if(state){display(today());if(incoming&&JSON.stringify(incoming)!==JSON.stringify(days))$('existing').hidden=false}
 })();
