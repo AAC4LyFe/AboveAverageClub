@@ -41,16 +41,40 @@
 </header>
 
 <main>
+  <!-- HEARTBEAT OF HARMONY -->
+  <section class="band band-navy hb-band" id="heartbeat" aria-label="The Heartbeat of Harmony">
+    <div class="container">
+      <div class="hb-top">
+        <a href="/week" style="color:#f2d390">Daily rhythm →</a>
+        <a style="color:#E7CC8F" href="#profile">Skip to profiles ↓</a><span class="hb-status"><span class="hb-live" id="hb-live"></span><span id="hb-status">Steady</span></span>
+      </div>
+      <div class="hb-copy" id="hb-copy" aria-live="polite">
+        <h2 class="h2" id="hb-head">Listen to the rhythm of your life.</h2>
+        <p class="lead-text" id="hb-sub">When work takes another hour, what gets less of you?</p>
+        <div class="cta-row hb-cta hidden" id="hb-cta"><a class="btn btn-gold" href="/assessment">Take the 3-Minute Assessment →</a></div>
+      </div>
+      <div class="hb-strip"><canvas id="hb-canvas" aria-hidden="true"></canvas></div>
+      <div id="pulse-five" aria-label="Five dimensions"><span>Spiritual</span><span>Physical</span><span>Intellectual</span><span>Social</span><span>Emotional</span></div><div class="hb-controls">
+        <button type="button" class="hb-btn" id="hb-prev" aria-label="Previous">←</button>
+        <div class="hb-dots" id="hb-dots"></div>
+        <button type="button" class="hb-btn" id="hb-next" aria-label="Next">→</button>
+        <button type="button" class="hb-btn" id="hb-pause">Pause</button>
+        <button type="button" class="hb-btn" id="hb-replay">↺ Replay</button>
+        <button type="button" class="hb-btn hb-sound" id="hb-sound" aria-pressed="false">🔈 Hear the heartbeat</button>
+      </div>
+    </div>
+  </section>
+
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="profile">
     <div class="container hero-grid">
       <div>
-        <span class="pill"><span class="pill-dot"></span>The Five-Dimension Assessment is open</span>
+        <span class="pill"><span class="pill-dot"></span>Harmonized Whole-Life Development Platform</span>
         <h1 class="display">Average Is the New Mediocre.</h1>
-        <p class="lead-text">Above Average Club is a whole-life formation community built on one standard: every day, do one thing above average across the five dimensions of a whole life. Start with an honest baseline — your <span class="mark">Harmony Score</span>.</p>
+        <p class="lead-text">Winning in one dimension while quietly eroding in four others is not an above-average life. See all five dimensions and begin your week with your <span class="mark">Harmony Score</span>.</p>
         <div class="cta-row">
           <a class="btn btn-navy" href="/assessment">Take the 3-Minute Assessment →</a>
-          <a class="btn btn-outline" href="#rhythm">How It Works</a>
+          <a class="btn btn-outline" href="/week">Daily rhythm →</a>
         </div>
         <p class="hero-meta">20 honest questions · Five dimensions · Your results on screen, free · Report by email if you want it</p>
       </div>
@@ -69,30 +93,6 @@
           <div><div class="k">Lowest</div><div class="v" id="hero-low" style="font-size:20px;padding-top:4px;">–</div></div>
         </div>
         <p class="muted" style="font-size:12.5px;margin-top:12px;">Examples for illustration only — not real people. The Harmony Score gives half its weight to your lowest dimension, so balance counts.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- HEARTBEAT OF HARMONY -->
-  <section class="band band-navy hb-band" id="heartbeat" aria-label="The Heartbeat of Harmony">
-    <div class="container">
-      <div class="hb-top">
-        <span class="eyebrow" style="margin:0;">The Heartbeat of Harmony</span>
-        <span class="hb-status"><span class="hb-live" id="hb-live"></span><span id="hb-status">Steady</span></span>
-      </div>
-      <div class="hb-copy" id="hb-copy" aria-live="polite">
-        <h2 class="h2" id="hb-head">A whole life has a steady pulse.</h2>
-        <p class="lead-text" id="hb-sub">Watch what happens when success in one room quietly drains the rest.</p>
-        <div class="cta-row hb-cta hidden" id="hb-cta"><a class="btn btn-gold" href="/assessment">Take the 3-Minute Assessment →</a></div>
-      </div>
-      <div class="hb-strip"><canvas id="hb-canvas" aria-hidden="true"></canvas></div>
-      <div class="hb-controls">
-        <button type="button" class="hb-btn" id="hb-prev" aria-label="Previous">←</button>
-        <div class="hb-dots" id="hb-dots"></div>
-        <button type="button" class="hb-btn" id="hb-next" aria-label="Next">→</button>
-        <button type="button" class="hb-btn" id="hb-pause">Pause</button>
-        <button type="button" class="hb-btn" id="hb-replay">↺ Replay</button>
-        <button type="button" class="hb-btn hb-sound" id="hb-sound" aria-pressed="false">🔈 Hear the heartbeat</button>
       </div>
     </div>
   </section>
@@ -151,7 +151,7 @@
       <div class="section-head">
         <span class="eyebrow">The Daily Rhythm</span>
         <h2 class="h2">Ground. Do. See. Become.</h2>
-        <p class="lead-text">Four short touchpoints a day — built for real life, not screen addiction.</p>
+        <p class="lead-text">AAC sets the assignment. You bring the effort. At the end of the day, record what happened.</p>
       </div>
       <div class="grid-4">
         <div class="card pillar"><div class="time">6 AM</div><div class="word">Ground</div><div class="what">Scripture</div><p class="muted">A passage to anchor the day before the noise begins.</p></div>
@@ -160,7 +160,7 @@
         <div class="card pillar"><div class="time">7 PM</div><div class="word">Become</div><div class="what">Chant</div><p class="muted">A short declaration of who you are becoming.</p></div>
       </div>
       <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;">
-        <p style="max-width:720px;"><strong>Scripture is at the heart of AAC and never behind a paywall.</strong> Members choose the Full Rhythm (all four) or the Core Rhythm (without Scripture) on any tier, at no extra cost. Each day is one connected thread: the Scripture sets the theme, and the call to action, quote, and chant build on it. When membership opens, each member’s themes will be chosen from their Harmony profile — more attention where the floor is lowest.</p>
+        <p style="max-width:720px;"><strong>Scripture is at the heart of AAC and never behind a paywall.</strong> The free seven-day course follows all four movements. For email membership, members choose the Full Rhythm (all four) or the Core Rhythm (without Scripture) on any tier, at no extra cost. Each day is one connected thread: the Scripture sets the theme, and the call to action, quote, and chant build on it. Your assessment shapes all seven days. AAC gives extra attention to areas that need work and keeps the other dimensions in view.</p>
         <a class="btn btn-outline" href="/membership">See Membership</a>
       </div>
     </div>
@@ -213,7 +213,7 @@
     <div class="narrow center">
       <span class="eyebrow">Start with the truth</span>
       <h2 class="h2">Where do you actually stand?</h2>
-      <p class="lead-text" style="margin:0 auto 26px;">Twenty honest questions. About three minutes. Your Harmony Score, your strongest dimension, your biggest lever, and one above-average move for today.</p>
+      <p class="lead-text" style="margin:0 auto 26px;">Twenty honest questions. About three minutes. Your Harmony Score, your five dimensions, a focus for the week, and one above-average move for today.</p>
       <a class="btn btn-navy" href="/assessment">Take the Assessment →</a>
     </div>
   </section>
@@ -309,13 +309,13 @@
 (function () {
   var GOOD = '#34D399', BAD = '#E07A5F', GOLD = '#E7CC8F';
   var STAGES = [
-    { h: 'A whole life has a steady pulse.', s: 'Watch what happens when success in one room quietly drains the rest.', st: 'Steady', c: GOOD, m: 'steady', bpm: 72, amp: 1 },
+    { h: 'Listen to the rhythm of your life.', s: 'When work takes another hour, what gets less of you?', st: 'Steady', c: GOOD, m: 'steady', bpm: 72, amp: 1 },
     { h: 'What is your success costing you?', s: 'When one dimension demands everything, the rest of your life pays the bill in silence.', st: 'Fading', c: BAD, m: 'steady', bpm: 54, amp: .5 },
     { h: 'You can be winning at work and losing at home.', s: 'High output on paper cannot make up for a quiet collapse at your own table.', st: 'Strained', c: BAD, m: 'erratic', bpm: 110, amp: 1.15 },
     { h: 'Physically strong. Emotionally exhausted.', s: 'Discipline without inner steadiness turns strength into armor you can never take off.', st: 'Running on empty', c: BAD, m: 'shallow', bpm: 124, amp: .55 },
     { h: 'Surrounded by people, and still not known.', s: 'Being busy with everyone while truly known by no one is a quiet kind of isolation.', st: 'Disconnected', c: BAD, m: 'skipped', bpm: 50, amp: .8 },
     { h: 'You deserve to know how the whole of your life is doing.', s: 'Not a slogan. An honest baseline across all five dimensions: spiritual, physical, intellectual, social and emotional.', st: 'Steadying', c: GOLD, m: 'steady', bpm: 64, amp: .85 },
-    { h: 'Harmonize now. Be stronger later.', s: 'Take your free baseline: 20 honest questions, about three minutes, no credit card.', st: 'Harmonized', c: GOOD, m: 'steady', bpm: 72, amp: 1.05, end: true }
+    { h: 'Find your rhythm today. Live stronger tomorrow.', s: 'Take your free baseline: 20 honest questions, about three minutes, no credit card.', st: 'Harmonized', c: GOOD, m: 'steady', bpm: 72, amp: 1.05, end: true }
   ];
   var STAGE_SEC = 4.6;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -330,7 +330,13 @@
     pts = []; x = 0;
   }
   function render(i) {
-    idx = i; var st = STAGES[i], copy = $('hb-copy');
+    idx = i;
+    Array.from($('pulse-five').children).forEach(function(el,k){
+      el.style.transitionDelay = i===6 && !reduce ? k*.23+'s' : '0s';
+      el.classList.toggle('lit',i===0 || i===6 || (i===5 && k<3) || (i===2 && k===2) || (i===3 && k===1));
+    });
+    if(paused) drawStatic();
+    var st = STAGES[i], copy = $('hb-copy');
     copy.classList.add('fading');
     setTimeout(function () {
       $('hb-head').textContent = st.h; $('hb-sub').textContent = st.s;
@@ -346,8 +352,8 @@
   $('hb-dots').addEventListener('click', function (e) { var k = e.target.getAttribute('data-k'); if (k !== null) { elapsed = 0; render(+k); } });
   $('hb-prev').onclick = function () { elapsed = 0; render((idx - 1 + STAGES.length) % STAGES.length); };
   $('hb-next').onclick = function () { elapsed = 0; render((idx + 1) % STAGES.length); };
-  $('hb-pause').onclick = function () { paused = !paused; this.textContent = paused ? 'Play' : 'Pause'; };
-  $('hb-replay').onclick = function () { paused = false; $('hb-pause').textContent = 'Pause'; elapsed = 0; render(0); };
+  $('hb-pause').onclick = function () { reduce = false; paused = !paused; this.textContent = paused ? 'Play' : 'Pause'; };
+  $('hb-replay').onclick = function () { reduce = false; paused = false; $('hb-pause').textContent = 'Pause'; elapsed = 0; render(0); };
 
   /* Optional sound: only after the visitor presses the button */
   function unlock() {
@@ -382,7 +388,7 @@
     this.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
     this.textContent = soundOn ? '🔊 Sound on' : '🔈 Hear the heartbeat';
     this.classList.toggle('on', soundOn);
-    if (soundOn) lubDub(STAGES[idx]);
+    if (soundOn && !paused) lubDub(STAGES[idx]);
   };
 
   function sample(p, st, n) {
@@ -412,7 +418,7 @@
   }
   function tick(now) {
     var dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now;
-    if (visible && !reduce) {
+    if (visible && !paused && !document.hidden) {
       if (!paused && !STAGES[idx].end) { elapsed += dt; if (elapsed >= STAGE_SEC) { elapsed = 0; render(idx + 1); } }
       var st = STAGES[idx]; phase += dt * st.bpm / 60;
       var n = Math.floor(phase), p = phase - n;
