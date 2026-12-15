@@ -48,7 +48,7 @@
       <p class="lead-text" style="margin:0 auto;">Three ways in. None is more above average than another. On every tier you choose the Full Rhythm (with 6 AM Scripture) or the Core Rhythm (without it) — at no extra cost, and you can switch anytime.</p>
       <div class="seg" style="margin-top:26px;" role="tablist" aria-label="Billing cycle">
         <button type="button" class="active" data-cycle="monthly">Monthly</button>
-        <button type="button" data-cycle="annual">Annual — save 25%</button>
+        <button type="button" data-cycle="annual">Annual — save 15%</button>
       </div>
     </div>
   </section>
@@ -74,8 +74,8 @@
           <span class="eyebrow">Tier Two</span>
           <h2 class="h3">The Daily Standard</h2>
           <p class="muted">The full daily rhythm, shaped by your Harmony profile.</p>
-          <div class="price" style="margin:16px 0 4px;"><span data-price="12">$12</span> <small data-per>/ month</small></div>
-          <p class="muted" style="font-size:13px;" data-note="12">Billed monthly</p>
+          <div class="price" style="margin:16px 0 4px;"><span data-price="15">$15</span> <small data-per>/ month</small></div>
+          <p class="muted" style="font-size:13px;" data-note="15">Billed monthly</p>
           <ul class="check-list grow">
             <li>Daily rhythm by email: Ground, Do, See, Become (or Core Rhythm without Scripture).</li>
             <li>Content weighted toward your lowest dimension.</li>
@@ -146,16 +146,24 @@
 </footer>
 <script src="/site.js"></script>
 <script>
+  function annualAmounts(monthly) {
+    var full = Math.round(monthly * 1200);
+    var saved = Math.round(full * 15 / 100);
+    return { price: dollars(full - saved), savings: dollars(saved) };
+  }
+  function dollars(cents) {
+    return '$' + (cents / 100).toFixed(cents % 100 ? 2 : 0);
+  }
   document.querySelectorAll('[data-cycle]').forEach(function (b) {
     b.addEventListener('click', function () {
       var annual = b.dataset.cycle === 'annual';
       document.querySelectorAll('[data-cycle]').forEach(function (x) { x.classList.toggle('active', x === b); });
       document.querySelectorAll('[data-price]').forEach(function (p) {
-        var m = +p.dataset.price; p.textContent = '$' + (annual ? m * 9 : m);
+        var m = +p.dataset.price; p.textContent = annual ? annualAmounts(m).price : '$' + m;
       });
       document.querySelectorAll('[data-per]').forEach(function (p) { p.textContent = annual ? '/ year' : '/ month'; });
       document.querySelectorAll('[data-note]').forEach(function (p) {
-        var m = +p.dataset.note; p.textContent = annual ? 'Billed yearly — save $' + (m * 3) : 'Billed monthly';
+        var m = +p.dataset.note; p.textContent = annual ? 'Billed yearly — save ' + annualAmounts(m).savings : 'Billed monthly';
       });
     });
   });
