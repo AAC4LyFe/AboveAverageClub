@@ -4,13 +4,15 @@ def enc(s):return base64.b64encode(s.encode()).decode()
 def make(f):
  s=Path(f+'.html').read_text()
  if f=='week':s=s.replace('<script src="/week.js"></script>','<script>'+Path('week.js').read_text()+'</script>')
+ s=s.replace('</head>', '<style>'+Path('harmony-marks.css').read_text()+'</style></head>')
  s=re.sub('<link [^>]*>','',s)
  s=s.replace('href="/"','href="#home"').replace('href="/assessment"','href="#home"').replace('href="/privacy"','target="_blank" href="https://aboveaverageclub.com/privacy"')
  if f=='assessment':
   s=s.replace('</head>','<style>'+Path('aac-style.css').read_text()+'#report-card,#mobile-toggle,#site-nav,footer{display:none!important}</style></head>')
   s=s.replace('Nothing is saved unless you choose to email yourself the report.', 'Email reports are disabled in this preview.')
   s=s.replace("fetch('/api/assessment',","Promise.reject('Preview').then(()=>fetch('/api/assessment',").replace(".then(function (r) { return r.json().catch",").then(function (r) { return r.json().catch")
-  clips=['data:audio/mpeg;base64,'+base64.b64encode(p.read_bytes()).decode() for p in sorted(Path('audio').glob('q*.mp3'))]
+  audio=Path('audio/choices' if '/audio/choices/' in Path('access.js').read_text() else 'audio')
+  clips=['data:audio/mpeg;base64,'+base64.b64encode(p.read_bytes()).decode() for p in sorted(audio.glob('q*.mp3'))]
   s=s.replace('</body>','<script>window.aacAudio='+json.dumps(clips)+'</script></body>')
  else:
   s=s.replace('const hash=location.hash;', 'const hash=window.route;').replace("if(location.hash)try", "if(false)try")
@@ -18,7 +20,7 @@ def make(f):
   s=s.replace('j>today()','false').replace('day>today()','false').replace('Days open by local date. Times guide your day. No automatic messages.','Preview · All seven days open for review. The site opens each day by date.')
   s=s.replace('<head>','<head><script>window.route="ROUTE_HERE"</script>')
  for file in ['access','site','course','week','harmony']:
-  s=s.replace('<script src="/'+file+'.js"></script>','<script>'+Path(file+'.js').read_text()+'</script>')
+  s=re.sub(r'<script src="/'+file+r'\.js(?:\?[^"]*)?"></script>', lambda _: '<script>'+Path(file+'.js').read_text()+'</script>', s)
  s=s.replace('</body>',"""<script>document.addEventListener('click',function(e){let a=e.target.closest('a');if(!a)return;let h=a.getAttribute('href');if(h==='#home'||h.startsWith('/week#')){e.preventDefault();parent.postMessage(h.slice(h.indexOf('#')),'*')}});</script></body>""")
  return enc(s)
 examples=json.loads(subprocess.check_output(['node','tests/examples.cjs']))
