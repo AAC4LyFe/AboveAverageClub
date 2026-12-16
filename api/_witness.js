@@ -64,7 +64,7 @@ function render(issue, opts) {
       <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.5;color:#FFFFFF;">${L.esc(issue.become_text).replace(/\n/g, '<br>')}</div>
     </td></tr></table>
     ${issue.tip_title ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;background:#F1ECE3;border-radius:12px;"><tr><td style="padding:18px 20px;">
-      ${label('Harmony Tip')}
+      ${label(L.mark('Harmony Tip'))}
       <div style="font-weight:bold;font-size:16px;color:${NAVY};margin:0 0 6px;">${L.esc(issue.tip_title)}</div>
       <div style="font-size:14px;">${para(issue.tip_text)}</div>
     </td></tr></table>` : ''}
@@ -88,7 +88,7 @@ function render(issue, opts) {
     `DO · This week's move`, issue.do_text, '',
     `SEE`, `"${issue.see_quote}" — ${issue.see_source}`, '',
     `BECOME · Say it out loud`, issue.become_text, '',
-    issue.tip_title ? `HARMONY TIP · ${issue.tip_title}\n${issue.tip_text}\n` : '',
+    issue.tip_title ? `HARMONY TIP™ · ${issue.tip_title}\n${issue.tip_text}\n` : '',
     issue.steward_note ? `FROM THE STEWARD\n${issue.steward_note}\nLarry Carter Jr., Founder & Steward\n` : '',
     issue.update_text ? `OUR FOUNDING SEASON\n${issue.update_text}\n` : '',
     `Share the assessment: ${L.SITE}/assessment`, '',

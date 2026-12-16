@@ -85,6 +85,8 @@ const guide={
 function mount(a,finish){
  const $=id=>document.getElementById(id), q=a.QUESTIONS, n=q.length;
  let answers, step, editing, initial, audio;
+ // An old event handler must never be able to change a later attempt.
+ let phase='idle', view=0;
  function stop(){
  if(audio){audio.onended=audio.onerror=null;audio.pause();audio=null;}
  $('listen').textContent='Read it to me';$('sound-msg').textContent='';
@@ -94,8 +96,19 @@ function mount(a,finish){
  ['quiz','review','results'].forEach(k=>$('screen-'+k).classList.toggle('hidden',id!==k));
  window.scrollTo(0,0);$(focus).focus({preventScroll:true});
  }
- function start(){answers=Array(n).fill(undefined);edit(0,false);}
+ function start(){
+   answers=Array(n).fill(undefined);
+   phase='answer';
+   $('calculate').disabled=true;
+   $('review-list').replaceChildren();
+   edit(0,false);
+ }
  function edit(i,fromReview){
+ if(phase==='final')return;
+ const current=++view;
+ phase='answer';
+ $('calculate').disabled=true;
+ $('q-back').disabled=false;
  step=i;editing=fromReview;initial=answers[i];
  const item=q[i], tips=guide[item.facet];
  $('q-num').textContent=(i+1)+' of '+n;
@@ -114,7 +127,9 @@ function mount(a,finish){
  label.className='opt';input.type='radio';input.name='answer';input.required=true;input.value=String(k);input.checked=initial===k;
  text.textContent=a.LETTERS[k]+'.  '+t;
  label.append(input,text);$('q-opts').append(label);
- input.onchange=()=>{answers[i]=k;$('q-next').disabled=false;paint();};
+ input.onchange=()=>{
+ if(phase!=='answer'||view!==current||!input.checked)return;
+ answers[i]=k;$('q-next').disabled=false;paint();};
  });
  function paint(){
  Array.from($('q-opts').children).forEach(l=>l.classList.toggle('selected',l.firstChild.checked));
@@ -122,6 +137,7 @@ function mount(a,finish){
  paint();screen('quiz','q-text');
  }
  $('listen').onclick=()=>{
+ if(phase!=='answer')return;
  if(audio){stop();return;}
  const player=new Audio((window.aacAudio||[])[step]||'/audio/choices/q'+String(step+1).padStart(2,'0')+'.mp3');
  audio=player;$('listen').textContent='Stop reading';
@@ -131,24 +147,38 @@ function mount(a,finish){
  };
  window.addEventListener('pagehide',stop);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
- $('q-back').onclick=()=>{if(editing){answers[step]=initial;review(step);}else if(step>0)edit(step-1,false);};
- $('q-next').onclick=()=>{if(answers[step]===undefined)return;if(editing||step===n-1)review(editing?step:null);else edit(step+1,false);};
+ $('q-back').onclick=()=>{if(phase!=='answer')return;if(editing){answers[step]=initial;review(step);}else if(step>0)edit(step-1,false);};
+ $('q-next').onclick=()=>{if(phase!=='answer')return;if(answers[step]===undefined)return;if(editing||step===n-1)review(editing?step:null);else edit(step+1,false);};
  function review(focus){
- if(!a.validAnswers(answers))return;
- $('review-summary').textContent=n+' of '+n+' answered. Change any answer before calculating your score.';
+ if(phase!=='answer'||!a.validAnswers(answers))return;
+ const current=++view;
+ phase='review';
+ $('calculate').disabled=false;
+ $('review-summary').textContent=n+' of '+n+' answered. You can still change your answers here.';
  const list=$('review-list');list.replaceChildren();
  q.forEach((item,i)=>{
  const b=document.createElement('button'), question=document.createElement('span'), choice=document.createElement('strong'), change=document.createElement('span');
  b.type='button';b.id='edit-'+i;question.textContent=(i+1)+'. '+item.text;
  choice.textContent=a.LETTERS[answers[i]]+'. '+item.options[answers[i]];
- change.textContent='Edit';b.append(question,choice,change);list.append(b);b.onclick=()=>edit(i,true);
+ change.textContent='Edit';b.append(question,choice,change);list.append(b);b.onclick=()=>{if(phase==='review'&&current===view)edit(i,true);};
  });
- $('calculate').textContent='Calculate my Harmony Score';
+
  screen('review','review-title');
  if(Number.isInteger(focus)){const b=$('edit-'+focus);b.focus();b.scrollIntoView({block:'center'});}
  }
  $('calculate').onclick=()=>{
- if(a.validAnswers(answers)){stop();$('screen-review').classList.add('hidden');finish(answers.slice());$('r-h').focus({preventScroll:true});return;}
+ if(phase!=='review'||!a.validAnswers(answers))return;
+ phase='final';
+ ++view;
+ const finalAnswers=Object.freeze(answers.slice());
+ answers=null;
+ stop();
+ $('calculate').disabled=$('q-next').disabled=$('q-back').disabled=true;
+ $('review-list').replaceChildren();
+ $('q-opts').replaceChildren();
+ $('screen-review').classList.add('hidden');
+ finish(finalAnswers);
+ $('r-h').focus({preventScroll:true});
  };
  return start;
 }

@@ -13,13 +13,20 @@ function bar(v) {
 }
 
 
+function tierText(name) {
+  return name === 'Harmonized Standard' ? name+'™' : name;
+}
+function tierHtml(name, dark) {
+  return name === 'Harmonized Standard' ? L.mark(name, dark) : L.esc(name);
+}
+
 function tierLadder(r) {
   // One tier per row, highest at the top, so names never wrap on a phone.
   const rows = AAC.TIERS.map(t => {
     const on = t.name === r.tier.name;
     const range = t.min === 85 ? '85–100' : t.min + '–' + (AAC.TIERS[AAC.TIERS.indexOf(t) - 1].min - 1);
     const cell = on ? 'background:#0F1D32;color:#FFFFFF;font-weight:bold;' : 'background:#F1ECE3;color:#5B6576;';
-    return `<tr><td style="padding:9px 14px;font-size:14px;border-radius:6px 0 0 6px;${cell}">${L.esc(t.name)}${on ? ' <span style="color:#E7CC8F;">&larr; You are here</span>' : ''}</td>` +
+    return `<tr><td style="padding:9px 14px;font-size:14px;border-radius:6px 0 0 6px;${cell}">${tierHtml(t.name, on)}${on ? ' <span style="color:#E7CC8F;">&larr; You are here</span>' : ''}</td>` +
       `<td style="padding:9px 14px;font-size:13px;text-align:right;white-space:nowrap;border-radius:0 6px 6px 0;${cell}">${range}</td></tr>` +
       `<tr><td colspan="2" style="height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>`;
   }).join('');
@@ -43,18 +50,18 @@ function reportEmail(first, r) {
     <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9A7631;font-weight:bold;">Here is your line</p>
     <p>${L.esc(first)}, most people go years without taking an honest look at where they actually stand. You just did it in a few minutes.</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0;background:#0F1D32;border-radius:12px;"><tr><td style="padding:22px 24px;color:#FFFFFF;">
-      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#E7CC8F;">Harmony Score · ${L.esc(r.version)}</div>
+      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#E7CC8F;">${L.mark('Harmony Score', true)} · ${L.esc(r.version)}</div>
       <div style="font-family:Georgia,'Times New Roman',serif;font-size:44px;font-weight:bold;line-height:1.1;">${r.harmony} <span style="font-size:18px;color:#B9C1CF;">/ 100</span></div>
-      <div style="font-size:14px;color:#E7CC8F;font-weight:bold;">${L.esc(r.tier.name)}</div>
+      <div style="font-size:14px;color:#E7CC8F;font-weight:bold;">${tierHtml(r.tier.name, true)}</div>
       <div style="font-size:13px;color:#B9C1CF;margin-top:6px;">Raw score: ${r.raw.toFixed(2)} / 20</div>
     </td></tr></table>
     <p style="color:#364256;">${L.esc(r.tier.summary)}</p>
     ${tierLadder(r)}
-    <p style="margin:2px 0 0;font-size:12px;color:#5B6576;text-align:center;">Where your Harmony Score falls today</p>
+    <p style="margin:2px 0 0;font-size:12px;color:#5B6576;text-align:center;">Where your ${L.mark('Harmony Score')} falls today</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 6px;background:#FAF8F5;border:1px solid #E4DED3;border-radius:10px;"><tr><td style="padding:16px 18px;">
       <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9A7631;font-weight:bold;">What your numbers mean</div>
-      <p style="margin:8px 0 6px;"><strong>The Harmony Index</strong> is the measuring tool: 20 honest questions across five parts of life — Spiritual, Physical, Intellectual, Social, and Emotional. Each part is scored from 0 to 4. A 2 is the Average Line.</p>
-      <p style="margin:0 0 6px;"><strong>Your Harmony Score</strong> is one number from 0 to 100. Half of it comes from your average across all five, and half from your lowest one. That is why balance counts — and why raising your lowest area lifts your score the most.</p>
+      <p style="margin:8px 0 6px;"><strong>The ${L.mark('Harmony Index')}</strong> is the measuring tool: 20 honest questions across five parts of life — Spiritual, Physical, Intellectual, Social, and Emotional. Each part is scored from 0 to 4. A 2 is the Average Line.</p>
+      <p style="margin:0 0 6px;"><strong>Your ${L.mark('Harmony Score')}</strong> is one number from 0 to 100. Half of it comes from your average across all five, and half from your lowest one. That is why balance counts — and why raising your lowest area lifts your score the most.</p>
       <p style="margin:0;color:#5B6576;font-size:13px;">Your raw score (out of 20) simply adds the five together.</p>
     </td></tr></table>
     <h3 style="font-family:Georgia,'Times New Roman',serif;font-size:19px;margin:22px 0 6px;">Your five dimensions</h3>
@@ -77,7 +84,7 @@ function reportEmail(first, r) {
     <p style="font-size:14px;color:#364256;"><strong>P.S.</strong> Hit reply and tell me the one above-average thing you’re doing today.</p>`;
   const text = [
     `Here is your line, ${first}. Assessment ${r.version}.`, '',
-    `Harmony Score: ${r.harmony}/100 (${r.tier.name}) · Raw score: ${r.raw.toFixed(2)}/20`, r.tier.summary, '',
+    `Harmony Score™: ${r.harmony}/100 (${tierText(r.tier.name)}) · Raw score: ${r.raw.toFixed(2)}/20`, r.tier.summary, '',
     ...AAC.DIMS.map(d => `${d.label}: ${r.dims[d.key].toFixed(2)} / 4`), '',
     r.explanation, `Your starting point: ${r.lowest.label} (${r.lowestFacet})`,
     `Your one above-average move today: ${r.action}`, r.reason, `Private seven-day rhythm: ${r.weekLink}`, '',
@@ -86,7 +93,7 @@ function reportEmail(first, r) {
     'Keep the standard.', 'Larry Carter Jr.', 'Founder & Steward, Above Average Club', '',
     'P.S. Hit reply and tell me the one above-average thing you’re doing today.'
   ].join('\n');
-  return { subject: `Your Harmony Score: ${r.harmony}/100 — here is your line`, html: L.layout(html, 'Here is your line across all five dimensions, and your first move today.'), text };
+  return { subject: `Your Harmony Score™: ${r.harmony}/100 — here is your line`, html: L.layout(html, 'Here is your line across all five dimensions, and your first move today.'), text };
 }
 
 module.exports = async (req, res) => {

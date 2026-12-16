@@ -46,6 +46,12 @@ async function check() {
   for (const term of ['Harmony Score', 'Your five dimensions', 'seven-day rhythm', '988']) {
     assert.ok(mails[0].html.includes(term));
   }
+  assert.match(mails[0].subject,/Harmony Score™/);
+  assert.match(mails[0].text,/Harmony Score™/);
+  for(const mark of ['Harmony Score','Harmony Index','Harmonized Standard']){
+    assert.ok(mails[0].html.includes(mark+'™</span>'));
+  }
+  assert.doesNotMatch(mails[0].html,/™™/);
   assert.doesNotMatch(mails[0].html, /quickchart\.io/i);
   assert.equal(inserts[0].row.version, AAC.VERSION);
   assert.equal(inserts[0].row.research_consent, false);
