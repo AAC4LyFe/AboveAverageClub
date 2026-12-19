@@ -121,15 +121,32 @@ module.exports = async (req, res) => {
     return L.send(res, 502, { error: 'Email could not be sent.' });
   }
 
-  // Staff get a receipt only, never a copy or any requester details.
+  // Founder summary: only the founder reads info@aboveaverageclub.com, so it carries the full result.
+  const FOUNDER = 'info@aboveaverageclub.com';
   try {
+    const name = (first + ' ' + (last || '')).trim();
     await L.sendEmail({
-      to: 'info@aboveaverageclub.com',
-      subject: 'AAC assessment report sent',
-      text: 'A report was sent.'
+      to: FOUNDER,
+      subject: (r.careFlag ? 'CARE FLAG · ' : '') + `New assessment: ${name} — ${r.harmony}/100`,
+      text: [
+        `${name} <${email}>`,
+        `Harmony ${r.harmony}/100 (${r.tier.name}), raw ${r.raw}/20`,
+        ...AAC.DIMS.map(d => `${d.label}: ${r.dims[d.key]}`),
+        `Lowest: ${r.lowest.label} (${r.lowestFacet})`,
+        `Care flag: ${r.careFlag ? 'YES · ' + r.careReasons.join('; ') : 'no'}`,
+        `Keep me posted: ${b.witness === true ? 'yes' : 'no'}`,
+        `Version: ${r.version}`
+      ].join('\n')
     });
   } catch {
-    console.error('Assessment staff receipt failed');
+    console.error('Assessment founder summary failed');
+  }
+
+  // Staff (added later in Vercel as STAFF_RECEIPT_EMAILS, comma-separated) get a receipt only:
+  // never a name, an email address or a score.
+  for (const to of String(process.env.STAFF_RECEIPT_EMAILS || '').split(',').map(x => x.trim()).filter(x => L.EMAIL_RE.test(x) && x.toLowerCase() !== FOUNDER)) {
+    try { await L.sendEmail({ to, subject: 'AAC assessment report sent', text: 'A report was sent.' }); }
+    catch { console.error('Assessment staff receipt failed'); }
   }
 
   // 2) Store the result (after a successful send). Failures are logged, not hidden.

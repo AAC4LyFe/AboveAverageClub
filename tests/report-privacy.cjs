@@ -7,11 +7,12 @@ const report = require('../api/assessment.js');
 const legacy = require('../api/assessment-submit.js');
 
 const mails = [], inserts = [], newsletters = [], logs = [];
-const staffReceipt = { to: 'info@aboveaverageclub.com', subject: 'AAC assessment report sent', text: 'A report was sent.' };
+const FOUNDER = 'info@aboveaverageclub.com';
+const staffReceipt = { to: 'staff@example.invalid', subject: 'AAC assessment report sent', text: 'A report was sent.' };
 let failColumn = false, failDelivery = false, failReceipt = false;
 L.sendEmail = async msg => {
   mails.push(msg);
-  if (failDelivery || (failReceipt && msg.to === staffReceipt.to)) throw new Error('private-synthetic-data');
+  if (failDelivery || (failReceipt && msg.to === FOUNDER)) throw new Error('private-synthetic-data');
 };
 L.dbInsert = async (table, row) => {
   inserts.push({ table, row });
@@ -21,7 +22,7 @@ L.dbInsert = async (table, row) => {
 };
 L.addContact = async contact => { newsletters.push(contact); };
 W.sendToOne = async contact => { newsletters.push(contact); };
-L.NOTIFY = () => { throw new Error('Staff receipt must use the approved fixed address'); };
+L.NOTIFY = () => { throw new Error('Founder summary must use the approved fixed address'); };
 const participant = 'synthetic-reader@example.invalid';
 const answers = Array(20).fill(4);
 assert.ok(AAC.validAnswers(answers));
@@ -37,7 +38,10 @@ async function check() {
   const personal = await invoke(report, { ...body, research: true, witness: 'false' });
   assert.equal(personal.statusCode, 200);
   assert.equal(mails.length, 2);
-  assert.deepEqual(mails[1], staffReceipt);
+  assert.equal(mails[1].to, FOUNDER);
+  assert.match(mails[1].subject, /^CARE FLAG · New assessment: Synthetic Reader — \d+\/100$/);
+  assert.match(mails[1].text, /synthetic-reader@example\.invalid/);
+  assert.match(mails[1].text, /Care flag: YES/);
   assert.equal(mails[0].to, participant);
   for (const term of ['Harmony Score', 'Your five dimensions', 'seven-day rhythm', '988']) {
     assert.ok(mails[0].html.includes(term));
@@ -54,10 +58,13 @@ async function check() {
   assert.equal(newsletters.length, 0);
 
   failColumn = failReceipt = true;
+  process.env.STAFF_RECEIPT_EMAILS = staffReceipt.to + ', ' + FOUNDER;
   assert.equal((await invoke(report, { ...body, witness: true })).statusCode, 200);
-  assert.equal(mails.length, 4);
-  assert.deepEqual(mails[3], staffReceipt);
-  assert.ok(logs.includes('Assessment staff receipt failed'));
+  assert.equal(mails.length, 5);
+  assert.equal(mails[3].to, FOUNDER);
+  assert.deepEqual(mails[4], staffReceipt);
+  assert.ok(logs.includes('Assessment founder summary failed'));
+  delete process.env.STAFF_RECEIPT_EMAILS;
   assert.ok(inserts.some(e => e.table === 'assessments' && !Object.hasOwn(e.row, 'research_consent')));
   assert.equal(newsletters.length, 2);
 
@@ -65,8 +72,8 @@ async function check() {
   failDelivery = true;
   assert.equal((await invoke(report, body)).statusCode, 502);
   assert.equal(inserts.length, insertCount);
-  assert.equal(mails.length, 5);
-  assert.equal(mails[4].to, participant);
+  assert.equal(mails.length, 6);
+  assert.equal(mails[5].to, participant);
   assert.equal(logs.some(l => l.includes('private-synthetic-data')), false);
 
   const oldFetch = global.fetch;
