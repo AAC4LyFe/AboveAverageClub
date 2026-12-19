@@ -530,3 +530,13 @@ body .foundation-card .f-eyebrow, body .references .ref-group-label, body .refer
 #review-list button:hover{background:#203858}
 .quiz-card :focus{scroll-margin-top:110px}
 @media(max-width:540px){.q-tools{gap:0 12px}.q-tools summary,#listen{font-size:14px}.quiz-card .btn{white-space:normal;min-height:48px}.quiz-card .q-nav .btn{width:auto;flex:1}.quiz-card .opt{padding:11px;gap:10px}}
+
+/* ===== Standing on Shoulders: six convictions (Dec 19) ===== */
+.conv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; margin-top: 22px; }
+.conv-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; }
+.conv-card h3 { font-family: var(--serif); font-size: 21px; line-height: 1.25; margin: 0; }
+.conv-card p { margin: 0; font-size: 15px; line-height: 1.6; }
+.conv-tag { font-size: 12px; font-weight: 700; color: var(--gold-deep, #9A7631); }
+.conv-who { margin-top: auto !important; padding-top: 12px; border-top: 1px solid var(--rule, rgba(0,0,0,.1)); font-size: 14px !important; opacity: .92; }
+.conv-who span { display: block; font-size: 12px; font-weight: 700; color: var(--gold-deep, #9A7631); margin-bottom: 2px; }
+.conv-who cite { font-style: italic; }
