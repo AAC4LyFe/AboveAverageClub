@@ -34,7 +34,7 @@ module.exports = async (req, res) => {
         text: `${first ? first + ', welcome' : 'Welcome'}. You are on the Above Average Club list.\n\nWe are building Above Average Club carefully right now, so the Weekly Witness is paused for the moment. You will hear from us when it returns and when daily membership opens, and not before.\n\nIf you haven't yet, take the free Five-Dimension Assessment: ${L.SITE}/assessment\n\nKeep the standard.\nLarry Carter Jr.\nAbove Average Club`,
         html: L.layout(`<p style="font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:bold;margin:0 0 12px;">${hi}. You’re on the list.</p>
           <p>We are building Above Average Club carefully right now, so the Weekly Witness is paused for the moment. You will hear from us when it returns and when daily membership opens, and not before.</p>
-          <p>If you haven’t yet, take the free <a href="${L.SITE}/assessment" style="color:#9A7631;">Five-Dimension Assessment</a> and see your Harmony Score.</p>
+          <p>If you haven’t yet, take the free <a href="${L.SITE}/assessment" style="color:#9A7631;">Five-Dimension Assessment</a> and see your ${L.mark('Harmony Score')}.</p>
           <p>Keep the standard.</p><p>Larry Carter Jr.<br><span style="color:#5B6576;">Founder &amp; Steward, Above Average Club</span></p>`, 'You are on the Above Average Club list.')
       });
     } catch (err) { console.error('welcome email failed', err.message); }

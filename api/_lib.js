@@ -135,4 +135,9 @@ function layout(inner, preheader, footerNote) {
 </td></tr></table></td></tr></table></body></html>`;
 }
 
-module.exports = { env, SITE, NOTIFY, EMAIL_RE, send, clean, esc, body, dbInsert, dbSelect, dbPatch, sendEmail, sendBatch, unsubToken, unsubUrl, addContact, layout };
+// Keep branded labels in presentation only. Database values remain unchanged.
+function mark(name, dark=false) {
+  const tint=dark ? '#3A3B3C' : '#F7EBCF';
+  return `<span style="background-color:${tint};border-radius:3px;padding:0 2px;">${esc(name)}™</span>`;
+}
+module.exports = { mark, env, SITE, NOTIFY, EMAIL_RE, send, clean, esc, body, dbInsert, dbSelect, dbPatch, sendEmail, sendBatch, unsubToken, unsubUrl, addContact, layout };
