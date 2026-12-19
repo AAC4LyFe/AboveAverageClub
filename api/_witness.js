@@ -7,6 +7,11 @@ const L = require('./_lib.js');
 const TZ = 'America/New_York';
 const STALE_DAYS = 6; // the weekly run only sends an issue dated within the last 6 days
 
+// PAUSED (Dec 18, 2026): Larry paused the Weekly Witness while the site is in open development.
+// While true, nothing is sent: not the Monday run, not the issue new subscribers used to get.
+// To restart later, change true to false and upload this file.
+const PAUSED = true;
+
 function todayET(d) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || new Date());
 }
@@ -64,7 +69,7 @@ function render(issue, opts) {
       <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.5;color:#FFFFFF;">${L.esc(issue.become_text).replace(/\n/g, '<br>')}</div>
     </td></tr></table>
     ${issue.tip_title ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;background:#F1ECE3;border-radius:12px;"><tr><td style="padding:18px 20px;">
-      ${label(L.mark('Harmony Tip'))}
+      ${label('Harmony Tip')}
       <div style="font-weight:bold;font-size:16px;color:${NAVY};margin:0 0 6px;">${L.esc(issue.tip_title)}</div>
       <div style="font-size:14px;">${para(issue.tip_text)}</div>
     </td></tr></table>` : ''}
@@ -88,7 +93,7 @@ function render(issue, opts) {
     `DO · This week's move`, issue.do_text, '',
     `SEE`, `"${issue.see_quote}" — ${issue.see_source}`, '',
     `BECOME · Say it out loud`, issue.become_text, '',
-    issue.tip_title ? `HARMONY TIP™ · ${issue.tip_title}\n${issue.tip_text}\n` : '',
+    issue.tip_title ? `HARMONY TIP · ${issue.tip_title}\n${issue.tip_text}\n` : '',
     issue.steward_note ? `FROM THE STEWARD\n${issue.steward_note}\nLarry Carter Jr., Founder & Steward\n` : '',
     issue.update_text ? `OUR FOUNDING SEASON\n${issue.update_text}\n` : '',
     `Share the assessment: ${L.SITE}/assessment`, '',
@@ -115,6 +120,7 @@ function record(issueNo, emails) {
 
 // A new subscriber gets the current issue right away. Returns a short status for the AAC inbox.
 async function sendToOne({ email, first, welcome }) {
+  if (PAUSED) return 'paused (Weekly Witness is paused; nothing sent)';
   const miss = missingSetup();
   if (miss.length) return 'not sent (missing ' + miss.join(', ') + ')';
   const issue = await latestIssue();
@@ -127,6 +133,7 @@ async function sendToOne({ email, first, welcome }) {
 
 // Monday-morning run: send this week's issue to every active subscriber who hasn't had it.
 async function sendWeekly() {
+  if (PAUSED) { console.log('Weekly Witness is paused; Monday run skipped.'); return { sent: 0, reason: 'paused' }; }
   const notify = (subject, text) => L.sendEmail({ to: L.NOTIFY(), subject, text }).catch(e => console.error('notify failed', e.message));
   const miss = missingSetup();
   if (miss.length) { await notify('Weekly Witness NOT sent: setup missing', 'Add these in Vercel → Settings → Environment Variables, then redeploy: ' + miss.join(', ')); return { sent: 0, reason: 'setup' }; }
@@ -159,4 +166,4 @@ async function sendWeekly() {
   return { sent, failed };
 }
 
-module.exports = { render, sendToOne, sendWeekly, latestIssue, todayET, missingSetup };
+module.exports = { render, sendToOne, sendWeekly, latestIssue, todayET, missingSetup, PAUSED };

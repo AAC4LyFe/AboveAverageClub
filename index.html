@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Above Average Club</title>
-<meta name="description" content="A whole-life formation community across five dimensions — Spiritual, Physical, Intellectual, Social, and Emotional. Take the free Five-Dimension Assessment and see your Harmony Score™.">
+<meta name="description" content="A whole-life formation community across five dimensions — Spiritual, Physical, Intellectual, Social, and Emotional. Take the free Five-Dimension Assessment and see your Harmony Score.">
 <meta property="og:title" content="Above Average Club">
-<meta property="og:description" content="A whole-life formation community across five dimensions — Spiritual, Physical, Intellectual, Social, and Emotional. Take the free Five-Dimension Assessment and see your Harmony Score™.">
+<meta property="og:description" content="A whole-life formation community across five dimensions — Spiritual, Physical, Intellectual, Social, and Emotional. Take the free Five-Dimension Assessment and see your Harmony Score.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aboveaverageclub.com/">
 <meta property="og:image" content="https://aboveaverageclub.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="What's your Harmony Score™? A free 20-question assessment from Above Average Club.">
+<meta property="og:image:alt" content="What's your Harmony Score? A free 20-question assessment from Above Average Club.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://aboveaverageclub.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -20,7 +20,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aac-style.css">
-<link rel="stylesheet" href="/harmony-marks.css">
 </head>
 <body>
 <header class="site-header">
@@ -42,40 +41,16 @@
 </header>
 
 <main>
-  <!-- HEARTBEAT OF HARMONY -->
-  <section class="band band-navy hb-band" id="heartbeat" aria-label="The Heartbeat of Harmony™">
-    <div class="container">
-      <div class="hb-top">
-        <a href="/week" style="color:#f2d390">Daily rhythm →</a>
-        <a style="color:#E7CC8F" href="#profile">Skip to profiles ↓</a><span class="hb-status"><span class="hb-live" id="hb-live"></span><span id="hb-status">Steady</span></span>
-      </div>
-      <div class="hb-copy" id="hb-copy" aria-live="polite">
-        <h2 class="h2" id="hb-head">Listen to the rhythm of your life.</h2>
-        <p class="lead-text" id="hb-sub">When work takes another hour, what gets less of you?</p>
-        <div class="cta-row hb-cta hidden" id="hb-cta"><a class="btn btn-gold" href="/assessment">Take the 3-Minute Assessment →</a></div>
-      </div>
-      <div class="hb-strip"><canvas id="hb-canvas" aria-hidden="true"></canvas></div>
-      <div id="pulse-five" aria-label="Five dimensions"><span>Spiritual</span><span>Physical</span><span>Intellectual</span><span>Social</span><span>Emotional</span></div><div class="hb-controls">
-        <button type="button" class="hb-btn" id="hb-prev" aria-label="Previous">←</button>
-        <div class="hb-dots" id="hb-dots"></div>
-        <button type="button" class="hb-btn" id="hb-next" aria-label="Next">→</button>
-        <button type="button" class="hb-btn" id="hb-pause">Pause</button>
-        <button type="button" class="hb-btn" id="hb-replay">↺ Replay</button>
-        <button type="button" class="hb-btn hb-sound" id="hb-sound" aria-pressed="false">Hear the heartbeat</button>
-      </div>
-    </div>
-  </section>
-
   <!-- HERO -->
-  <section class="hero" id="profile">
+  <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="pill"><span class="pill-dot"></span>Harmonized Whole-Life Development Platform</span>
+        <span class="pill"><span class="pill-dot"></span>The Five-Dimension Assessment is open</span>
         <h1 class="display">Average Is the New Mediocre.</h1>
-        <p class="lead-text">Winning in one dimension while quietly eroding in four others is not an above-average life. See all five dimensions and begin your week with your <span class="harmony-mark">Harmony Score™</span>.</p>
+        <p class="lead-text">Above Average Club is a whole-life formation community built on one standard: every day, do one thing above average across the five dimensions of a whole life. Start with an honest baseline — your <span class="mark">Harmony Score</span>.</p>
         <div class="cta-row">
           <a class="btn btn-navy" href="/assessment">Take the 3-Minute Assessment →</a>
-          <a class="btn btn-outline" href="/week">Daily rhythm →</a>
+          <a class="btn btn-outline" href="#rhythm">How It Works</a>
         </div>
         <p class="hero-meta">20 honest questions · Five dimensions · Your results on screen, free · Report by email if you want it</p>
       </div>
@@ -89,11 +64,35 @@
         </div>
         <svg id="hero-radar" role="img" aria-label="Example five-dimension radar chart"></svg>
         <div class="stat-row">
-          <div><div class="k"><span class="harmony-mark">Harmony Score™</span></div><div class="v" id="hero-h">–</div></div>
+          <div><div class="k">Harmony Score</div><div class="v" id="hero-h">–</div></div>
           <div><div class="k">Raw Score</div><div class="v">15 / 20</div></div>
           <div><div class="k">Lowest</div><div class="v" id="hero-low" style="font-size:20px;padding-top:4px;">–</div></div>
         </div>
-        <p class="muted" style="font-size:12.5px;margin-top:12px;">Examples for illustration only — not real people. The <span class="harmony-mark">Harmony Score™</span> gives half its weight to your lowest dimension, so balance counts.</p>
+        <p class="muted" style="font-size:12.5px;margin-top:12px;">Examples for illustration only — not real people. The Harmony Score gives half its weight to your lowest dimension, so balance counts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEARTBEAT OF HARMONY -->
+  <section class="band band-navy hb-band" id="heartbeat" aria-label="The Heartbeat of Harmony">
+    <div class="container">
+      <div class="hb-top">
+        <span class="eyebrow" style="margin:0;">The Heartbeat of Harmony</span>
+        <span class="hb-status"><span class="hb-live" id="hb-live"></span><span id="hb-status">Steady</span></span>
+      </div>
+      <div class="hb-copy" id="hb-copy" aria-live="polite">
+        <h2 class="h2" id="hb-head">A whole life has a steady pulse.</h2>
+        <p class="lead-text" id="hb-sub">Watch what happens when success in one room quietly drains the rest.</p>
+        <div class="cta-row hb-cta hidden" id="hb-cta"><a class="btn btn-gold" href="/assessment">Take the 3-Minute Assessment →</a></div>
+      </div>
+      <div class="hb-strip"><canvas id="hb-canvas" aria-hidden="true"></canvas></div>
+      <div class="hb-controls">
+        <button type="button" class="hb-btn" id="hb-prev" aria-label="Previous">←</button>
+        <div class="hb-dots" id="hb-dots"></div>
+        <button type="button" class="hb-btn" id="hb-next" aria-label="Next">→</button>
+        <button type="button" class="hb-btn" id="hb-pause">Pause</button>
+        <button type="button" class="hb-btn" id="hb-replay">↺ Replay</button>
+        <button type="button" class="hb-btn hb-sound" id="hb-sound" aria-pressed="false">🔈 Hear the heartbeat</button>
       </div>
     </div>
   </section>
@@ -133,7 +132,7 @@
 
       <div class="navy-card" style="margin-top:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;" id="harmony-principle">
         <div>
-          <span class="eyebrow"><span class="harmony-mark">The Harmony Principle™</span> · Whole-life harmony over hustle</span>
+          <span class="eyebrow">The Harmony Principle · Whole-life harmony over hustle</span>
           <h3 class="serif" style="font-size:clamp(22px,2.6vw,30px);line-height:1.25;margin-bottom:10px;">Winning in one dimension while quietly eroding in four others is not an above-average life.</h3>
           <p class="muted">Most growth systems reward lopsided intensity until burnout collects the bill. Above Average Club is built to raise your lowest floor, so your whole life rises together.</p>
         </div>
@@ -152,7 +151,7 @@
       <div class="section-head">
         <span class="eyebrow">The Daily Rhythm</span>
         <h2 class="h2">Ground. Do. See. Become.</h2>
-        <p class="lead-text">AAC sets the assignment. You bring the effort. At the end of the day, record what happened.</p>
+        <p class="lead-text">Four short touchpoints a day — built for real life, not screen addiction.</p>
       </div>
       <div class="grid-4">
         <div class="card pillar"><div class="time">6 AM</div><div class="word">Ground</div><div class="what">Scripture</div><p class="muted">A passage to anchor the day before the noise begins.</p></div>
@@ -161,7 +160,7 @@
         <div class="card pillar"><div class="time">7 PM</div><div class="word">Become</div><div class="what">Chant</div><p class="muted">A short declaration of who you are becoming.</p></div>
       </div>
       <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;">
-        <p style="max-width:720px;"><strong>Scripture is at the heart of AAC and never behind a paywall.</strong> The free seven-day course follows all four movements. For email membership, members choose the Full Rhythm (all four) or the Core Rhythm (without Scripture) on any tier, at no extra cost. Each day is one connected thread: the Scripture sets the theme, and the call to action, quote, and chant build on it. Your assessment shapes all seven days. AAC gives extra attention to areas that need work and keeps the other dimensions in view.</p>
+        <p style="max-width:720px;"><strong>Scripture is at the heart of AAC and never behind a paywall.</strong> Members choose the Full Rhythm (all four) or the Core Rhythm (without Scripture) on any tier, at no extra cost. Each day is one connected thread: the Scripture sets the theme, and the call to action, quote, and chant build on it. When membership opens, each member’s themes will be chosen from their Harmony profile — more attention where the floor is lowest.</p>
         <a class="btn btn-outline" href="/membership">See Membership</a>
       </div>
     </div>
@@ -171,19 +170,18 @@
   <section class="band band-navy" id="witness">
     <div class="narrow center">
       <span class="eyebrow">Our Founding Season</span>
-      <h2 class="h2">Open now. Daily membership opens January&nbsp;22,&nbsp;2027.</h2>
-      <p class="muted">The assessment and the Weekly Witness are open to everyone today, free. Take your baseline now and step into 2027 already in motion.</p>
+      <h2 class="h2">Open now. More is being built.</h2>
+      <p class="muted">The assessment and your Harmony report are open to everyone today, free. Daily membership is being built with care, and it will open when it is ready, not before.</p>
       <div class="season-grid">
         <div class="season-card season-now">
           <div class="season-label">Open now &middot; Free</div>
           <ul class="season-list">
-            <li>The <span class="harmony-mark">Harmony Index™</span> assessment</li>
-            <li>Your personal <span class="harmony-mark">Harmony Report™</span></li>
-            <li>The Weekly Witness</li>
+            <li>The Harmony Index assessment</li>
+            <li>Your personal Harmony report</li>
           </ul>
         </div>
         <div class="season-card">
-          <div class="season-label">Opens January 22, 2027</div>
+          <div class="season-label">In development</div>
           <ul class="season-list">
             <li>The Daily Standard</li>
             <li>The Formation Circle</li>
@@ -193,14 +191,14 @@
       </div>
 
       <div class="navy-card" style="background:rgba(255,255,255,.04);text-align:left;margin-top:10px;">
-        <span class="eyebrow">Free · The Weekly Witness</span>
-        <h3 class="serif" style="font-size:24px;margin-bottom:6px;">One email a week. One higher standard.</h3>
-        <p class="muted" style="margin-bottom:16px;">A Scripture, a call to action, a quote, and a chant — once a week, free. Unsubscribe anytime.</p>
+        <span class="eyebrow">Free · Stay in the loop</span>
+        <h3 class="serif" style="font-size:24px;margin-bottom:6px;">Be the first to know.</h3>
+        <p class="muted" style="margin-bottom:16px;">The Weekly Witness is paused while we build. Leave your email and you’ll hear from us when it returns and when daily membership opens. Nothing else. Unsubscribe anytime.</p>
         <form id="witness-form" novalidate>
           <div class="form-row">
             <input class="input" name="first_name" type="text" placeholder="First name" autocomplete="given-name" maxlength="60">
             <input class="input" name="email" type="email" placeholder="Email address" autocomplete="email" required maxlength="120">
-            <button class="btn btn-gold" type="submit">Join the Weekly Witness</button>
+            <button class="btn btn-gold" type="submit">Keep me posted</button>
           </div>
           <div class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
           <p class="form-msg" role="status"></p>
@@ -214,7 +212,7 @@
     <div class="narrow center">
       <span class="eyebrow">Start with the truth</span>
       <h2 class="h2">Where do you actually stand?</h2>
-      <p class="lead-text" style="margin:0 auto 26px;">Twenty honest questions. About three minutes. Your <span class="harmony-mark">Harmony Score™</span>, your five dimensions, a focus for the week, and one above-average move for today.</p>
+      <p class="lead-text" style="margin:0 auto 26px;">Twenty honest questions. About three minutes. Your Harmony Score, your strongest dimension, your biggest lever, and one above-average move for today.</p>
       <a class="btn btn-navy" href="/assessment">Take the Assessment →</a>
     </div>
   </section>
@@ -232,7 +230,6 @@
 
 <script src="/harmony.js"></script>
 <script src="/site.js"></script>
-<script src="/heartbeat.js"></script>
 <script>
   if (location.hash === '#take-assessment') location.replace('/assessment');
 
@@ -311,147 +308,135 @@
 (function () {
   var GOOD = '#34D399', BAD = '#E07A5F', GOLD = '#E7CC8F';
   var STAGES = [
-    { h: 'Listen to the rhythm of your life.', s: 'When work takes another hour, what gets less of you?', st: 'Steady', c: GOOD },
-    { h: 'What is your success costing you?', s: 'When one dimension demands everything, the rest of your life pays the bill in silence.', st: 'Fading', c: BAD },
-    { h: 'You can be winning at work and losing at home.', s: 'High output on paper cannot make up for a quiet collapse at your own table.', st: 'Strained', c: BAD },
-    { h: 'Physically strong. Emotionally exhausted.', s: 'Discipline without inner steadiness turns strength into armor you can never take off.', st: 'Running on empty', c: BAD },
-    { h: 'Surrounded by people, and still not known.', s: 'Being busy with everyone while truly known by no one is a quiet kind of isolation.', st: 'Disconnected', c: BAD },
-    { h: 'You deserve to know how the whole of your life is doing.', s: 'Not a slogan. An honest baseline across all five dimensions: spiritual, physical, intellectual, social and emotional.', st: 'Steadying', c: GOLD },
-    { h: 'Find your rhythm today. Live stronger tomorrow.', s: 'Take your free baseline: 20 honest questions, about three minutes, no credit card.', st: 'Harmonized', c: GOOD, end: true }
+    { h: 'A whole life has a steady pulse.', s: 'Watch what happens when success in one room quietly drains the rest.', st: 'Steady', c: GOOD, m: 'steady', bpm: 72, amp: 1 },
+    { h: 'What is your success costing you?', s: 'When one dimension demands everything, the rest of your life pays the bill in silence.', st: 'Fading', c: BAD, m: 'steady', bpm: 54, amp: .5 },
+    { h: 'You can be winning at work and losing at home.', s: 'High output on paper cannot make up for a quiet collapse at your own table.', st: 'Strained', c: BAD, m: 'erratic', bpm: 110, amp: 1.15 },
+    { h: 'Physically strong. Emotionally exhausted.', s: 'Discipline without inner steadiness turns strength into armor you can never take off.', st: 'Running on empty', c: BAD, m: 'shallow', bpm: 124, amp: .55 },
+    { h: 'Surrounded by people, and still not known.', s: 'Being busy with everyone while truly known by no one is a quiet kind of isolation.', st: 'Disconnected', c: BAD, m: 'skipped', bpm: 50, amp: .8 },
+    { h: 'You deserve to know how the whole of your life is doing.', s: 'Not a slogan. An honest baseline across all five dimensions: spiritual, physical, intellectual, social and emotional.', st: 'Steadying', c: GOLD, m: 'steady', bpm: 64, amp: .85 },
+    { h: 'Harmonize now. Be stronger later.', s: 'Take your free baseline: 20 honest questions, about three minutes, no credit card.', st: 'Harmonized', c: GOOD, m: 'steady', bpm: 72, amp: 1.05, end: true }
   ];
-  var STAGE_SEC = AACPulse.stageSeconds;
-  const $=id=>document.getElementById(id);
-  const canvas=$('hb-canvas'), g=canvas.getContext('2d'), sound=$('hb-sound');
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let idx=0, paused=reduced, visible=false, ctx=null, audio=null, on=false;
-  let W=800,H=180, anchor=0, clock=null, changing, frame=0, requested=0;
-  const position=()=>clock?clock():anchor;
-  function size(){
-    const r=canvas.parentElement.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
-    W=Math.max(280,r.width);H=Math.max(120,r.height);
-    canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);
-    g.setTransform(dpr,0,0,dpr,0,0);
-    paint(position());
+  var STAGE_SEC = 4.6;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var idx = 0, paused = reduce, elapsed = 0, visible = false, soundOn = false, ctx = null, filt = null, beat = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var canvas = $('hb-canvas'), g = canvas.getContext('2d'), W = 800, H = 180, pts = [], x = 0, phase = 0, lastCycle = -1, last = 0;
+
+  function size() {
+    var r = canvas.parentElement.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(280, r.width); H = Math.max(120, r.height);
+    canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = []; x = 0;
   }
-  function render(i){
-    idx=i;
-    const st=STAGES[i], copy=$('hb-copy');
-    Array.from($('pulse-five').children).forEach((el,k)=>{
-      el.style.transitionDelay=i===6&&!reduced?k*.23+'s':'0s';
-      el.classList.toggle('lit',i===0||i===6||(i===5&&k<3)||(i===2&&k===2)||(i===3&&k===1));
-    });
-    clearTimeout(changing);
+  function render(i) {
+    idx = i; var st = STAGES[i], copy = $('hb-copy');
     copy.classList.add('fading');
-    changing=setTimeout(()=>{
-      $('hb-head').textContent=st.h;$('hb-sub').textContent=st.s;
-      $('hb-status').textContent=st.st;$('hb-status').style.color=st.c;
-      $('hb-live').style.background=st.c;$('hb-live').style.boxShadow='0 0 10px '+st.c;
-      $('hb-cta').classList.toggle('hidden',!st.end);
-      $('hb-dots').innerHTML=STAGES.map((_,k)=>
-        '<button type="button" class="hb-dot'+(k===idx?' active':k<idx?' done':'')+'" data-k="'+k+'" aria-label="Part '+(k+1)+'"></button>').join('');
+    setTimeout(function () {
+      $('hb-head').textContent = st.h; $('hb-sub').textContent = st.s;
+      $('hb-status').textContent = st.st; $('hb-status').style.color = st.c;
+      $('hb-live').style.background = st.c; $('hb-live').style.boxShadow = '0 0 10px ' + st.c;
+      $('hb-cta').classList.toggle('hidden', !st.end);
+      $('hb-dots').innerHTML = STAGES.map(function (_, k) {
+        return '<button type="button" class="hb-dot' + (k === idx ? ' active' : k < idx ? ' done' : '') + '" data-k="' + k + '" aria-label="Part ' + (k + 1) + '"></button>';
+      }).join('');
       copy.classList.remove('fading');
-    },reduced?0:160);
+    }, reduce ? 0 : 160);
   }
-  // Sweep in seconds, interpolating the entire curve between animation frames.
-  function paint(t){
-    const span=Math.min(4.6,W/116),mid=H*.55;
-    const still=paused&&t===idx*STAGE_SEC;
-    if(still)t+=span-.02;
-    const sweep=Math.floor(t/span)*span;
-    const points=AACPulse.events(t-span-.36,t+.20);
-    const head=(t-sweep)*W/span;
-    const y=dt=>{
-      let v=0;
-      for(const b of points)if(dt>b.at-.2&&dt<b.at+.35)v+=AACPulse.wave(dt-b.at,b);
-      return mid-v*H*.405;
-    };
-    g.clearRect(0,0,W,H);g.lineJoin='round';g.lineCap='round';
-    g.beginPath();g.moveTo(0,mid);g.lineTo(W,mid);g.strokeStyle='rgba(255,255,255,.09)';g.lineWidth=1;g.stroke();
-    function trace(left,right,origin,a,b){
-      if(right<=left)return;
-      const color=STAGES[idx].c;
-      const grad=g.createLinearGradient(left,0,right,0);
-      grad.addColorStop(0,color+Math.round(a*255).toString(16).padStart(2,'0'));
-      grad.addColorStop(1,color+Math.round(b*255).toString(16).padStart(2,'0'));
-      g.beginPath();g.moveTo(left,y(origin+left*span/W));
-      for(let px=left+1;px<right;px++)g.lineTo(px,y(origin+px*span/W));
-      g.lineTo(right,y(origin+right*span/W));
-      g.strokeStyle=grad;g.lineWidth=2.6;g.stroke();
-    }
-    trace(0,head,sweep,still ? .93 : 1-.92*head/W,1);
-    if(sweep>0&&!still)trace(head+14,W,sweep-span,.08,1-.92*head/W);
-    const flash=!paused&&points.some(b=>t>=b.at&&t-b.at<.115);
-    $('hb-live').classList.toggle('thump',flash);
-    if(!still){
-      g.save();g.shadowBlur=flash?15:7;g.shadowColor=STAGES[idx].c;
-      g.beginPath();g.arc(head,y(t),flash?5:3.7,0,2*Math.PI);g.fillStyle='#fff';g.fill();g.restore();
-    }
+  $('hb-dots').addEventListener('click', function (e) { var k = e.target.getAttribute('data-k'); if (k !== null) { elapsed = 0; render(+k); } });
+  $('hb-prev').onclick = function () { elapsed = 0; render((idx - 1 + STAGES.length) % STAGES.length); };
+  $('hb-next').onclick = function () { elapsed = 0; render((idx + 1) % STAGES.length); };
+  $('hb-pause').onclick = function () { paused = !paused; this.textContent = paused ? 'Play' : 'Pause'; };
+  $('hb-replay').onclick = function () { paused = false; $('hb-pause').textContent = 'Pause'; elapsed = 0; render(0); };
+
+  /* Optional sound: only after the visitor presses the button */
+  function unlock() {
+    try {
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return false;
+      if (!ctx) { ctx = new C(); filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 320; filt.connect(ctx.destination); }
+      if (ctx.state === 'suspended') ctx.resume();
+      return true;
+    } catch (e) { return false; }
   }
-  function tick(){
-    if(!clock)return;
-    const t=position(),i=Math.min(STAGES.length-1,Math.floor(t/STAGE_SEC));
-    if(idx!==i)render(i);
-    paint(t);
-    frame=requestAnimationFrame(tick);
+  function thump(f1, f2, dur, gain, off) {
+    try {
+      var t0 = ctx.currentTime + off, tEnd = t0 + dur;
+      [[f1, 'sine', .85], [f1 * 2, 'triangle', .9]].forEach(function (v) {
+        var o = ctx.createOscillator(), a = ctx.createGain();
+        o.type = v[1]; o.frequency.setValueAtTime(v[0], t0); o.frequency.linearRampToValueAtTime(v[0] * (f2 / f1), tEnd);
+        a.gain.setValueAtTime(.001, t0); a.gain.linearRampToValueAtTime(gain * v[2], t0 + .015); a.gain.linearRampToValueAtTime(.001, tEnd);
+        o.connect(a); a.connect(filt); o.start(t0); o.stop(tEnd + .01);
+      });
+    } catch (e) {}
   }
-  function transport(seek){
-    anchor=typeof seek==='number'?seek:position();
-    clock=null;
-    cancelAnimationFrame(frame);
-    if(audio)audio.stop();
-    if(on)sound.textContent=paused?'Sound on · press Play':'Mute heartbeat';
-    $('hb-pause').textContent=paused?'Play':'Pause';
-    if(paused||!visible||document.hidden){paint(anchor);return;}
-    if(on&&ctx&&ctx.state==='running')clock=audio.start(anchor);
-    else {
-      const epoch=performance.now()/1000-anchor;
-      clock=()=>performance.now()/1000-epoch;
-    }
-    tick();
+  function lubDub(st) {
+    beat++;
+    $('hb-live').classList.add('thump'); setTimeout(function () { $('hb-live').classList.remove('thump'); }, 140);
+    if (!soundOn || !ctx) return;
+    if (st.m === 'skipped' && beat % 2 === 0) return;
+    var gn = st.c === GOOD ? .9 : .65;
+    thump(72, 48, .13, gn, .002); thump(60, 42, .12, gn * .8, .145);
   }
-  function seek(k){render(k);transport(k*STAGE_SEC);}
-  $('hb-dots').addEventListener('click',e=>{const k=e.target.getAttribute('data-k');if(k!==null)seek(+k);});
-  $('hb-prev').onclick=()=>seek((idx-1+STAGES.length)%STAGES.length);
-  $('hb-next').onclick=()=>seek((idx+1)%STAGES.length);
-  $('hb-pause').onclick=()=>{paused=!paused;transport();};
-  $('hb-replay').onclick=()=>{paused=false;seek(0);};
-  function soundState(enabled){
-    on=enabled;
-    sound.setAttribute('aria-pressed',String(on));
-    sound.textContent=on?'Mute heartbeat':'Hear the heartbeat';
-    sound.classList.toggle('on',on);
-    transport();
-  }
-  sound.onclick=async function(){
-    const action=++requested;
-    if(on){soundState(false);return;}
-    try{
-      const C=window.AudioContext||window.webkitAudioContext;
-      if(!ctx){
-        ctx=new C();
-        ctx.onstatechange=()=>{if(on&&ctx.state!=='running')soundState(false);};
-      }
-      if(ctx.state!=='running')await ctx.resume();
-      if(action!==requested)return;
-      if(ctx.state!=='running')throw Error('Cannot start sound');
-      if(!audio)audio=AACPulse.player(ctx);
-      soundState(true);
-    }catch(_){
-      soundState(false);
-      sound.textContent='Sound unavailable · Try again';
-    }
+  $('hb-sound').onclick = function () {
+    soundOn = !soundOn && unlock();
+    this.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    this.textContent = soundOn ? '🔊 Sound on' : '🔈 Hear the heartbeat';
+    this.classList.toggle('on', soundOn);
+    if (soundOn) lubDub(STAGES[idx]);
   };
-  window.addEventListener('resize',size);
-  window.addEventListener('pagehide',()=>{visible=false;transport();});
-  window.addEventListener('pageshow',e=>{if(e.persisted){visible=$('heartbeat').getBoundingClientRect().bottom>0;transport();}});
-  document.addEventListener('visibilitychange',()=>transport());
-  render(0);size();transport();
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(es=>{
-      const next=es[es.length-1].isIntersecting;
-      if(next!==visible){visible=next;transport();}
-    }).observe($('heartbeat'));
-  }else{visible=true;transport();}
+
+  function sample(p, st, n) {
+    if (st.m === 'skipped' && n % 2 === 1) return 0;
+    if (st.m === 'erratic') {
+      if (p >= .08 && p < .14) return 1.15 * Math.sin((p - .08) / .06 * Math.PI);
+      if (p >= .14 && p < .18) return -.45 * Math.sin((p - .14) / .04 * Math.PI);
+      if (p >= .22 && p < .28) return .75 * Math.sin((p - .22) / .06 * Math.PI);
+      return 0;
+    }
+    if (st.m === 'shallow') {
+      return (p >= .1 && p < .25 ? .54 * Math.sin((p - .1) / .15 * Math.PI) : 0) + (p >= .42 && p < .56 ? .42 * Math.sin((p - .42) / .14 * Math.PI) : 0);
+    }
+    var y = 0;
+    if (p >= .06 && p < .16) y = .16 * Math.sin((p - .06) / .1 * Math.PI);
+    else if (p >= .2 && p < .23) y = -.18 * Math.sin((p - .2) / .03 * Math.PI);
+    else if (p >= .23 && p < .3) y = Math.sin((p - .23) / .07 * Math.PI);
+    else if (p >= .3 && p < .34) y = -.28 * Math.sin((p - .3) / .04 * Math.PI);
+    else if (p >= .45 && p < .63) y = .26 * Math.sin((p - .45) / .18 * Math.PI);
+    return y * st.amp;
+  }
+  function drawStatic() {
+    g.clearRect(0, 0, W, H); var mid = H * .55, st = STAGES[idx];
+    g.beginPath();
+    for (var px = 0; px <= W; px += 2) { var p = (px / (W / 4)) % 1, y = mid - sample(p, st, 0) * H * .36; px ? g.lineTo(px, y) : g.moveTo(px, y); }
+    g.strokeStyle = st.c; g.lineWidth = 2.4; g.stroke();
+  }
+  function tick(now) {
+    var dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now;
+    if (visible && !reduce) {
+      if (!paused && !STAGES[idx].end) { elapsed += dt; if (elapsed >= STAGE_SEC) { elapsed = 0; render(idx + 1); } }
+      var st = STAGES[idx]; phase += dt * st.bpm / 60;
+      var n = Math.floor(phase), p = phase - n;
+      if (n !== lastCycle && p >= .23) { lastCycle = n; lubDub(st); }
+      x += Math.max(160, W * .22) * dt; if (x > W) { x = 0; pts = []; }
+      var mid = H * .55; pts.push({ x: x, y: mid - sample(p, st, n) * H * .36, c: st.c }); if (pts.length > 400) pts.shift();
+      g.clearRect(0, 0, W, H);
+      g.beginPath(); g.moveTo(0, mid); g.lineTo(W, mid); g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; g.stroke();
+      for (var i = 1; i < pts.length; i++) {
+        if (pts[i].x < pts[i - 1].x) continue;
+        g.beginPath(); g.moveTo(pts[i - 1].x, pts[i - 1].y); g.lineTo(pts[i].x, pts[i].y);
+        g.strokeStyle = pts[i].c; g.globalAlpha = Math.max(.08, i / pts.length); g.lineWidth = 2.6; g.stroke();
+      }
+      g.globalAlpha = 1;
+      if (pts.length) { var tip = pts[pts.length - 1]; g.beginPath(); g.arc(tip.x, tip.y, 4.5, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); }
+    }
+    requestAnimationFrame(tick);
+  }
+  size(); window.addEventListener('resize', function () { size(); if (reduce) drawStatic(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: .25 }).observe($('heartbeat'));
+  } else { visible = true; }
+  render(0);
+  if (reduce) { $('hb-pause').textContent = 'Play'; drawStatic(); }
+  requestAnimationFrame(function (t) { last = t; tick(t); });
 })();
 </script>
 </body>
