@@ -78,7 +78,21 @@ async function payload(member) {
   };
 }
 
+// Setup self-check: GET /api/member?check=1 says whether each piece is configured, never any values.
+async function check() {
+  const s = L.env('MEMBER_SECRET'), out = { secret: !!(s && s.length >= 32), email: !!L.env('RESEND_API_KEY'), tables: {} };
+  for (const t of ['members', 'member_codes', 'member_progress']) {
+    try { await L.dbSelect(t, 'select=*&limit=0'); out.tables[t] = 'ok'; }
+    catch (e) { const m = String(e.message || ''); out.tables[t] = (m.match(/Supabase (\d+)/) || [])[1] + ' ' + ((m.match(/"code":"(\w+)"/) || [])[1] || ''); }
+  }
+  return out;
+}
+const scrub = m => String(m || '').replace(/[^\s"']+@[^\s"']+/g, '[email]').replace(/\b[a-f0-9]{16,}\b/gi, '[hex]').replace(/\b\d{6}\b/g, '[code]').slice(0, 300);
+
 module.exports = async (req, res) => {
+  if (req.method === 'GET' && /[?&]check=1\b/.test(req.url || '')) {
+    try { return L.send(res, 200, await check()); } catch (e) { return L.send(res, 500, { ok: false }); }
+  }
   const b = req.method === 'GET' ? { action: 'me' } : L.body(req);
   const action = L.clean(b.action, 20);
   try {
@@ -159,7 +173,7 @@ module.exports = async (req, res) => {
 
     return L.send(res, 400, { ok: false, error: 'Unknown action.' });
   } catch (err) {
-    console.error('Member ' + (action || 'request') + ' failed'); // no emails, codes or tokens in logs
+    console.error('Member ' + (action || 'request') + ' failed: ' + scrub(err && err.message)); // emails, codes and tokens removed
     return L.send(res, 500, { ok: false, error: 'Something went wrong on our side. Please try again.' });
   }
 };

@@ -136,5 +136,10 @@ const lastToken = () => mails.at(-1).text.match(/&t=([a-f0-9]+)/)[1];
   r = await call({ action: 'start', email: 'x@example.invalid' });
   assert.equal(r.statusCode, 500); assert.ok(!/MEMBER_SECRET/.test(r.result.error));
   process.env.MEMBER_SECRET = s;
+  // Self-check reports configuration only, never values.
+  const res2 = { headers: {}, setHeader() {}, status(c) { this.statusCode = c; return this; }, end(x) { this.result = JSON.parse(x); } };
+  await member({ method: 'GET', url: '/api/member?check=1', headers: {} }, res2);
+  assert.deepEqual(res2.result, { secret: true, email: false, tables: { members: 'ok', member_codes: 'ok', member_progress: 'ok' } });
+  assert.ok(!JSON.stringify(res2.result).includes(process.env.MEMBER_SECRET));
   console.log('member sign-in ok');
 })().catch(e => { console.error(e); process.exit(1); });
