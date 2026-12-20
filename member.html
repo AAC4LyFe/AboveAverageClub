@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Members · Above Average Club</title>
+<meta name="referrer" content="same-origin">
+<link rel="stylesheet" href="/harmony-marks.css">
+<meta name="claude:search" content="A private development preview of the Above Average Club transformation loop. A visitor takes a 20-question whole-life assessment, sees five pillars of their life, and earns five marks (awareness, understanding, connection, intentionality, capacity to act) by doing something real at each step. Navy, ivory and gold, with a personal ledger of what changed. A prototype of a wellness and formation web app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAF8F5,#0F1D32);--band:light-dark(#F1ECE3,#13243F);--panel:light-dark(#FFFFFF,#182C4B);--ink:light-dark(#142033,#F4F1EA);--ink2:light-dark(#364256,#D5DAE3);--ink3:light-dark(#5B6576,#A9B2C3);--rule:light-dark(#E4DED3,rgba(244,241,234,.14));--gold:#C89F4F;--goldd:light-dark(#9A7631,#E7CC8F);--golds:#E7CC8F;--navy:#0F1D32;--good:light-dark(#1D7A5C,#34D399);--coral:light-dark(#B4492F,#E07A5F);--serif:"Playfair Display",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:21px}
+p{margin:0 0 1em}.muted{color:var(--ink3)}.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:1.5px solid transparent;font-weight:700;cursor:pointer;text-decoration:none}
+.btn-gold{background:var(--gold);color:#142033}.btn-gold:hover{background:var(--golds)}
+.btn-line{background:transparent;border-color:var(--rule);color:var(--ink)}.btn-line:hover{border-color:var(--gold)}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#F4F1EA;font-size:13px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-block:10px}
+.brand{font-family:var(--serif);font-size:18px;font-weight:700;color:#fff}
+.brand small{display:block;font-family:Inter,sans-serif;font-size:11.5px;font-weight:600;color:var(--golds)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px}
+nav.tabs button{background:transparent;border:1px solid rgba(255,255,255,.22);color:#F4F1EA;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:13.5px}
+nav.tabs button[aria-current=true]{background:var(--gold);border-color:var(--gold);color:#142033}
+.dev{background:rgba(200,159,79,.16);border-bottom:1px solid rgba(200,159,79,.35);color:var(--ink2);font-size:13px;text-align:center;padding:7px 16px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Above Average Club<small>Members · Your Harmony Path</small></div>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-view="loop" aria-current="true">The Loop</button>
+      <button type="button" data-view="today">Today</button>
+      <button type="button" data-view="ledger">My Ledger</button>
+    </nav>
+  </div>
+</header>
+<div class="dev acct"><span>Signed in as <b id="acctName"></b></span><span class="sync" id="syncState">Saved to your account</span><button type="button" class="linkbtn" id="acctOut">Sign out</button></div>
+<style>
+body.signed-out .marks-band,body.signed-out main,body.signed-out nav.tabs,body.signed-out .acct{display:none!important}
+body:not(.signed-out) #gate{display:none}
+#gate [hidden]{display:none!important}
+#gate{padding:clamp(28px,6vw,72px) 0 80px;background:var(--navy);min-height:calc(100vh - 60px)}
+.si{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:'intro card' 'list card';column-gap:clamp(18px,4vw,48px);row-gap:6px;align-items:start}
+.si-intro{grid-area:intro}.si-card{grid-area:card}.si-list{grid-area:list}
+@media (max-width:820px){.si{grid-template-columns:minmax(0,1fr);grid-template-areas:'intro' 'card' 'list';row-gap:18px}.si-intro h1{font-size:30px}.si-intro .lead{font-size:16px;margin:0}}
+.si-intro{color:#F4F1EA;padding-top:6px}
+.si-intro h1{color:#fff;font-size:clamp(32px,5vw,50px)}
+.si-intro .lead{color:#D5DAE3;font-size:17.5px;max-width:520px}
+.si-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px}
+.si-list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:rgba(255,255,255,.05);color:#D5DAE3;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.si-list b{color:#fff}
+.si-list b{display:block}
+.si-list .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);color:var(--golds);font-weight:800;font-size:13px}
+.si-card{box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.si-card h2{margin-top:6px}
+.in{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--rule);border-radius:12px;background:var(--bg);font-size:16.5px}
+.in:focus{border-color:var(--gold);outline:none}
+.in.code{font-family:var(--serif);font-size:30px;letter-spacing:.42em;text-align:center;padding-left:.42em}
+.si-card .btn{width:100%;margin-top:14px}
+.si-card label.f{margin-top:12px}
+.si-msg{min-height:1.4em;margin-top:12px;font-size:14.5px}
+.si-msg.err{color:var(--coral);font-weight:600}
+.si-msg.ok{color:var(--good);font-weight:600}
+.si-alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:14px;font-size:14px}
+.si-wait{display:flex;align-items:center;gap:12px;font-weight:600}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--rule);border-top-color:var(--gold);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.acct{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px}
+.acct .linkbtn{font-size:13px}
+.sync{font-size:12.5px;color:var(--ink3)}
+.sync.bad{color:var(--coral);font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:all .35s ease;z-index:50;max-width:min(560px,calc(100% - 32px));background:var(--navy);color:#F4F1EA;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;font-size:14.5px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast b{color:var(--golds)}
+</style>
+<section id="gate" aria-label="Member sign-in">
+  <div class="wrap si">
+    <div class="si-intro">
+      <h1>Pick up where you left off.</h1>
+      <p class="lead">Your <span class="harmony-mark">Harmony Report™</span>, your path and your ledger, on any device. No password to remember.</p>
+    </div>
+      <ul class="si-list">
+        <li><span class="n">1</span><span><b>Enter your email.</b>AAC sends a 6-digit code and a one-tap sign-in button.</span></li>
+        <li><span class="n">2</span><span><b>Enter the code, or tap the button.</b>Either one signs you in. Both expire in 15 minutes.</span></li>
+        <li><span class="n">3</span><span><b>You're back on your path.</b>If you've taken the Harmony assessment with this email, your report comes with you.</span></li>
+      </ul>
+    <div class="card si-card">
+      <div id="siWait" class="si-wait" hidden><span class="spin" aria-hidden="true"></span><span id="siWaitText">Checking your sign-in…</span></div>
+      <form id="siForm1" novalidate hidden>
+        <span class="kicker">Members</span>
+        <h2>Sign in or create your account</h2>
+        <label class="f" for="siEmail">Email</label>
+        <input class="in" id="siEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+        <label class="f" for="siFirst">First name <span class="muted">(first visit only)</span></label>
+        <input class="in" id="siFirst" autocomplete="given-name" maxlength="60">
+        <button class="btn btn-gold" id="siSend">Email me a sign-in code</button>
+      </form>
+      <form id="siForm2" novalidate hidden>
+        <span class="kicker">Check your email</span>
+        <h2>Enter your code</h2>
+        <p style="margin:0">We sent a 6-digit code to <b id="siTo"></b>. You can also tap the button in that email.</p>
+        <label class="f" for="siCode">6-digit code</label>
+        <input class="in code" id="siCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+        <button class="btn btn-gold" id="siVerify">Sign in</button>
+        <div class="si-alt"><button type="button" class="linkbtn" id="siResend">Send a new code</button><button type="button" class="linkbtn" id="siBack">Use a different email</button></div>
+        <p class="note" style="margin-top:12px">Not there? Check spam or promotions. It comes from info@aboveaverageclub.com.</p>
+      </form>
+      <form id="siForm3" novalidate hidden>
+        <span class="kicker">One more thing</span>
+        <h2>What should we call you?</h2>
+        <label class="f" for="siName">First name</label>
+        <input class="in" id="siName" autocomplete="given-name" maxlength="60" required>
+        <button class="btn btn-gold">Continue</button>
+      </form>
+      <div class="si-msg" id="siMsg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<style>
+.marks-band{background:var(--navy);color:#F4F1EA;padding:clamp(28px,5vw,56px) 0 clamp(22px,4vw,40px)}
+.marks-band h1{color:#fff;max-width:760px}
+.marks-band .lead{color:#D5DAE3;font-size:18px;max-width:640px}
+.marks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,2vw,22px);margin-top:28px}
+.mark{text-align:center}
+.mark svg{width:100%;max-width:128px;height:auto;display:block;margin:0 auto}
+.mark .ring{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.22);stroke-width:2;transition:all .5s ease}
+.mark .glyph{fill:none;stroke:rgba(255,255,255,.35);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s ease}
+.mark.lit .ring{fill:rgba(200,159,79,.22);stroke:var(--gold);stroke-width:3;filter:drop-shadow(0 0 14px rgba(231,204,143,.55))}
+.mark.lit .glyph{stroke:var(--golds)}
+.mark b{display:block;margin-top:8px;font-size:clamp(12px,1.6vw,15px);color:#fff}
+.mark span{display:block;font-size:12.5px;color:#A9B2C3;min-height:1.4em}
+.mark.lit span{color:var(--golds)}
+.mark.pop .ring{animation:pop .9s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.mark .ring{transform-origin:60px 60px}
+.marks-band.compact{padding:14px 0}
+.marks-band.compact h1,.marks-band.compact .lead,.marks-band.compact .hero-cta{display:none}
+.marks-band.compact .marks{margin-top:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+.marks-band.compact .mark svg{max-width:54px}
+.marks-band.compact .mark span{display:none}
+.marks-band.compact .mark b{font-size:12px;margin-top:4px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+.hero-cta .muted{color:#A9B2C3;font-size:14px}
+.marks-count{display:none;text-align:center;font-size:12.5px;color:var(--golds);margin-top:6px}
+@media (max-width:640px){.mark span{display:none}.marks-band:not(.compact) .marks{grid-template-columns:repeat(6,minmax(0,1fr))}.marks-band:not(.compact) .mark{grid-column:span 2}.marks-band:not(.compact) .mark:nth-child(4){grid-column:2/span 2}.mark b{font-size:12.5px}
+.marks-band.compact .mark b{display:none}.marks-band.compact .marks-count{display:block}}
+</style>
+<section class="marks-band" id="marksBand" aria-label="The five marks">
+  <div class="wrap">
+    <h1>Leave better than you came.</h1>
+    <p class="lead">Five marks. You don't read them, you earn them. Each one lights only when you actually do something: see it, understand it, choose it, share it, and live it.</p>
+    <div class="marks" id="marks"></div>
+    <div class="marks-count" id="marksCount"></div>
+    <div class="hero-cta"><button type="button" class="btn btn-gold" id="heroGo">Begin with 20 honest questions</button><span class="muted">About four minutes. Answer for the past 30 days.</span></div>
+  </div>
+</section>
+
+<style>
+main{padding:clamp(24px,4vw,44px) 0 70px}
+.step-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px}
+.kicker{font-size:13px;font-weight:700;color:var(--goldd)}
+.progress{height:8px;background:var(--rule);border-radius:999px;overflow:hidden;margin:6px 0 20px}
+.progress div{height:100%;background:var(--gold);transition:width .25s ease}
+.qtext{font-family:var(--serif);font-size:clamp(21px,2.8vw,27px);line-height:1.3;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--rule);background:var(--panel);cursor:pointer}
+.opt:hover{border-color:var(--gold)}
+.opt.sel{border-color:var(--gold);background:rgba(200,159,79,.14)}
+.opt .k{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--band);color:var(--goldd)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;color:var(--ink3);cursor:pointer;font-weight:600;min-height:44px;padding:0 4px}
+.chip{border:1.5px solid var(--rule);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px}
+.chip.sel{border-color:var(--gold);background:rgba(200,159,79,.16)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.score{font-family:var(--serif);font-size:64px;font-weight:700;line-height:1}
+.score small{font-family:Inter,sans-serif;font-size:18px;color:var(--ink3);font-weight:600}
+.tier{display:inline-block;margin:8px 0 12px;padding:5px 12px;border-radius:999px;background:rgba(200,159,79,.18);color:var(--goldd);font-weight:700;font-size:14px}
+#pillars{width:100%;height:300px;display:block}
+.pillar-hit{cursor:pointer}
+.task{border:1.5px dashed var(--gold);border-radius:14px;padding:16px 18px;margin-top:16px;background:rgba(200,159,79,.07)}
+.task b{color:var(--goldd)}
+.feedback{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--band);font-size:15px}
+.feedback.good{border-left:4px solid var(--good)}.feedback.try{border-left:4px solid var(--coral)}
+.care{border:1.5px solid var(--coral);border-radius:14px;padding:16px 18px;margin-bottom:18px;background:light-dark(#FDF2EE,rgba(224,122,95,.12))}
+.moves{display:grid;gap:10px;margin:10px 0 16px}
+.move{display:block;text-align:left;width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--rule);background:var(--panel);cursor:pointer}
+.move.sel{border-color:var(--gold);background:rgba(200,159,79,.14)}
+.move small{display:block;font-weight:700;color:var(--goldd);font-size:12.5px;margin-bottom:3px}
+label.f{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input.t,textarea.t{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--rule);background:var(--panel);font-size:16px}
+textarea.t{min-height:90px;resize:vertical}
+.plan{font-family:var(--serif);font-size:clamp(20px,2.6vw,25px);line-height:1.35;padding:18px 20px;border-radius:14px;background:var(--navy);color:#fff;margin:14px 0}
+.plan em{color:var(--golds);font-style:normal}
+.msg{white-space:pre-wrap;padding:16px 18px;border-radius:14px;background:var(--band);border:1px solid var(--rule);font-size:15.5px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:#C89F4F}
+.sim{font-size:13px;color:var(--ink3);border-top:1px solid var(--rule);margin-top:18px;padding-top:12px}
+.note{font-size:13.5px;color:var(--ink3)}
+.voice{margin:10px 0 14px}
+.vbtn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 18px 8px 10px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(200,159,79,.12);cursor:pointer;font-weight:700}
+.vbtn:hover{background:rgba(200,159,79,.22)}.vbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.vicon{width:30px;height:30px;border-radius:50%;background:var(--gold);position:relative;flex:none}
+.vicon::after{content:"";position:absolute;left:11px;top:8px;border-left:11px solid #142033;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.vicon.pause::after{left:10px;top:9px;width:3px;height:12px;border:0;background:#142033;box-shadow:7px 0 0 #142033}
+.vtext{margin-top:8px;font-size:14px}.vtext summary{cursor:pointer;color:var(--goldd);font-weight:600;min-height:32px}
+.vtext p{margin:6px 0 0;padding:12px 14px;border-radius:12px;background:var(--band);font-style:italic}
+.slot .voice{margin:10px 0 4px}.slot .vbtn{font-size:13px;padding:6px 12px 6px 6px;min-height:44px}
+.slot.night .vbtn{color:#F4F1EA}
+.dest{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:14px 0 6px}
+.dest>div:not(.arrow){padding:12px 14px;border-radius:14px;background:var(--band)}
+.dest span{display:block;font-size:12.5px;color:var(--ink3)}
+.dest b{display:block;font-family:var(--serif);font-size:24px}
+.dest small{display:block;font-size:12.5px;color:var(--ink3)}
+.dest .arrow{align-self:center;font-weight:800;color:var(--goldd)}
+@media (max-width:640px){.dest{grid-template-columns:minmax(0,1fr)}.dest .arrow{display:none}}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+@media (max-width:760px){.phases{grid-template-columns:minmax(0,1fr)}}
+.phase{border:1px solid var(--rule);border-radius:14px;padding:14px}
+.phase.now{border:2px solid var(--gold)}
+.ph-head b{display:block;font-family:var(--serif);font-size:18px}
+.ph-head span{font-size:12.5px;color:var(--ink3)}
+.phase ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.phase li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;font-size:14px;padding:6px 8px;border-radius:8px}
+.phase li.this{background:rgba(200,159,79,.16);font-weight:700}
+.phase .wk{color:var(--goldd);font-weight:700;font-size:12.5px}
+.phase small{color:var(--ink3);font-weight:500}
+.rep-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:760px){.rep-top{grid-template-columns:minmax(0,1fr)}}
+.ladder{display:grid;gap:6px}
+.rung{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 12px;border-radius:10px;border:1px solid var(--rule);font-size:14px}
+.rung span{color:var(--ink3)}
+.rung em{grid-column:1/-1;font-style:normal;font-weight:700;font-size:12.5px;color:var(--goldd)}
+.rung.here{border-color:var(--gold);background:rgba(200,159,79,.14)}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:6px 0 12px}
+.formula span{flex:1 1 110px;padding:10px 12px;border-radius:12px;background:var(--band);font-size:12.5px;color:var(--ink3)}
+.formula span b{display:block;font-family:var(--serif);font-size:26px;color:var(--ink)}
+.formula .op{flex:0 0 auto;background:none;align-self:center;font-weight:700;color:var(--ink3);padding:0 2px}
+@media (max-width:520px){.formula .op{display:none}.formula span{flex-basis:100%}}
+.callouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.callouts{grid-template-columns:minmax(0,1fr)}}
+.callouts div{padding:10px 12px;border-radius:12px;border:1px solid var(--rule)}
+.callouts span{display:block;font-size:12.5px;color:var(--ink3)}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+.dimcard{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:18px}
+.dimcard.floor{border:2px solid var(--gold)}
+.dimhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dimhead h3{margin:0}
+.dv{font-family:var(--serif);font-size:26px;font-weight:700}.dv small{font-family:Inter,sans-serif;font-size:13px;color:var(--ink3)}
+.dimband{font-size:13px;font-weight:700;color:var(--goldd);margin:2px 0 8px}
+.bar1{position:relative;height:9px;border-radius:999px;background:var(--rule);overflow:visible;margin-bottom:12px}
+.bar1 i{display:block;height:100%;border-radius:999px;background:var(--gold)}
+.bar1 span{position:absolute;top:-4px;width:2px;height:17px;background:var(--ink3);opacity:.6}
+.facets{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.facets li{padding-top:10px;border-top:1px solid var(--rule);font-size:14px}
+.facets li.weak{background:rgba(200,159,79,.1);border-radius:10px;padding:10px;border-top:0}
+.fac{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dots{display:inline-flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--gold)}.dots i.on{background:var(--gold)}
+.mine{display:block;color:var(--ink3);margin-top:2px}
+.tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--goldd)}
+</style>
+<main>
+  <div class="wrap">
+    <section id="view-loop"><div id="stage"></div></section>
+    <section id="view-today" class="hidden"></section>
+    <section id="view-ledger" class="hidden"></section>
+  </div>
+</main>
+
+<style>
+.day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+@media (max-width:900px){.day{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.day{grid-template-columns:minmax(0,1fr)}}
+.slot{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--gold);border-radius:14px;padding:16px}
+.slot .when{font-size:12.5px;font-weight:700;color:var(--goldd);margin-bottom:6px}
+.slot p{font-size:14.5px;margin:0}
+.slot .ref{font-family:var(--serif);font-weight:700;margin-bottom:6px}
+.slot .q{font-style:italic}
+.slot .chant{white-space:pre-line;font-family:var(--serif);font-weight:700}
+.slot.night{background:var(--navy);color:#F4F1EA;border-top-color:var(--golds)}
+.slot.night .when{color:var(--golds)}
+.draft{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px dashed var(--golds);color:var(--golds)}
+.ledger-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+@media (max-width:560px){.ledger-row{grid-template-columns:minmax(0,1fr);gap:2px}}
+.ledger-row .k{font-weight:700;color:var(--goldd);font-size:14px}
+.cmp{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.cmp .bars{display:grid;gap:4px}
+.cmp .bar{height:9px;border-radius:999px;background:var(--rule);overflow:hidden}
+.cmp .bar i{display:block;height:100%;border-radius:999px}
+.cmp .d{text-align:right;font-weight:700}
+.up{color:var(--good)}.down{color:var(--coral)}
+.notes h3{margin-top:22px}
+.notes ul{padding-left:20px}.notes li{margin:6px 0}
+.gate{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.gate .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--golds);font-weight:800}
+</style>
+
+<script src="/harmony.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'aac-member-1';
+const MARKS = [
+  { key:'awareness', label:'Awareness', how:'See your floor',
+    g:'<path class="glyph" d="M28 60c9-15 20-22 32-22s23 7 32 22c-9 15-20 22-32 22S37 75 28 60z"/><circle class="glyph" cx="60" cy="60" r="9"/>' },
+  { key:'understanding', label:'Understanding', how:'Explain why it matters',
+    g:'<path class="glyph" d="M60 44c-8-6-18-7-28-5v38c10-2 20-1 28 5 8-6 18-7 28-5V39c-10-2-20-1-28 5zM60 44v38"/>' },
+  { key:'connection', label:'Connection', how:'Bring a witness',
+    g:'<circle class="glyph" cx="49" cy="60" r="15"/><circle class="glyph" cx="71" cy="60" r="15"/>' },
+  { key:'intentionality', label:'Intentionality', how:'Choose one move',
+    g:'<circle class="glyph" cx="60" cy="60" r="22"/><circle class="glyph" cx="60" cy="60" r="11"/><circle class="glyph" cx="60" cy="60" r="2"/>' },
+  { key:'capacity', label:'Capacity to act', how:'Do it, then tell the truth',
+    g:'<path class="glyph" d="M40 80h14V66h14V52h14M70 40h12v12"/>' }
+];
+// Moves are written in the first person, so they read naturally after "I will".
+const SMALL = {
+  spiritual:'Pause for two minutes to pray or sit in silence before I pick up my phone.',
+  physical:'Take a 10-minute walk with my phone in my pocket.',
+  intellectual:'Read five pages of a worthwhile book.',
+  social:'Send one honest message: "Thinking of you. How are you really doing?"',
+  emotional:'Stop once and name what I feel in one specific word.'
+};
+const STRETCH = {
+  spiritual:'Give 20 minutes to Scripture and prayer before any screen every morning this week, and write one line about what I heard.',
+  physical:'Move for 30 minutes on five days this week, and keep the same bedtime every night.',
+  intellectual:'Give 45 phone-free minutes a day this week to one book or skill, and tell someone what I learned.',
+  social:'Have one unhurried, screen-free meal or call this week with someone who knows the real me.',
+  emotional:'Write down three specific gratitudes and one feeling I named, every evening this week.'
+};
+const STANDARD = {
+  'Practice':'Set aside ten quiet minutes for prayer, Scripture or stillness, with my phone in another room.',
+  'Purpose':'Write one sentence answering "What am I here to build or serve?" and keep it where I will see it tomorrow.',
+  'Values Integrity':'Name one value I want to live by this week, and make one choice today that honors it.',
+  'Transcendence':'Spend ten minutes in worship, in nature or serving someone, and notice what is bigger than me.',
+  'Movement':'Take a deliberate 20-minute walk without my phone in my hand.',
+  'Strength':'Do one short strength session: push-ups, squats and a plank, at a level I can do safely.',
+  'Sleep':'Set a hard screens-off time, 30 minutes before I want to be asleep.',
+  'Nutrition':'Make one meal mostly whole foods: something that grew or walked, not something from a box.',
+  'Learning':'Trade 15 minutes of scrolling for 10 pages of a book that challenges how I think.',
+  'Deep Focus':'Block 45 minutes for one important task: no notifications, no tabs, no phone.',
+  'Skill Growth':'Spend 20 minutes practicing one skill I want to grow.',
+  'Intellectual Humility':'Find the best argument against one opinion I hold strongly, and read it honestly.',
+  'Crisis Trust':'Reach out to one person I would want in my corner and tell them I value them.',
+  'Conversational Depth':'Ask one person a second question, "How are you really doing?", and then listen.',
+  'Belonging':'Show up somewhere people know my name, like church, a group or a team, and stay a little longer.',
+  'Service':'Do one quiet act of service for someone outside my home, and tell no one.',
+  'Composure':'Take three slow breaths before I respond the next time stress spikes.',
+  'Emotional Awareness':'Stop three times and name what I am feeling in one specific word.',
+  'Gratitude':'Write down three specific things I am grateful for before bed.',
+  'Setback Recovery':'Write down one setback I am still carrying, and name one small, honest step to face it.'
+};
+const CUES = ['When I get out of bed','When I step into the bathroom','When I walk into the kitchen','When I sit down at the table','When I settle into the living room'];
+// Sample day: each set is one verified Weekly Witness issue (ESV; quotes checked to their sources).
+const DAY = {
+  spiritual:{ ref:'Psalm 139:23–24', text:'Search me, O God, and know my heart! Try me and know my thoughts! And see if there be any grievous way in me, and lead me in the way everlasting!', doText:'Step away for ten quiet minutes. Read these two verses slowly, then ask God to show you one thing to change today.', quote:'The unexamined life is not worth living.', src:'Socrates, in Plato’s Apology (38a)', become:'I will not hide from the mirror.\nI will rise from my lowest place.\nI will not rise alone.' },
+  social:{ ref:'Ecclesiastes 4:9–10', text:'Two are better than one, because they have a good reward for their toil. For if they fall, one will lift up his fellow. But woe to him who is alone when he falls and has not another to lift him up!', doText:'Call one person today. Not a text, a call. Ask, “How are you, really?” Then listen more than you talk.', quote:'No man is an island, entire of itself; every man is a piece of the continent, a part of the main.', src:'John Donne, Devotions upon Emergent Occasions, Meditation XVII (1624)', become:'I was not made to stand alone.\nI will lift, and I will be lifted.\nTogether we rise.' },
+  emotional:{ ref:'Philippians 4:6–7', text:'Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus.', doText:'When a worry rises today, write it down in one sentence. Turn it into a one-line prayer, then write one thing you are thankful for underneath it.', quote:'All shall be well, and all shall be well, and all manner of thing shall be well.', src:'Julian of Norwich, Revelations of Divine Love, chapter 27', become:'I will not carry what I can give to God.\nI will meet my worry with thanksgiving.\nPeace will guard my heart.' },
+  physical:{ ref:'Psalm 127:2', text:'It is in vain that you rise up early and go late to rest, eating the bread of anxious toil; for he gives to his beloved sleep.', doText:'Choose a fixed bedtime tonight and keep it. Put screens away 30 minutes before it.', quote:'Sleep is that golden chain that ties health and our bodies together.', src:'Thomas Dekker, The Gull’s Hornbook (1609)', become:'I am not built for anxious toil.\nRest is a gift I will receive.\nI will rise renewed.' },
+  intellectual:{ ref:'Romans 12:2', text:'Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect.', doText:'Read ten pages of a worthwhile book today. Tonight, write one sentence about what you learned.', quote:'Reading maketh a full man; conference a ready man; and writing an exact man.', src:'Francis Bacon, “Of Studies,” Essays (1625)', become:'I will not drift with the world.\nI will renew my mind each day.\nI will become what I practice.' }
+};
+
+const fresh = () => ({ view:'loop', step:'intro', q:0, answers:[], baseline:null, marks:{}, floorPick:null, teach:null,
+  move:{ size:'standard', cue:'', custom:'', when:'today' }, witness:{ name:'', sent:false, alone:false },
+  ret:{ open:false, status:'', words:'' }, retake:null, retakeAnswers:null, rhythm:'full', fb:{ help:'', conf:'', use:'', score:false }, path:{ tier:'', rhythm:'' } });
+let S = fresh();
+function load(d) {
+  let saved = d && d.step ? d : null;
+  if (!saved) { try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
+  if (saved && saved.step) { S = Object.assign(fresh(), saved); S.fb = Object.assign(fresh().fb, saved.fb || {}); S.path = Object.assign(fresh().path, saved.path || {}); }
+}
+function save() {
+  if (typeof onSave === 'function') onSave();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+window.claude?.hot?.snapshot?.(() => S);
+
+const res = () => S.baseline ? AAC.score(S.baseline.answers) : null;
+const today = () => new Date().toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
+function earn(k) {
+  if (S.marks[k]) return;
+  S.marks[k] = new Date().toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' });
+  save(); drawMarks(k);
+}
+
+/* ---------- The five marks ---------- */
+function drawMarks(popKey) {
+  $('marks').innerHTML = MARKS.map(m => {
+    const lit = !!S.marks[m.key];
+    return `<div class="mark${lit ? ' lit' : ''}${popKey === m.key ? ' pop' : ''}" title="${m.label}${lit ? ': earned ' + esc(S.marks[m.key]) : ''}">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="52"/>${m.g}</svg>
+      <b>${m.label}</b><span>${lit ? 'Earned' : m.how}</span></div>`;
+  }).join('');
+  const n = MARKS.filter(m => S.marks[m.key]), nx = MARKS.find(m => !S.marks[m.key]);
+  $('marksCount').textContent = n.length + ' of 5 marks' + (n.length ? ': ' + n.map(m => m.label).join(', ') : '') ;
+}
+
+/* ---------- Views ---------- */
+function show(view) {
+  if (view !== S.view) { try { if (player) player.pause(); } catch (e) {} playing = ''; }
+  S.view = view; save();
+  ['loop','today','ledger'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== view));
+  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.view === view ? 'true' : 'false'));
+  $('marksBand').classList.toggle('compact', !(view === 'loop' && S.step === 'intro'));
+  $('heroGo').textContent = S.baseline ? 'Continue my path →' : 'Begin with 20 honest questions';
+  $('heroGo').nextElementSibling.classList.toggle('hidden', !!S.baseline);
+  if (view === 'loop') renderStep();
+  if (view === 'today') renderToday();
+  if (view === 'ledger') renderLedger();
+}
+document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+function go(step) { try { if (player) player.pause(); } catch (e) {} playing = ''; S.step = step; save(); show('loop'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+$('heroGo').addEventListener('click', () => { if (!S.baseline) { S.answers = []; S.q = 0; go('assess'); } else go(S.step === 'intro' ? 'mirror' : S.step); });
+
+function renderStep() {
+  const st = $('stage');
+  const fn = { intro: stepIntro, assess: stepAssess, mirror: stepMirror, understand: stepUnderstand, intend: stepIntend, connect: stepConnect, ret: stepReturn }[S.step] || stepIntro;
+  fn(st);
+}
+
+/* ---------- Intro ---------- */
+function stepIntro(st) {
+  st.innerHTML = `<div class="grid2">
+    <div><h2>How the loop works</h2>
+      <p>Most self-assessments hand you a score and leave. This one doesn't let you leave with only a number.</p>
+      <p>After the 20 questions you'll take five short steps. Each step asks you to do one real thing, and only then does its mark light. The marks are the AAC standard made visible: every interaction should leave you better in at least one of five ways.</p>
+      <p class="muted">Your answers save to your account. In 30 days you retake the questions and see exactly what moved.</p></div>
+    <div class="card"><h3>The five steps</h3>
+      ${['Read your full Harmony Report and find your floor (Awareness)','Explain why it matters (Understanding)','Choose one move, and when (Intentionality)','Bring a witness (Connection)','Come back and tell the truth (Capacity to act)'].map((t, i) => `<div class="gate"><div class="n">${i + 1}</div><div style="align-self:center">${t}</div></div>`).join('')}
+    </div></div>`;
+}
+
+/* ---------- Assessment (Harmony Index v1.2) ---------- */
+let busy = false;
+function stepAssess(st) {
+  const retaking = !!S.retakeAnswers;
+  const ans = retaking ? S.retakeAnswers : S.answers;
+  const q = AAC.QUESTIONS[S.q], dim = AAC.DIMS.find(d => d.key === q.dim);
+  st.innerHTML = `<div class="card" style="max-width:780px;margin:0 auto">
+    <div class="step-head"><span class="kicker">${retaking ? 'Retake · ' : ''}${dim.numeral} · ${dim.label}</span><span class="muted">${S.q + 1} of 20</span></div>
+    <div class="progress"><div style="width:${S.q / 20 * 100}%"></div></div>
+    <div class="qtext">${esc(q.text)}</div>${QREC[S.q + 1] ? voiceHTML('q' + String(S.q + 1).padStart(2, '0')) : ''}
+    <div class="opts" role="radiogroup">${q.options.map((o, i) => `<button type="button" class="opt${ans[S.q] === i ? ' sel' : ''}" data-i="${i}" role="radio" aria-checked="${ans[S.q] === i}"><span class="k">${AAC.LETTERS[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+    <div class="qnav"><button type="button" class="linkbtn" id="qBack" ${S.q === 0 ? 'style="visibility:hidden"' : ''}>← Back</button>
+      <span class="note">Choose what is true, not what you wish were true. Keys A–E work too.</span></div></div>`;
+  st.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => choose(+b.dataset.i)));
+  $('qBack').addEventListener('click', () => { stopVoice(); if (S.q > 0 && !busy) { S.q--; save(); renderStep(); } });
+}
+function choose(i) {
+  if (busy) return; busy = true; stopVoice();
+  const ans = S.retakeAnswers || S.answers;
+  ans[S.q] = i; save(); renderStep();
+  setTimeout(() => {
+    busy = false;
+    if (S.q < 19) { S.q++; save(); renderStep(); return; }
+    if (!AAC.validAnswers(ans.slice(0, 20))) { S.q = ans.findIndex(a => a == null); if (S.q < 0) S.q = 0; renderStep(); return; }
+    if (typeof onAssessed === 'function') onAssessed(ans.slice(0, 20), !!S.retakeAnswers);
+    if (S.retakeAnswers) { S.retake = { answers: S.retakeAnswers.slice(), date: today() }; S.retakeAnswers = null; S.step = S.prevStep || 'ret'; save(); show('ledger'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    S.baseline = { answers: S.answers.slice(), date: today(), ts: Date.now() }; go('mirror');
+  }, 200);
+}
+document.addEventListener('keydown', e => {
+  if (S.view !== 'loop' || S.step !== 'assess' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') return;
+  const k = e.key.toUpperCase(); let i = 'ABCDE'.indexOf(k);
+  if (i < 0 && k >= '1' && k <= '5') i = +k - 1;
+  if (i >= 0 && k.length === 1) { e.preventDefault(); choose(i); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); $('qBack')?.click(); }
+});
+
+/* ---------- Larry's voice notes ---------- */
+const VOICE = {
+  1: { file: '/audio/note-1-awareness.mp3', len: '0:32', text: "This is Larry. Before you go any further, look at your five pillars. Most of us want to start with what we're good at. AAC starts somewhere harder: your floor, your lowest pillar. Not because it defines you, but because it's carrying more weight than you think. Tap the shortest one. Seeing it honestly is the first above-average thing you'll do today." },
+  2: { file: '/audio/note-2-understanding.mp3', len: '0:26', text: "Here's why we start low. Your Harmony Score counts your floor twice: once in your average, and once on its own. So a small gain where you're lowest lifts your whole life more than the same gain where you're already strong. Don't take my word for it. Work it out on this screen." },
+  3: { file: '/audio/note-3-intentionality.mp3', len: '0:30', text: "This is your path. AAC built it from your answers, and it starts where you're lowest. One move this week. Not ten. One. Your only job is to decide where it lives in your day: when you get out of bed, when you walk into the kitchen. A goal without a when is a wish. Put this one on a doorpost." },
+  4: { file: '/audio/note-4-connection.mp3', len: '0:29', text: "No one rises alone. Ecclesiastes says two are better than one, because if one falls, the other lifts him up. So bring a witness. One person. Send the message yourself, and ask them to check on you. It may feel uncomfortable. That's the point. Being known is part of getting better." },
+  5: { file: '/audio/note-5-capacity.mp3', len: '0:31', text: "It's Larry. A few days ago you made a plan. So, did you do it? Whatever the answer is, tell the truth. If you did, write down what changed. If you didn't, that's not failure, it's information. We'll make the move smaller and you'll go again. Above average isn't perfect. It's honest, and it keeps going." }
+};
+// Evening clips: the 7 PM line for each dimension, and lights-out (Full Rhythm).
+['spiritual','physical','intellectual','social','emotional'].forEach(k => VOICE['become-' + k] = { file: '/audio/become-' + k + '.mp3', len: '0:10', label: 'Hear Larry' });
+VOICE.lightsout = { file: '/audio/lightsout.mp3', len: '0:40', label: 'Hear Larry' };
+// The 20 questions read aloud: add each recording's length here as it arrives.
+const QREC = { 1: '0:32', 2: '0:36', 3: '0:34', 4: '0:29', 5: '0:28', 6: '0:33', 7: '0:31', 8: '0:32', 9: '0:26', 10: '0:31', 11: '0:29', 12: '0:29', 13: '0:25', 14: '0:31', 15: '0:26', 16: '0:31', 17: '0:32', 18: '0:28', 19: '0:24', 20: '0:32' };
+Object.keys(QREC).forEach(n => { const id = 'q' + String(n).padStart(2, '0'); VOICE[id] = { file: '/audio/' + id + '.mp3', len: QREC[n], label: 'Hear Larry read it' }; });
+const stopVoice = () => { try { if (player) player.pause(); } catch (e) {} playing = ''; };
+let player = null, playing = '';
+const vLabel = n => VOICE[n].label || 'A word from Larry';
+function voiceHTML(n) {
+  n = String(n); const v = VOICE[n], on = playing === n;
+  return `<div class="voice"><button type="button" class="vbtn" data-voice="${n}" aria-pressed="${on}"><span class="vicon${on ? ' pause' : ''}"></span><span>${on ? 'Pause' : vLabel(n)} · ${v.len}</span></button>
+    ${v.text ? `<details class="vtext"><summary>Read it instead</summary><p>${esc(v.text)}</p></details>` : ''}</div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-voice]'); if (!b) return;
+  const n = b.dataset.voice;
+  try {
+    if (playing === n && player) { player.pause(); playing = ''; }
+    else {
+      if (player) player.pause();
+      player = new Audio(VOICE[n].file); playing = n;
+      player.addEventListener('ended', () => { playing = ''; refreshVoice(); });
+      player.play().catch(() => { playing = ''; refreshVoice(); });
+    }
+  } catch (err) { playing = ''; }
+  refreshVoice();
+});
+function refreshVoice() {
+  document.querySelectorAll('[data-voice]').forEach(b => {
+    const n = b.dataset.voice, on = playing === n;
+    b.setAttribute('aria-pressed', on);
+    b.querySelector('.vicon').classList.toggle('pause', on);
+    b.querySelector('span:last-child').textContent = (on ? 'Pause' : vLabel(n)) + ' · ' + VOICE[n].len;
+  });
+}
+
+/* ---------- 1. Mirror: Awareness ---------- */
+const band = v => v >= 3 ? 'Strong' : v >= 2 ? 'Above the Average Line' : v >= 1 ? 'Below the Average Line' : 'Running low';
+function stepMirror(st) {
+  const r = res(), ans = S.baseline.answers;
+  const vals = AAC.DIMS.map(d => r.dims[d.key]), avg = vals.reduce((a, b) => a + b, 0) / 5;
+  const care = r.careFlag ? `<div class="care"><h3 style="font-size:18px">Before anything else</h3><p style="margin:0">Some of your answers suggest you may be carrying something heavy right now. AAC is a formation community, not medical or mental-health care. Please reach out to someone you trust or a professional. In the U.S., call or text <b>988</b> any time, day or night, to reach the Suicide &amp; Crisis Lifeline.</p></div>` : '';
+  const picked = S.floorPick, right = picked && r.dims[picked] === r.min;
+  const tiers = AAC.TIERS.map((t, i) => { const hi = i === 0 ? 100 : AAC.TIERS[i - 1].min - 1, here = t.name === r.tier.name;
+    return `<div class="rung${here ? ' here' : ''}"><b>${esc(t.name)}</b><span>${t.min}–${hi}</span>${here ? '<em>You are here</em>' : ''}</div>`; }).join('');
+  const dimCards = AAC.DIMS.map(d => {
+    const v = r.dims[d.key], isFloor = d.key === r.lowest.key, isTop = d.key === r.strongest.key && !isFloor;
+    const items = AAC.QUESTIONS.map((q, i) => ({ q, i })).filter(x => x.q.dim === d.key).map(({ q, i }) => {
+      const p = AAC.POINTS[ans[i]], weakest = isFloor && q.facet === r.lowestFacet;
+      return `<li${weakest ? ' class="weak"' : ''}><div class="fac"><b>${esc(q.facet)}</b><span class="dots" aria-label="${p * 4} of 4">${[1, 2, 3, 4].map(n => `<i${n <= p * 4 ? ' class="on"' : ''}></i>`).join('')}</span></div>
+        <span class="mine">You answered: ${esc(q.options[ans[i]])}</span>${weakest ? '<span class="tag">Where your move will start</span>' : ''}</li>`; }).join('');
+    return `<div class="dimcard${isFloor ? ' floor' : ''}"><div class="dimhead"><h3>${esc(d.label)}</h3><span class="dv">${v.toFixed(2)}<small> / 4</small></span></div>
+      <div class="dimband">${band(v)}${isFloor ? ' · Your floor' : ''}${isTop ? ' · Your strongest' : ''}</div>
+      <div class="bar1"><i style="width:${v / 4 * 100}%"></i><span style="left:50%"></span></div><ul class="facets">${items}</ul></div>`;
+  }).join('');
+  st.innerHTML = care + `<div class="report">
+    <div class="card rep-top"><div><span class="kicker">Your Harmony Report · ${esc(S.baseline.date)}</span>
+        <div class="score" style="margin-top:8px">${r.harmony} <small>/ 100</small></div>
+        <div class="tier">${esc(r.tier.name)}</div>
+        <p>${esc(r.tier.summary)}</p></div>
+      <div class="ladder" aria-label="The five tiers">${tiers}</div></div>
+
+    <div class="grid2" style="margin-top:20px">
+      <div class="card"><h3>How your score is built</h3>
+        <p>Your Harmony Score gives equal weight to two things: how you're doing on average, and how low your lowest dimension goes.</p>
+        <div class="formula"><span>Average of your five<b>${avg.toFixed(2)}</b></span><span class="op">and</span><span>Your floor (${esc(r.lowest.label)})<b>${r.min.toFixed(2)}</b></span><span class="op">=</span><span>Harmony Score<b>${r.harmony}</b></span></div>
+        <p class="muted" style="font-size:14px">Half your average plus half your floor, out of 4, shown as a score out of 100. A life is only as steady as its weakest place, so a strong area can't hide a struggling one.</p>
+        <div class="callouts"><div><span>Strongest</span><b>${esc(r.strongest.label)} · ${r.dims[r.strongest.key].toFixed(2)}</b></div><div><span>Floor</span><b>${esc(r.lowest.label)} · ${r.min.toFixed(2)}</b></div><div><span>Gap between them</span><b>${r.spread.toFixed(2)}</b></div></div>
+        <p class="muted" style="font-size:14px;margin:12px 0 0">${r.spread >= 1.5 ? 'A wide gap: one part of your life is carrying more than its share while another runs low.' : r.spread >= 0.75 ? 'A moderate gap: your life is fairly balanced, with one area lagging.' : 'A narrow gap: your five dimensions are close together.'}</p></div>
+      <div class="card"><h3>Your five pillars</h3>
+        ${voiceHTML(1)}
+        <svg id="pillars" role="img" aria-label="Five pillars, one for each dimension, tall where you are strong"></svg>
+        <div class="task"><b>Your step:</b> tap the pillar that is setting your floor.</div>
+        <div id="floorFb">${picked ? (right
+          ? `<div class="feedback good"><b>Yes. ${esc(AAC.DIMS.find(d => d.key === picked).label)} is your floor.</b> That's the honest mirror: not your best room, your lowest one.</div>`
+          : `<div class="feedback try">${esc(AAC.DIMS.find(d => d.key === picked).label)} is at ${r.dims[picked].toFixed(2)}. Look again for the shortest pillar.</div>`) : ''}</div>
+        <p class="note" style="margin:10px 0 0">Each pillar runs from 0 to 4. The dashed line is the Average Line (2.0).</p></div>
+    </div>
+
+    <h2 style="margin:34px 0 6px">Dimension by dimension</h2>
+    <p class="muted" style="max-width:760px">Each dimension is four questions about the past 30 days. Here is exactly what you told us, so you can see where each score came from.</p>
+    <div class="dims">${dimCards}</div>
+
+    <div class="card" style="margin-top:20px"><h3>What this report is, and isn't</h3>
+      <p style="margin:0">It is an honest snapshot of the past 30 days, in your own words. It is not a diagnosis or a grade on your worth. Retake it in 30 days and you'll see what moved.</p></div>
+
+    <div class="row" style="margin-top:22px">${right ? `<button type="button" class="btn btn-gold" id="next">Next: why your floor matters →</button>` : `<span class="note">Tap the pillar that sets your floor (in “Your five pillars” above) to light Awareness and continue.</span>`}</div>
+  </div>`;
+  drawPillars($('pillars'), r.dims, picked, k => { S.floorPick = k; if (r.dims[k] === r.min) earn('awareness'); save(); renderStep(); setTimeout(() => $('floorFb')?.scrollIntoView({ block: 'nearest' }), 50); });
+  $('next')?.addEventListener('click', () => { const back = S.resume; S.resume = null; go(back && back !== 'mirror' && back !== 'intro' ? back : 'understand'); });
+}
+function drawPillars(svg, dims, picked, onPick) {
+  const draw = () => {
+    const W = svg.clientWidth || 480, H = svg.clientHeight || 300, top = 24, base = H - 46, cw = W / 5;
+    const y = v => base - (v / 4) * (base - top);
+    const min = Math.min(...AAC.DIMS.map(d => dims[d.key]));
+    let h = `<line x1="0" x2="${W}" y1="${y(2)}" y2="${y(2)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 5"/>`;
+    AAC.DIMS.forEach((d, i) => {
+      const v = dims[d.key], x = i * cw + cw * 0.2, w = cw * 0.6, isMin = v === min, sel = picked === d.key;
+      const fill = sel ? (isMin ? '#C89F4F' : '#E07A5F') : (v >= 2 ? '#2F4C78' : '#5B6576');
+      h += `<g class="pillar-hit" data-k="${d.key}" tabindex="0" role="button" aria-label="${d.label}, ${v.toFixed(2)} of 4">
+        <rect x="${i * cw}" y="0" width="${cw}" height="${H}" fill="transparent"/>
+        <rect x="${x}" y="${top}" width="${w}" height="${base - top}" rx="6" fill="currentColor" fill-opacity=".06"/>
+        <rect x="${x}" y="${y(v)}" width="${w}" height="${Math.max(3, base - y(v))}" rx="6" fill="${fill}"/>
+        <rect x="${x - 4}" y="${y(v) - 6}" width="${w + 8}" height="7" rx="3" fill="${sel && isMin ? '#E7CC8F' : '#C89F4F'}" opacity=".9"/>
+        <text x="${x + w / 2}" y="${base + 18}" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">${d.label}</text>
+        <text x="${x + w / 2}" y="${base + 34}" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity=".7">${v.toFixed(2)}</text></g>`;
+    });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = h;
+    if (onPick) svg.querySelectorAll('.pillar-hit').forEach(g => {
+      g.addEventListener('click', () => onPick(g.dataset.k));
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(g.dataset.k); } });
+    });
+  };
+  draw();
+  const pillarsRO = new ResizeObserver(draw); pillarsRO.observe(svg);
+}
+
+/* ---------- 2. Understanding: teach-back ---------- */
+function stepUnderstand(st) {
+  const r = res(), lo = r.leverage.lowest, hi = r.leverage.strongest;
+  const same = r.lowest.key === r.strongest.key || lo === hi;
+  const opts = same ? [r.lowest.label, 'The same either way'] : [r.lowest.label, r.strongest.label, 'The same either way'];
+  const correct = same ? 'The same either way' : (lo > hi ? r.lowest.label : r.strongest.label);
+  const t = S.teach;
+  const explain = same
+    ? `Your pillars are level enough that a small gain anywhere moves your score about the same. When the floor is high, the work is guarding it.`
+    : `A quarter-point gain in ${r.lowest.label} adds about <b>${lo}</b> point${lo === 1 ? '' : 's'} to your Harmony Score. The same gain in ${r.strongest.label} adds about <b>${hi}</b>. Your floor counts twice: once in your average, and again as your floor. That's why AAC starts where you're lowest, not where you're strongest.`;
+  st.innerHTML = `<div class="card" style="max-width:820px;margin:0 auto"><span class="kicker">Step 2 of 5 · Understanding</span>
+    <h2 style="margin-top:6px">Explain it back</h2>${voiceHTML(2)}
+    <p>Your floor is <b>${esc(r.lowest.label)}</b> at ${r.dims[r.lowest.key].toFixed(2)}. Your strongest pillar is <b>${esc(r.strongest.label)}</b> at ${r.dims[r.strongest.key].toFixed(2)}.</p>
+    <div class="task"><b>Your step:</b> if you could raise just one of them by a quarter point, which would lift your Harmony Score more?</div>
+    <div class="chips" style="margin-top:14px">${opts.map(o => `<button type="button" class="chip${t && t.picked === o ? ' sel' : ''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+    ${t ? `<div class="feedback ${t.picked === correct ? 'good' : 'try'}">${t.picked === correct ? '<b>Exactly.</b> ' : '<b>Not quite. Try again.</b> '}${t.picked === correct ? explain : 'Think about which pillar is counted twice.'}</div>` : ''}
+    ${t && t.picked === correct ? `<div class="row" style="margin-top:16px"><button type="button" class="btn btn-gold" id="next">Next: choose one move →</button></div>` : ''}
+    <p class="note" style="margin-top:16px">This is a teach-back: you only understand something when you can explain it. The mark lights when you get it right, however many tries it takes.</p></div>`;
+  st.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    S.teach = { picked: b.dataset.o }; if (b.dataset.o === correct) earn('understanding'); save(); renderStep();
+  }));
+  $('next')?.addEventListener('click', () => go('intend'));
+}
+
+/* ---------- 3. Intentionality: one move + implementation intention ---------- */
+/* ---------- The Harmony Path: AAC builds the route from the answers ---------- */
+// Weeks 1-4 raise the floor, weeks 5-8 lift the next-lowest dimension, weeks 9-12 bring up the weakest
+// remaining facets anywhere. Within each, the weakest answer comes first. A retake at Day 30, 60 and 90 rebuilds it.
+function buildPath(answers) {
+  const r = AAC.score(answers);
+  const items = AAC.QUESTIONS.map((q, i) => ({ dim: q.dim, facet: q.facet, pts: AAC.POINTS[answers[i]], i }));
+  const order = AAC.DIMS.slice().sort((a, b) => r.dims[a.key] - r.dims[b.key] || (a.key === r.lowest.key ? -1 : b.key === r.lowest.key ? 1 : 0));
+  const byPts = (a, b) => a.pts - b.pts || r.dims[a.dim] - r.dims[b.dim] || a.i - b.i;
+  const p1 = items.filter(x => x.dim === order[0].key).sort(byPts);
+  const p2 = items.filter(x => x.dim === order[1].key).sort(byPts);
+  const p3 = items.filter(x => x.dim !== order[0].key && x.dim !== order[1].key).sort(byPts).slice(0, 4);
+  const phases = [
+    { name: 'Raise your floor', days: 'Days 1–30', dim: order[0].label, weeks: p1 },
+    { name: 'Lift what is next', days: 'Days 31–60', dim: order[1].label, weeks: p2 },
+    { name: 'Harmonize the whole', days: 'Days 61–90', dim: 'Across your life', weeks: p3 }
+  ];
+  let w = 0;
+  phases.forEach(ph => ph.weeks = ph.weeks.map(x => ({ ...x, week: ++w, label: AAC.DIMS.find(d => d.key === x.dim).label,
+    move: (w === 1 && r.min < 1) ? SMALL[x.dim] : STANDARD[x.facet], guard: x.pts === 1 })));
+  // Destination: the floor reaches the Average Line, or rises half a point if it is already there.
+  const target = r.min < 2 ? 2 : Math.min(4, r.min + 0.5), c = { ...r.dims }; c[order[0].key] = target;
+  return { phases, week1: phases[0].weeks[0], floorKey: order[0].key, floorLabel: order[0].label, now: r.harmony, target, projected: AAC.harmonyFrom(c) };
+}
+const path = () => S.baseline ? buildPath(S.baseline.answers) : null;
+// Program clock: Day 1 is the day of the baseline. The retake opens on Day 31 (30 full days later).
+const DAY_MS = 864e5;
+const baseTs = () => !S.baseline ? 0 : (S.baseline.ts || Date.parse(S.baseline.date) || Date.now());
+const dayNum = () => Math.max(1, Math.floor((Date.now() - baseTs()) / DAY_MS) + 1);
+const retakeDate = () => new Date(baseTs() + 30 * DAY_MS);
+const retakeOpen = () => !!S.baseline && Date.now() >= retakeDate().getTime();
+const fmtDate = d => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+function weekNow() {
+  const P = path(), all = P.phases.flatMap(p => p.weeks), w = Math.min(12, Math.ceil(dayNum() / 7));
+  return { ...all[w - 1], weekNo: w, phase: P.phases.find(p => p.weeks.some(x => x.week === w)) };
+}
+function moveText() {
+  const r = res(), P = path();
+  return S.move.size === 'small' ? SMALL[P.week1.dim] : P.week1.move;
+}
+function cueText() { return S.move.cue === 'custom' ? S.move.custom.trim() : S.move.cue; }
+const lc = t => t ? t.charAt(0).toLowerCase() + t.slice(1) : '';
+const startWord = () => S.move.when === 'tomorrow' ? 'Starting tomorrow' : 'Starting today';
+function planHTML(c, m) { return `<div class="plan"><em>${esc(c)}</em>, I will ${esc(lc(m || moveText()))}<div style="font-family:Inter,sans-serif;font-size:13px;color:#E7CC8F;margin-top:8px">${startWord()}</div></div>`; }
+function stepIntend(st) {
+  const r = res(), P = path(), wk = P.week1, cue = cueText(), ready = !!cue;
+  const phases = P.phases.map((ph, n) => `<div class="phase${n === 0 ? ' now' : ''}"><div class="ph-head"><b>${ph.name}</b><span>${ph.days} · ${esc(ph.dim)}</span></div>
+    <ol>${ph.weeks.map(x => `<li${x.week === 1 ? ' class="this"' : ''}><span class="wk">Week ${x.week}</span><span>${esc(x.facet)}${n === 2 ? ` <small>(${esc(x.label)})</small>` : ''}${x.guard ? ' <small>· guard it</small>' : ''}</span></li>`).join('')}</ol></div>`).join('');
+  st.innerHTML = `<div class="card" style="max-width:940px;margin:0 auto"><span class="kicker">Step 3 of 5 · Intentionality</span>
+    <h2 style="margin-top:6px">Your Harmony Path</h2>${voiceHTML(3)}
+    <p>AAC built this route from your answers. It starts where you are lowest, moves one thing at a time, and is rebuilt from your retake at Day 30, 60 and 90.</p>
+    <div class="dest"><div><span>Where you are</span><b>${P.now}</b><small>${esc(r.tier.name)}</small></div><div class="arrow">→</div>
+      <div><span>Day 30 destination</span><b>${esc(P.floorLabel)} ${P.target.toFixed(2)}</b><small>${r.min < 2 ? 'Your floor back above the Average Line' : 'Your floor half a point higher'}</small></div><div class="arrow">→</div>
+      <div><span>What that would make your score</span><b>${P.projected}</b><small>If everything else holds</small></div></div>
+    <p class="note">The last number is arithmetic, not a promise: what your Harmony Score would be if ${esc(P.floorLabel)} reaches ${P.target.toFixed(2)} and the rest stay where they are.</p>
+    <div class="phases">${phases}</div>
+    <h3 style="margin-top:24px">This week's move · ${esc(wk.facet)}</h3>
+    <p class="muted">AAC sets the direction and the move${S.move.size === 'small' ? ', made smaller because you told us the first one didn\u2019t fit yet' : r.min < 1 ? ', starting small because your floor is running low' : ''}. You decide only where it lives in your day.</p>
+    <label class="f">Where exactly? Tie it to a doorway you walk through every day.</label>
+    <div class="chips">${CUES.map(c => `<button type="button" class="chip${S.move.cue === c ? ' sel' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}<button type="button" class="chip${S.move.cue === 'custom' ? ' sel' : ''}" data-c="custom">My own…</button></div>
+    ${S.move.cue === 'custom' ? `<input class="t" id="cueCustom" maxlength="80" placeholder="For example: When I drop the kids at school" value="${esc(S.move.custom)}">` : ''}
+    <div class="chips"><button type="button" class="chip${S.move.when === 'today' ? ' sel' : ''}" data-w="today">Start today</button><button type="button" class="chip${S.move.when === 'tomorrow' ? ' sel' : ''}" data-w="tomorrow">Start tomorrow</button></div>
+    <div id="planBox">${ready ? planHTML(cue) : `<div class="plan" style="opacity:.75"><em>When ___</em>, I will ${esc(lc(moveText()))}</div>`}</div>
+    <div class="row"><button type="button" class="btn btn-gold" id="commit" ${ready ? '' : 'disabled style="opacity:.5"'}>${S.marks.intentionality ? 'Update my plan' : 'I commit to this move'}</button>
+      ${S.marks.intentionality ? `<button type="button" class="btn btn-line" id="next">Next: bring a witness →</button>` : ''}</div>
+    <p class="note" style="margin-top:14px">“You shall write them on the doorposts of your house” (Deuteronomy 6:9, ESV). A plan tied to a place you pass every day is easier to keep. No five rooms where you live? Choose “My own…” and name any place in your day.</p></div>`;
+  st.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { S.move.cue = b.dataset.c; save(); renderStep(); if (b.dataset.c === 'custom') $('cueCustom')?.focus(); }));
+  st.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => { S.move.when = b.dataset.w; save(); renderStep(); }));
+  $('cueCustom')?.addEventListener('input', e => {
+    S.move.custom = e.target.value; save();
+    const c = cueText();
+    $('planBox').innerHTML = c ? planHTML(c) : '';
+    const btn = $('commit'); btn.disabled = !c; btn.style.opacity = c ? '' : '.5';
+  });
+  $('commit').addEventListener('click', () => { if (!cueText()) return; S.move.saved = today(); earn('intentionality'); save(); go('connect'); });
+  $('next')?.addEventListener('click', () => go('connect'));
+}
+
+/* ---------- 4. Connection: bring a witness ---------- */
+function witnessMsg() {
+  const r = res(), n = S.witness.name.trim() || 'friend';
+  const day = S.move.when === 'tomorrow' ? 'in a couple of days' : 'in a few days';
+  return `Hey ${n}, I'm working on the ${r.lowest.label.toLowerCase()} side of my life. ${startWord()}, ${lc(cueText())}, I'm going to ${(m => /[.!?]["”]?$/.test(m) ? m : m + '.')(lc(moveText()))}\n\nWould you ask me about it ${day}? No pressure. I just don't want to do this alone.`;
+}
+function stepConnect(st) {
+  const w = S.witness, msg = witnessMsg();
+  st.innerHTML = `<div class="card" style="max-width:860px;margin:0 auto"><span class="kicker">Step 4 of 5 · Connection</span>
+    <h2 style="margin-top:6px">Bring a witness</h2>${voiceHTML(4)}
+    <p>No one rises alone. Tell one person what you're doing and ask them to check on you. You send it yourself, from your own phone. AAC never messages anyone for you.</p>
+    <label class="f" for="wName">Who will you tell? (first name)</label>
+    <input class="t" id="wName" maxlength="40" placeholder="For example: Marcus" value="${esc(w.name)}">
+    <div class="msg" id="wMsg">${esc(msg)}</div>
+    <div class="row"><button type="button" class="btn btn-gold" id="copy">Copy message</button>
+      <a class="btn btn-line" id="sms" href="sms:?&body=${encodeURIComponent(msg)}">Open in Messages</a>
+      <a class="btn btn-line" id="mail" href="mailto:?subject=${encodeURIComponent('Would you check on me?')}&body=${encodeURIComponent(msg)}">Open in email</a></div>
+    <p class="note" id="copyNote" style="margin-top:8px"></p>
+    <label class="check"><input type="checkbox" id="sent" ${w.sent ? 'checked' : ''}> I sent it to ${esc(w.name.trim() || 'my witness')}.</label>
+    <div class="row" style="margin-top:16px">${w.sent ? `<button type="button" class="btn btn-gold" id="next">Next: come back and tell the truth →</button>` : `<button type="button" class="linkbtn" id="alone">I'm not ready to tell anyone yet. Skip for now.</button>`}</div>
+    ${w.alone && !w.sent ? `<p class="note">That's honest, and it's okay. The Connection mark stays dark until you do. You can come back to this step anytime.</p>` : ''}</div>`;
+  $('wName').addEventListener('input', e => {
+    S.witness.name = e.target.value; save();
+    const m = witnessMsg(); $('wMsg').textContent = m;
+    $('sms').href = 'sms:?&body=' + encodeURIComponent(m);
+    $('mail').href = 'mailto:?subject=' + encodeURIComponent('Would you check on me?') + '&body=' + encodeURIComponent(m);
+  });
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(witnessMsg()); $('copyNote').textContent = 'Copied. Paste it into a text or email to ' + (S.witness.name.trim() || 'your witness') + '.'; }
+    catch (e) { $('copyNote').textContent = 'Copy is blocked here. Select the message above and copy it by hand.'; }
+  });
+  $('sent').addEventListener('change', e => { S.witness.sent = e.target.checked; if (e.target.checked) { S.witness.sentOn = today(); earn('connection'); } save(); renderStep(); });
+  $('alone')?.addEventListener('click', () => { S.witness.alone = true; save(); go('ret'); });
+  $('next')?.addEventListener('click', () => go('ret'));
+}
+
+/* ---------- 5. Capacity to act: the return ---------- */
+function stepReturn(st) {
+  if (S.ret.on) return stepHome(st);
+  const R = S.ret;
+  const statuses = [['done','I did it'], ['partly','I did part of it'], ['not','Not yet']];
+  st.innerHTML = `<div class="card" style="max-width:820px;margin:0 auto"><span class="kicker">Step 5 of 5 · Capacity to act</span>
+    <h2 style="margin-top:6px">${R.open ? 'Did you do it?' : 'Now go live it.'}</h2>${R.open ? voiceHTML(5) : ''}
+    ${planHTML(cueText() || 'When the moment comes')}
+    ${!R.open ? `<p>In three days AAC will ask you one question: did you do it? No streaks, no guilt. Only the truth.</p>
+      <p class="sim">Check-in emails are the next piece being built. Until then, come back here in three days and answer honestly. <button type="button" class="linkbtn" id="openRet" style="color:var(--goldd)">Open my check-in →</button></p></div>${pathCard()}<div>`
+    : `<div class="chips">${statuses.map(([v, l]) => `<button type="button" class="chip${R.status === v ? ' sel' : ''}" data-s="${v}">${l}</button>`).join('')}</div>
+      ${R.status === 'done' || R.status === 'partly' ? `<label class="f" for="words">What changed, in your own words? One sentence is enough.</label>
+        <textarea class="t" id="words" maxlength="400" placeholder="For example: I called my brother for the first time in months. We talked for an hour.">${esc(R.words)}</textarea>
+        <div class="row" style="margin-top:12px"><button type="button" class="btn btn-gold" id="keep">Add it to my ledger</button></div>` : ''}
+      ${R.status === 'not' ? `<div class="feedback try"><b>Thank you for telling the truth.</b> That's still above average. AAC will make this week's move smaller, so it fits the life you actually have.</div>
+        <div class="row" style="margin-top:12px"><button type="button" class="btn btn-gold" id="smaller">Make my move smaller</button></div>` : ''}`}
+  </div>`;
+  $('openRet')?.addEventListener('click', () => { S.ret.open = true; save(); renderStep(); });
+  if (!R.open) bindPath(() => { renderStep(); $('pathCard')?.scrollIntoView({ block: 'nearest' }); });
+  st.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { S.ret.status = b.dataset.s; save(); renderStep(); }));
+  $('words')?.addEventListener('input', e => { S.ret.words = e.target.value; save(); });
+  $('keep')?.addEventListener('click', () => { S.ret.on = today(); earn('capacity'); save(); show('ledger'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('smaller')?.addEventListener('click', () => { S.move.size = 'small'; S.ret = { open: false, status: '', words: '' }; save(); go('intend'); });
+}
+
+/* ---------- Program home: where a member lands after the loop ---------- */
+function stepHome(st) {
+  const r = res(), P = path(), wk = weekNow(), d = dayNum();
+  st.innerHTML = `<div class="card" style="max-width:940px;margin:0 auto"><span class="kicker">Your Harmony Path · Day ${d} of 90 · Week ${wk.weekNo} of 12</span>
+    <h2 style="margin-top:6px">Welcome back. Keep running.</h2>
+    <p class="muted">You finished the loop and earned ${MARKS.filter(m => S.marks[m.key]).length} of 5 marks. From here, AAC walks you through the path one week at a time.</p>
+    <div class="dest"><div><span>This week's focus</span><b>${esc(wk.facet)}</b><small>${esc(wk.label)} · ${esc(wk.phase.name)}</small></div><div class="arrow">→</div>
+      <div><span>Day 30 destination</span><b>${esc(P.floorLabel)} ${P.target.toFixed(2)}</b><small>From ${r.min.toFixed(2)} today</small></div><div class="arrow">→</div>
+      <div><span>Your 30-day retake</span><b style="font-size:19px">${retakeOpen() ? 'Open now' : esc(fmtDate(retakeDate()))}</b><small>${retakeOpen() ? 'Your report is ready to compare' : 'The questions stay closed until then'}</small></div></div>
+    <h3 style="margin-top:20px">This week's move</h3>
+    ${planHTML(cueText() || 'When the moment comes', wk.weekNo === 1 ? moveText() : wk.move)}
+    <div class="row" style="margin-top:6px"><button type="button" class="btn btn-gold" id="toToday">Open today's rhythm →</button><button type="button" class="btn btn-line" id="toLedger">My Ledger</button><button type="button" class="btn btn-line" id="toReport">My Harmony Report</button></div>
+    <p class="note" style="margin-top:14px">Your progress saves to your account. Sign in on any device and you land right here.</p></div>`;
+  $('toToday').addEventListener('click', () => show('today'));
+  $('toLedger').addEventListener('click', () => show('ledger'));
+  $('toReport').addEventListener('click', () => { S.resume = S.step; go('mirror'); });
+}
+
+/* ---------- How the path reaches the member: same route, different depth ---------- */
+const LEVELS = [
+  ['witness','The Weekly Witness','Free','Every Monday: this week\u2019s focus, one Scripture, and your move for the week.'],
+  ['core','Core Rhythm','Daily Standard · $15 a month','Every day: Do, See and Become, all aimed at this week\u2019s focus. No Scripture.'],
+  ['full','Full Rhythm','Daily Standard · $15 a month','Every day: a 6 AM Scripture chosen for this week\u2019s focus, then Do, See and Become.']
+];
+function pathText() { const t = LEVELS.find(x => x[0] === S.path.tier); return t ? t[1] : ''; }
+function pathCard() {
+  const r = res(), P = path(), wk = P.week1, d = DAY[wk.dim], L = S.path.tier;
+  const preview = !L ? '' : L === 'witness'
+    ? `<div class="slot" style="margin-top:12px"><div class="when">Monday · Week 1 of 12</div><p><b>Focus: ${esc(wk.facet)} (${esc(wk.label)})</b></p><p class="q" style="margin-top:6px">“${esc(d.text)}” <span style="font-style:normal">(${esc(d.ref)}, ESV)</span></p><p style="margin-top:6px">Your move this week: ${esc(moveText())}</p></div>`
+    : `<div class="day" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))">${L === 'full' ? `<div class="slot"><div class="when">6:00 AM · Ground</div><div class="ref">${esc(d.ref)} (ESV)</div></div>` : ''}
+        <div class="slot"><div class="when">9:00 AM · Do</div><p>${esc(moveText())}</p></div>
+        <div class="slot"><div class="when">1:00 PM · See</div><p class="q">“${esc(d.quote)}”</p></div>
+        <div class="slot"><div class="when">7:00 PM · Become</div><p class="chant">${esc(d.become)}</p></div></div>`;
+  return `<div class="card" style="margin-top:20px" id="pathCard"><span class="kicker">After the loop</span>
+    <h3 style="margin-top:6px">How should your path reach you?</h3>
+    <p class="muted" style="font-size:14px">The route is the same on every level: AAC already built it from your answers. You choose only how often it comes to you. No score is ever a reason to pay for more.</p>
+    ${r.careFlag ? `<p class="feedback try" style="font-size:14px"><b>Right now, people matter more than a plan.</b> Whatever you choose, please also talk with someone you trust this week.</p>` : ''}
+    <div class="moves">${LEVELS.map(([v, n, pr, t]) => `<button type="button" class="move${L === v ? ' sel' : ''}" data-pt="${v}"><small>${n} · ${pr}</small>${t}</button>`).join('')}</div>
+    ${L ? `<p style="margin:14px 0 0"><b>What reaches you in Week 1:</b></p>${preview}` : ''}
+    <p class="note" style="margin-top:12px">Scripture is free on every level. The Formation Circle ($24 a month) adds a monthly live roundtable with Larry to either rhythm. Membership is in development, so nothing is charged and nothing is sent.</p></div>`;
+}
+function bindPath(rerender) {
+  document.querySelectorAll('[data-pt]').forEach(b => b.addEventListener('click', () => { S.path.tier = b.dataset.pt; if (b.dataset.pt !== 'witness') S.rhythm = b.dataset.pt; save(); rerender(); }));
+}
+
+/* ---------- Ledger ---------- */
+function renderLedger() {
+  const v = $('view-ledger'), r = res();
+  if (!r) { v.innerHTML = `<div class="card"><h2>My Ledger</h2><p>Your ledger starts when you take the 20 questions.</p><button type="button" class="btn btn-gold" id="lgStart">Begin</button></div>`; $('lgStart').addEventListener('click', () => $('heroGo').click()); return; }
+  const earned = MARKS.filter(m => S.marks[m.key]);
+  const rows = [
+    ['Baseline', `${esc(S.baseline.date)}: Harmony Score <b>${r.harmony}</b> (${esc(r.tier.name)}). Floor: ${esc(r.lowest.label)}.`],
+    ['Marks earned', earned.length ? earned.map(m => `${m.label} <span class="muted">(${esc(S.marks[m.key])})</span>`).join('<br>') : '<span class="muted">None yet.</span>'],
+    ['My move', S.marks.intentionality ? `<b>${esc(cueText())}</b>, I will ${esc(lc(moveText()))} <span class="muted">(${startWord().toLowerCase()}, ${esc(S.move.saved || '')})</span>` : '<span class="muted">Not chosen yet.</span>'],
+    ['My witness', S.witness.sent ? `Told ${esc(S.witness.name.trim() || 'someone')} on ${esc(S.witness.sentOn || '')}.` : '<span class="muted">No one yet.</span>'],
+    ['My Harmony Path', (() => { const P = path(); return `Week 1 of 12: ${esc(P.week1.facet)} (${esc(P.week1.label)}). Day 30 destination: ${esc(P.floorLabel)} at ${P.target.toFixed(2)}.` + (pathText() ? `<br>Reaching me by: ${esc(pathText())}` : ''); })()],
+    ['What I did', S.ret.on ? `${S.ret.status === 'done' ? 'Did it' : 'Did part of it'} (${esc(S.ret.on)}).${S.ret.words ? `<br><span style="font-family:var(--serif);font-size:18px">“${esc(S.ret.words)}”</span>` : ''}` : '<span class="muted">Not reported yet.</span>']
+  ];
+  let cmp = '';
+  if (S.retake) {
+    const b = r, a = AAC.score(S.retake.answers), dh = a.harmony - b.harmony;
+    cmp = `<div class="card" style="margin-top:20px"><h3>What moved</h3>
+      <p class="muted" style="font-size:14px">Baseline ${esc(S.baseline.date)} → retake ${esc(S.retake.date)}. Harmony Score <b style="color:var(--ink)">${b.harmony} → ${a.harmony}</b> <b class="${dh > 0 ? 'up' : dh < 0 ? 'down' : ''}">(${dh > 0 ? '+' : ''}${dh})</b></p>
+      ${AAC.DIMS.map(d => { const x = b.dims[d.key], y = a.dims[d.key], dd = y - x; return `<div class="cmp"><b>${d.label}</b>
+        <div class="bars"><div class="bar"><i style="width:${x / 4 * 100}%;background:#5B6576"></i></div><div class="bar"><i style="width:${y / 4 * 100}%;background:#C89F4F"></i></div></div>
+        <span class="d ${dd > 0 ? 'up' : dd < 0 ? 'down' : ''}">${x.toFixed(2)} → ${y.toFixed(2)}</span></div>`; }).join('')}
+      <p class="note">Grey is your baseline, gold is your retake. These are your own answers. A change in score shows what you report, not proof of what caused it.</p></div>`;
+  }
+  v.innerHTML = `<div class="card"><span class="kicker">The Life-Change Ledger</span><h2 style="margin-top:6px">What changed, in order</h2>
+    <p class="muted">A plain record of what you saw, chose, shared and did. This is how AAC will one day show, honestly, what changed in a life.</p>
+    ${rows.map(([k, t]) => `<div class="ledger-row"><div class="k">${k}</div><div>${t}</div></div>`).join('')}
+    <div class="row" style="margin-top:18px">
+      ${S.step !== 'ret' || !S.ret.on ? `<button type="button" class="btn btn-gold" id="lgCont">Continue the loop →</button>` : ''}
+      <button type="button" class="btn btn-line" id="lgReport">My full Harmony Report</button>
+      ${retakeOpen() ? `<button type="button" class="btn btn-line" id="lgRetake">Take your 30-day retake</button>` : `<span class="note">Your 30-day retake opens ${esc(fmtDate(retakeDate()))}.</span>`}
+</div>
+    <p class="sim">Day ${dayNum()} of your 90-day path. On your retake day, AAC compares your two reports here, dimension by dimension.</p></div>${cmp}
+    <div class="card" style="margin-top:20px"><span class="kicker">For testers</span><h3 style="margin-top:6px">Tell Larry how it went</h3>
+      <p class="muted" style="font-size:14px">Nothing here reaches Larry unless you send it. Be honest: kind and vague doesn't help him build this.</p>
+      <label class="f" for="fbHelp">What helped you most?</label><textarea class="t" id="fbHelp" maxlength="500">${esc(S.fb.help)}</textarea>
+      <label class="f" for="fbConf">What confused you, felt off, or should be cut?</label><textarea class="t" id="fbConf" maxlength="500">${esc(S.fb.conf)}</textarea>
+      <label class="f">Would you use this every day if it were real?</label>
+      <div class="chips">${['Yes','Maybe','No'].map(x => `<button type="button" class="chip${S.fb.use === x ? ' sel' : ''}" data-u="${x}">${x}</button>`).join('')}</div>
+      <label class="check"><input type="checkbox" id="fbScore" ${S.fb.score ? 'checked' : ''}> Include my Harmony Score and floor (optional)</label>
+      <div class="msg" id="fbMsg">${esc(fbText())}</div>
+      <div class="row"><button type="button" class="btn btn-gold" id="fbCopy">Copy my note to Larry</button>
+        <a class="btn btn-line" id="fbSms" href="sms:?&body=${encodeURIComponent(fbText())}">Open in Messages</a></div>
+      <p class="note" id="fbNote" style="margin-top:8px"></p></div>${pathCard()}`;
+  const fbSync = () => { const t = fbText(); $('fbMsg').textContent = t; $('fbSms').href = 'sms:?&body=' + encodeURIComponent(t); save(); };
+  $('fbHelp').addEventListener('input', e => { S.fb.help = e.target.value; fbSync(); });
+  $('fbConf').addEventListener('input', e => { S.fb.conf = e.target.value; fbSync(); });
+  $('fbScore').addEventListener('change', e => { S.fb.score = e.target.checked; fbSync(); });
+  v.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => { S.fb.use = b.dataset.u; save(); renderLedger(); }));
+  $('fbCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(fbText()); $('fbNote').textContent = 'Copied. Paste it into a text to Larry.'; }
+    catch (e) { $('fbNote').textContent = 'Copy is blocked here. Select the note above and copy it by hand.'; }
+  });
+  $('lgCont')?.addEventListener('click', () => go(S.step === 'intro' ? 'mirror' : S.step));
+  $('lgReport').addEventListener('click', () => { S.resume = S.step; go('mirror'); });
+  bindPath(() => renderLedger());
+  $('lgRetake')?.addEventListener('click', () => { if (S.step !== 'assess') S.prevStep = S.step; S.retakeAnswers = []; S.q = 0; go('assess'); });
+}
+
+function fbText() {
+  const r = res(), earned = MARKS.filter(m => S.marks[m.key]).map(m => m.label);
+  return ['AAC Build 1 test note',
+    'Marks earned: ' + earned.length + ' of 5' + (earned.length ? ' (' + earned.join(', ') + ')' : ''),
+    S.fb.score && r ? 'Harmony Score ' + r.harmony + ', floor: ' + r.lowest.label : '',
+    'Helped most: ' + (S.fb.help.trim() || '—'),
+    'Confusing or cut: ' + (S.fb.conf.trim() || '—'),
+    'Would use it daily: ' + (S.fb.use || '—'),
+    pathText() ? 'Path I chose: ' + pathText() : ''].filter(Boolean).join('\n');
+}
+
+/* ---------- Today: a sample Daily Standard day ---------- */
+function renderToday() {
+  const v = $('view-today'), r = res(), k = r ? (S.ret.on ? weekNow().dim : r.lowest.key) : 'spiritual', d = DAY[k];
+  const lbl = AAC.DIMS.find(x => x.key === k).label, full = S.rhythm === 'full';
+  v.innerHTML = `<div class="step-head"><div><span class="kicker">A sample Daily Standard day · ${r ? (S.ret.on ? 'Week ' + weekNow().weekNo + ', ' + esc(weekNow().facet) : 'built for your floor') : 'sample'}: ${lbl}</span><h2 style="margin-top:6px">One Scripture. One direction.</h2></div>
+    <div class="chips"><button type="button" class="chip${full ? ' sel' : ''}" data-r="full">Full Rhythm</button><button type="button" class="chip${!full ? ' sel' : ''}" data-r="core">Core Rhythm</button></div></div>
+    <p class="muted" style="max-width:760px">${full ? 'The 6 AM Scripture sets the theme. The move, the quote and the closing line all point the same way, so the day pulls in one direction.' : 'The Core Rhythm has no Scripture. The move, the quote and the closing line still share one theme.'}${r ? '' : ' Take the 20 questions and this day will be built for your floor.'}</p>
+    <div class="day">
+      ${full ? `<div class="slot"><div class="when">6:00 AM · Ground</div><div class="ref">${esc(d.ref)} (ESV)</div><p class="q">“${esc(d.text)}”</p></div>` : ''}
+      <div class="slot"><div class="when">9:00 AM · Do</div><p>${esc(d.doText)}</p></div>
+      <div class="slot"><div class="when">1:00 PM · See</div><p class="q">“${esc(d.quote)}”</p><p class="note" style="margin-top:8px">— ${esc(d.src)}</p></div>
+      <div class="slot"><div class="when">7:00 PM · Become</div><p class="chant">${esc(d.become)}</p>${voiceHTML('become-' + k)}<p class="note" style="margin-top:8px">Read it now. Say it out loud as the last thing before lights out.</p></div>
+      <div class="slot night"><div class="when">Lights out</div>${full ? `<p class="q">“In peace I will both lie down and sleep; for you alone, O LORD, make me dwell in safety.” <span style="font-style:normal">(Psalm 4:8, ESV)</span></p>
+        <p style="margin-top:8px;white-space:pre-line">Lay the day down.
+I release today’s responsibilities and surrender tomorrow’s uncertainties.
+What I have committed to God in prayer, I will not carry into my sleep.
+My mind is at peace. My body is at rest. My spirit is secure.
+Tonight I will lie down in peace, sleep in safety, and wake in gratitude.
+God is awake. I can rest.
+In Jesus’ name, Amen.</p>${voiceHTML('lightsout')}`
+        : `<p class="chant">${esc(d.become)}</p><p style="margin-top:8px">Say your line out loud one last time, then rest.</p>`}</div>
+    </div>
+    <p class="note" style="margin-top:16px">Scripture quotations are from the ESV® Bible. Daily membership is in development; this shows the design.</p>`;
+  v.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.rhythm = b.dataset.r; save(); renderToday(); }));
+}
+
+/* ---------- Member sign-in and saving to the account ---------- */
+const PREVIEW_KEY = 'aac-dev-build-1';
+let ME = null, syncTimer = 0, dirty = false, retryTimer = 0;
+async function api(body) {
+  try {
+    const r = await fetch('/api/member', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { method: 'GET' });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    return { ok: r.ok, status: r.status, j };
+  } catch (e) { return { ok: false, status: 0, j: {} }; }
+}
+function syncLabel(t, bad) { const n = $('syncState'); if (n) { n.textContent = t; n.classList.toggle('bad', !!bad); } }
+function onSave() {
+  if (!ME) return;
+  S.owner = ME.email; S.savedAt = Date.now(); dirty = true;
+  clearTimeout(syncTimer); syncTimer = setTimeout(pushNow, 1200);
+}
+async function pushNow() {
+  if (!ME || !dirty) return;
+  dirty = false; clearTimeout(retryTimer); syncLabel('Saving…');
+  const r = await api({ action: 'save', state: S });
+  if (r.ok) return syncLabel('Saved to your account');
+  dirty = true;
+  if (r.status === 401) { syncLabel('Signed out', true); ME = null; gate('form', 'Your sign-in has ended. Sign in again; everything you did on this device is kept.', 'err'); return; }
+  syncLabel(r.status === 0 ? 'Offline: saved on this device, will sync' : 'Not saved yet, retrying', true);
+  retryTimer = setTimeout(pushNow, 15000);
+}
+const flush = () => {
+  if (!ME || !dirty) return;
+  try { if (navigator.sendBeacon(location.origin + '/api/member', new Blob([JSON.stringify({ action: 'save', state: S })], { type: 'application/json' }))) dirty = false; } catch (e) {}
+};
+addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+addEventListener('online', () => { if (dirty) pushNow(); });
+
+// When a member finishes the 20 questions (first time or the 30-day retake), the result is
+// scored and recorded on the server like the public assessment, so the report email goes out.
+function onAssessed(answers, retake) {
+  if (!ME || !ME.first_name) return;
+  fetch('/api/assessment', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ answers, first_name: ME.first_name, last_name: '', email: ME.email, witness: false, version: AAC.VERSION, source: retake ? 'member-retake' : 'member' }) })
+    .then(r => toast(r.ok ? `Your <span class="harmony-mark">Harmony Report™</span> is also on its way to ${esc(ME.email)}.` : 'Your report is saved here. The email copy did not send; you can still read everything on this page.'))
+    .catch(() => {});
+}
+
+let toastTimer = 0;
+function toast(html, ms) {
+  const t = $('toast'); t.innerHTML = html; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), ms || 6500);
+}
+
+/* ----- The sign-in panel ----- */
+let pendingEmail = '', resendAt = 0;
+function gate(mode, msg, kind) {
+  document.body.classList.add('signed-out');
+  $('toast').classList.remove('on');
+  ['siWait', 'siForm1', 'siForm2', 'siForm3'].forEach(id => $(id).hidden = true);
+  $({ wait: 'siWait', form: 'siForm1', code: 'siForm2', name: 'siForm3' }[mode]).hidden = false;
+  const m = $('siMsg'); m.textContent = msg || ''; m.className = 'si-msg' + (kind ? ' ' + kind : '');
+  window.scrollTo({ top: 0 });
+  const focus = { form: 'siEmail', code: 'siCode', name: 'siName' }[mode];
+  if (focus) setTimeout(() => $(focus).focus(), 30);
+}
+const busyBtn = (b, on, label) => { b.disabled = on; if (label) b.textContent = label; };
+async function sendCode(email, first) {
+  const r = await api({ action: 'start', email, first_name: first });
+  if (!r.ok) return gate(pendingEmail ? 'code' : 'form', r.j.error || 'We could not send the email. Check your connection and try again.', 'err');
+  pendingEmail = email; resendAt = Date.now() + 30000;
+  $('siTo').textContent = email; $('siCode').value = '';
+  gate('code', 'Sent. The code works for 15 minutes.', 'ok');
+}
+$('siForm1').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('siEmail').value.trim().toLowerCase(), b = $('siSend');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('siMsg').textContent = 'Please enter a valid email address.'; $('siMsg').className = 'si-msg err'; $('siEmail').focus(); return; }
+  busyBtn(b, true, 'Sending…'); await sendCode(email, $('siFirst').value.trim()); busyBtn(b, false, 'Email me a sign-in code');
+});
+async function verifyCode() {
+  const code = $('siCode').value.replace(/\D/g, ''), b = $('siVerify');
+  if (code.length !== 6) { $('siMsg').textContent = 'Enter all 6 digits.'; $('siMsg').className = 'si-msg err'; return; }
+  busyBtn(b, true, 'Signing in…');
+  const r = await api({ action: 'verify', email: pendingEmail, code, first_name: $('siFirst').value.trim() });
+  busyBtn(b, false, 'Sign in');
+  if (!r.ok) { $('siCode').select(); $('siMsg').textContent = r.j.error || 'We could not sign you in. Try again.'; $('siMsg').className = 'si-msg err'; return; }
+  enter(r.j);
+}
+$('siForm2').addEventListener('submit', e => { e.preventDefault(); verifyCode(); });
+$('siCode').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); if (e.target.value.length === 6) verifyCode(); });
+$('siResend').addEventListener('click', async () => {
+  const wait = Math.ceil((resendAt - Date.now()) / 1000);
+  if (wait > 0) { $('siMsg').textContent = `You can ask for a new code in ${wait} seconds.`; $('siMsg').className = 'si-msg'; return; }
+  await sendCode(pendingEmail, $('siFirst').value.trim());
+});
+$('siBack').addEventListener('click', () => { pendingEmail = ''; gate('form'); });
+$('siForm3').addEventListener('submit', async e => {
+  e.preventDefault();
+  const first = $('siName').value.trim(); if (!first) return $('siName').focus();
+  const r = await api({ action: 'name', first_name: first });
+  if (!r.ok) { $('siMsg').textContent = r.j.error || 'That did not save. Try again.'; $('siMsg').className = 'si-msg err'; return; }
+  ME.first_name = r.j.member.first_name; openApp();
+});
+
+/* ----- Choosing where a member picks up ----- */
+const readJSON = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const longDate = t => new Date(t).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+let arrival = '';
+function enter(d) {
+  ME = d.member;
+  const server = d.state && d.state.step ? d.state : null, savedAt = Date.parse(d.saved_at || '') || 0;
+  let local = readJSON(KEY);
+  if (local && local.owner !== ME.email) { local = null; try { localStorage.removeItem(KEY); } catch (e) {} }
+  let pick = null; arrival = '';
+  if (server && local && local.step && (local.savedAt || 0) > savedAt) pick = local;
+  else if (server) pick = server;
+  else if (local && local.step) pick = local;
+  else {
+    const pv = readJSON(PREVIEW_KEY), a = d.assessment;
+    if (pv && pv.step && pv.baseline) { pick = pv; arrival = 'Your progress from the preview on this device is now saved to your account.'; }
+    else if (a && AAC.validAnswers(a.answers)) {
+      const ts = Date.parse(a.created_at) || Date.now();
+      pick = Object.assign(fresh(), { step: 'mirror', view: 'loop', baseline: { answers: a.answers.slice(0, 20), date: longDate(ts), ts, from: 'assessment' } });
+      arrival = `We found your Harmony Report from ${longDate(ts)}. Your path starts there.`;
+    }
+  }
+  if (pick) load(pick); else S = fresh();
+  if (!ME.first_name) return gate('name');
+  openApp();
+}
+function openApp() {
+  document.body.classList.remove('signed-out');
+  $('acctName').textContent = ME.first_name ? ME.first_name + ' · ' + ME.email : ME.email;
+  save(); drawMarks(); show(S.view === 'notes' ? 'loop' : (S.view || 'loop'));
+  const hi = ME.first_name ? 'Welcome back, ' + esc(ME.first_name) + '.' : 'Welcome back.';
+  toast(arrival ? `<b>${hi}</b> ${esc(arrival)}` : S.baseline ? `<b>${hi}</b> Day ${dayNum()} of your 90-day path.` : `<b>Welcome, ${esc(ME.first_name || 'friend')}.</b> Start with 20 honest questions.`);
+}
+$('acctOut').addEventListener('click', async () => {
+  await pushNow();
+  await api({ action: 'signout' });
+  ME = null; try { localStorage.removeItem(KEY); } catch (e) {}
+  S = fresh(); pendingEmail = '';
+  gate('form', 'You are signed out. Your progress is saved to your account.', 'ok');
+});
+
+async function memberBoot() {
+  const u = new URL(location.href), e = u.searchParams.get('e'), t = u.searchParams.get('t');
+  if (e && t) {
+    history.replaceState(null, '', location.pathname);
+    gate('wait'); $('siWaitText').textContent = 'Signing you in…';
+    const r = await api({ action: 'verify', email: e, token: t });
+    if (r.ok) return enter(r.j);
+    $('siEmail').value = e;
+    return gate('form', (r.j.error ? r.j.error.replace('code', 'link') : 'That sign-in link did not work.') + ' Enter your email for a new one.', 'err');
+  }
+  gate('wait');
+  const r = await api(null);
+  if (r.ok && r.j.member) return enter(r.j);
+  if (r.ok) return gate('form');
+  gate('form', 'We could not reach Above Average Club just now. Check your connection, then try again.', 'err');
+}
+
+function start(d) { load(d); drawMarks(); show(S.view === 'notes' ? 'loop' : (S.view || 'loop')); }
+memberBoot();
+}
+</script>
+</body>
+</html>
