@@ -96,6 +96,53 @@ function reportEmail(first, r) {
   return { subject: `Your Harmony Score™: ${r.harmony}/100 — here is your line`, html: L.layout(html, 'Here is your line across all five dimensions, and your first move today.'), text };
 }
 
+// ---- Founder-only discussion guide: gets Larry conversation-ready for any result ----
+const ASK = {
+  spiritual: 'Where do you feel closest to God right now, and where has it gone quiet?',
+  physical: 'What has been hardest to keep steady in your body lately: sleep, energy, pain or eating?',
+  intellectual: 'What have you been wanting to learn or think through that keeps getting pushed aside?',
+  social: 'Who can you be fully honest with right now, and who do you miss?',
+  emotional: 'What has been weighing on you most lately, and where do you carry it?'
+};
+const MARK_NAMES = ['Awareness', 'Understanding', 'Connection', 'Intentionality', 'Capacity to act'];
+// Only these fields, trimmed and length-capped, ever leave the browser for the founder email.
+function cleanContext(c) {
+  if (!c || typeof c !== 'object') return null;
+  const t = (v, n) => L.clean(v, n || 300);
+  const out = {
+    marks: Array.isArray(c.marks) ? c.marks.filter(m => MARK_NAMES.includes(m)) : [],
+    move: t(c.move), cue: t(c.cue, 120), witness: t(c.witness, 60), checkin: t(c.checkin, 80),
+    words: t(c.words, 500), path: t(c.path, 80), helped: t(c.helped, 500), confused: t(c.confused, 500),
+    daily: t(c.daily, 10), started: t(c.started, 40)
+  };
+  return out;
+}
+function discussionText(r, c) {
+  const top = AAC.DIMS.reduce((a, d) => (r.dims[d.key] > r.dims[a.key] ? d : a), AAC.DIMS[0]);
+  const lines = ['', '— DISCUSSION GUIDE (only you see this) —'];
+  if (r.careFlag) lines.push('START HERE: ask how they are really doing before any numbers. If there is any sign of crisis, point them to 988 (call or text).');
+  lines.push(
+    '1. Open: "Did the score feel true to you? What surprised you?"',
+    `2. Start with what is strong: ${top.label} (${r.dims[top.key]} / 4). Ask what keeps it strong.`,
+    `3. Their floor is ${r.lowest.label} (${r.lowestFacet}). Ask: "${ASK[r.lowest.key]}"`,
+    c && c.move ? `4. Their chosen move: "${c.move}"${c.cue ? ' — cue: ' + c.cue : ''}. Ask what would make it easy to keep this week.`
+      : `4. Ask: "What is one small, honest move that would help your ${r.lowest.label.toLowerCase()} this week?"`,
+    '5. Close: "Who will walk this with you?" Then pray with them if they welcome it.'
+  );
+  if (c) {
+    lines.push('', '— THEIR PROGRESS —',
+      `Started: ${c.started || '—'}`,
+      `Marks earned: ${c.marks.length} of 5${c.marks.length ? ' (' + c.marks.join(', ') + ')' : ''}`,
+      `Witness: ${c.witness || '—'}`,
+      `3-day check-in: ${c.checkin || '—'}${c.words ? ' — "' + c.words + '"' : ''}`,
+      `Path chosen: ${c.path || '—'}`,
+      `Helped most: ${c.helped || '—'}`,
+      `Confusing or cut: ${c.confused || '—'}`,
+      `Would use it daily: ${c.daily || '—'}`);
+  }
+  return lines;
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return L.send(res, 405, { error: 'Method not allowed' });
   const b = L.body(req);
@@ -104,7 +151,8 @@ module.exports = async (req, res) => {
   const first = L.clean(b.first_name, 60), last = L.clean(b.last_name, 60);
   const email = L.clean(b.email, 120).toLowerCase();
   if (!first) return L.send(res, 400, { error: 'First name is required.' });
-  if (!L.EMAIL_RE.test(email)) return L.send(res, 400, { error: 'A valid email is required.' });
+  const share = b.share === true, hasEmail = L.EMAIL_RE.test(email);
+  if (!hasEmail && !(share && !email)) return L.send(res, 400, { error: 'A valid email is required.' });
   if (!AAC.validAnswers(b.answers)) return L.send(res, 400, { error: 'Answers are incomplete.' });
 
   const r = AAC.score(b.answers); // never trust a score computed in the browser
@@ -112,8 +160,9 @@ module.exports = async (req, res) => {
   r.reason=schedule.reason;
   r.weekLink=L.SITE+'/week#r'+schedule.ids.join('-');
 
+  const ctx = cleanContext(b.context);
   // 1) Email the report. This is the promise the page makes, so it decides success.
-  try {
+  if (hasEmail) try {
     const e = reportEmail(first, r);
     await L.sendEmail({ to: email, subject: e.subject, html: e.html, text: e.text });
   } catch {
@@ -127,19 +176,22 @@ module.exports = async (req, res) => {
     const name = (first + ' ' + (last || '')).trim();
     await L.sendEmail({
       to: FOUNDER,
-      subject: (r.careFlag ? 'CARE FLAG · ' : '') + `New assessment: ${name} — ${r.harmony}/100`,
+      subject: (r.careFlag ? 'CARE FLAG · ' : '') + (share ? `Ready to discuss: ${name} — ${r.harmony}/100` : `New assessment: ${name} — ${r.harmony}/100`),
       text: [
-        `${name} <${email}>`,
+        share ? `${name} sent you their results to talk them over.` : null,
+        hasEmail ? `${name} <${email}>` : `${name} (no email given — reach them the way you usually do)`,
         `Harmony ${r.harmony}/100 (${r.tier.name}), raw ${r.raw}/20`,
         ...AAC.DIMS.map(d => `${d.label}: ${r.dims[d.key]}`),
         `Lowest: ${r.lowest.label} (${r.lowestFacet})`,
         `Care flag: ${r.careFlag ? 'YES · ' + r.careReasons.join('; ') : 'no'}`,
         `Keep me posted: ${b.witness === true ? 'yes' : 'no'}`,
-        `Version: ${r.version}`
-      ].join('\n')
+        `Version: ${r.version}`,
+        ...discussionText(r, ctx)
+      ].filter(x => x !== null).join('\n')
     });
   } catch {
     console.error('Assessment founder summary failed');
+    if (!hasEmail) return L.send(res, 502, { error: 'Your results could not be sent. Please try again.' });
   }
 
   // Staff (added later in Vercel as STAFF_RECEIPT_EMAILS, comma-separated) get a receipt only:
@@ -148,6 +200,8 @@ module.exports = async (req, res) => {
     try { await L.sendEmail({ to, subject: 'AAC assessment report sent', text: 'A report was sent.' }); }
     catch { console.error('Assessment staff receipt failed'); }
   }
+
+  if (!hasEmail) return L.send(res, 200, { ok: true, harmony: r.harmony, shared: true });
 
   // 2) Store the result (after a successful send). Failures are logged, not hidden.
   const row = {

@@ -49,7 +49,7 @@ nav.tabs button[aria-current=true]{background:var(--gold);border-color:var(--gol
     </nav>
   </div>
 </header>
-<div class="dev">Private development preview. Nothing here is sent anywhere; your answers stay in this browser.</div>
+<div class="dev">Private development preview. Your answers stay in this browser unless you tap “Send my results to Larry.”</div>
 
 <style>
 .marks-band{background:var(--navy);color:#F4F1EA;padding:clamp(28px,5vw,56px) 0 clamp(22px,4vw,40px)}
@@ -198,6 +198,7 @@ textarea.t{min-height:90px;resize:vertical}
 </style>
 <main>
   <div class="wrap">
+    <section id="shareBox" class="hidden" aria-label="Send your results to Larry"></section>
     <section id="view-loop"><div id="stage"></div></section>
     <section id="view-today" class="hidden"></section>
     <section id="view-ledger" class="hidden"></section>
@@ -205,6 +206,14 @@ textarea.t{min-height:90px;resize:vertical}
 </main>
 
 <style>
+#shareBox{margin-top:22px}
+.share{border-top:4px solid var(--gold)}
+.share h3{margin:0 0 6px}
+.share .t{min-height:0;margin-bottom:4px}
+.share .btn{margin-top:14px}
+.share-done{padding:12px 16px;font-size:14.5px;color:var(--ink2)}
+.share-msg{min-height:1.2em;margin-top:10px;font-size:14.5px}
+.share-msg.err{color:var(--coral);font-weight:600}.share-msg.ok{color:var(--good);font-weight:600}
 .day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
 @media (max-width:900px){.day{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.day{grid-template-columns:minmax(0,1fr)}}
@@ -313,6 +322,7 @@ function save() {
 window.claude?.hot?.snapshot?.(() => S);
 
 const res = () => S.baseline ? AAC.score(S.baseline.answers) : null;
+const SHARE = /*SHARE*/true;
 const today = () => new Date().toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
 function earn(k) {
   if (S.marks[k]) return;
@@ -341,6 +351,7 @@ function show(view) {
   $('marksBand').classList.toggle('compact', !(view === 'loop' && S.step === 'intro'));
   $('heroGo').textContent = S.baseline ? 'Continue my path →' : 'Begin with 20 honest questions';
   $('heroGo').nextElementSibling.classList.toggle('hidden', !!S.baseline);
+  renderShare();
   if (view === 'loop') renderStep();
   if (view === 'today') renderToday();
   if (view === 'ledger') renderLedger();
@@ -801,6 +812,53 @@ function renderLedger() {
     const b = $('lgReset');
     if (b.dataset.armed) { S = fresh(); save(); drawMarks(); show('loop'); return; }
     b.dataset.armed = '1'; b.textContent = 'Tap again to clear everything';
+  });
+}
+
+/* ---------- Send my results to Larry (one tap, only when the tester chooses) ---------- */
+function discussContext() {
+  const earned = MARKS.filter(m => S.marks[m.key]).map(m => m.label), chosen = !!S.marks.intentionality;
+  return { marks: earned, move: chosen ? moveText() : '', cue: chosen ? cueText() : '',
+    witness: S.witness.sent ? 'Told someone' + (S.witness.sentOn ? ' on ' + S.witness.sentOn : '') : (S.witness.alone ? 'Going alone for now' : 'Not yet'),
+    checkin: S.ret.on ? (S.ret.status === 'done' ? 'Did it' : 'Did part of it') + ' (' + S.ret.on + ')' : 'Not yet',
+    words: S.ret.words || '', path: pathText(), helped: S.fb.help || '', confused: S.fb.conf || '', daily: S.fb.use || '',
+    started: S.baseline ? S.baseline.date : '' };
+}
+async function sendToLarry(first, email) {
+  try {
+    const r = await fetch('/api/assessment', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answers: S.baseline.answers, first_name: first, last_name: '', email, witness: false, share: true, version: AAC.VERSION, context: discussContext() }) });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    return r.ok ? { ok: true } : { ok: false, error: j.error };
+  } catch (e) { return { ok: false }; }
+}
+function renderShare() {
+  const box = $('shareBox'); if (!box) return;
+  const on = SHARE && !!S.baseline && S.step !== 'q' && S.view !== 'notes';
+  box.classList.toggle('hidden', !on); if (!on) return;
+  if (S.shared && !box.dataset.open) {
+    box.innerHTML = `<div class="card share-done">✓ Larry has your results (sent ${esc(S.shared)}). <button type="button" class="linkbtn" id="shAgain">Send him an update</button></div>`;
+    $('shAgain').addEventListener('click', () => { box.dataset.open = '1'; renderShare(); });
+    return;
+  }
+  box.innerHTML = `<div class="card share">
+    <h3>Talk it over with Larry</h3>
+    <p style="margin:0">One tap sends Larry your Harmony Report and how far you've gotten, so he's ready when you talk. Nothing is sent unless you tap the button.</p>
+    <label class="f" for="shName">Your first name</label><input class="t" id="shName" autocomplete="given-name" maxlength="60" value="${esc(S.shareName || '')}">
+    <label class="f" for="shEmail">Your email <span class="muted">(optional, so you get your own copy)</span></label><input class="t" id="shEmail" type="email" inputmode="email" autocomplete="email" maxlength="120" value="${esc(S.shareEmail || '')}">
+    <button type="button" class="btn btn-gold" id="shSend">Send my results to Larry</button>
+    <div class="share-msg" id="shMsg" role="status" aria-live="polite"></div></div>`;
+  const msg = (t, k) => { $('shMsg').textContent = t; $('shMsg').className = 'share-msg' + (k ? ' ' + k : ''); };
+  $('shSend').addEventListener('click', async () => {
+    const first = $('shName').value.trim(), email = $('shEmail').value.trim().toLowerCase(), b = $('shSend');
+    if (!first) { msg('Please add your first name so Larry knows who it is.', 'err'); return $('shName').focus(); }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg('That email doesn\'t look right. Fix it, or leave it blank.', 'err'); return $('shEmail').focus(); }
+    b.disabled = true; b.textContent = 'Sending…';
+    const r = await sendToLarry(first, email);
+    b.disabled = false; b.textContent = 'Send my results to Larry';
+    if (!r.ok) return msg(r.error || 'That didn\'t go through. Check your connection and tap again.', 'err');
+    S.shared = today(); S.shareName = first; S.shareEmail = email; save();
+    delete box.dataset.open; renderShare();
   });
 }
 
