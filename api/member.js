@@ -81,7 +81,9 @@ async function payload(member) {
 // Setup self-check: GET /api/member?check=1 says whether each piece is configured, never any values.
 async function check() {
   const s = L.env('MEMBER_SECRET'), out = { secret: !!(s && s.length >= 32), email: !!L.env('RESEND_API_KEY'), tables: {} };
-  for (const t of ['members', 'member_codes', 'member_progress']) {
+  // The project's public address id (first part of SUPABASE_URL) — not a key, safe to show.
+  out.project = (String(L.env('SUPABASE_URL') || '').match(/^https?:\/\/([a-z0-9]+)\./i) || [])[1] || 'unknown';
+  for (const t of ['assessments', 'members', 'member_codes', 'member_progress']) {
     try { await L.dbSelect(t, 'select=*&limit=0'); out.tables[t] = 'ok'; }
     catch (e) { const m = String(e.message || ''); out.tables[t] = (m.match(/Supabase (\d+)/) || [])[1] + ' ' + ((m.match(/"code":"(\w+)"/) || [])[1] || ''); }
   }
